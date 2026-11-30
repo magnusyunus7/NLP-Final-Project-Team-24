@@ -1,0 +1,133 @@
+{
+  "seed": 24,
+  "source": "synthetic_template_v1",
+  "total_valid_target_combinations": 220,
+  "training_target_combinations": 176,
+  "heldout_target_combinations": 44,
+  "splits": {
+    "train": {
+      "examples": 1760,
+      "unique_targets": 176,
+      "field_counts": {
+        "metric": {
+          "cost": 380,
+          "discount_amount": 320,
+          "profit": 380,
+          "revenue": 320,
+          "units_sold": 360
+        },
+        "dimension": {
+          "category": 340,
+          "customer_segment": 320,
+          "month": 440,
+          "region": 330,
+          "sales_channel": 330
+        },
+        "aggregation": {
+          "average": 440,
+          "maximum": 460,
+          "minimum": 470,
+          "sum": 390
+        },
+        "chart_type": {
+          "bar": 780,
+          "line": 150,
+          "table": 830
+        }
+      }
+    },
+    "dev": {
+      "examples": 528,
+      "unique_targets": 176,
+      "field_counts": {
+        "metric": {
+          "cost": 114,
+          "discount_amount": 96,
+          "profit": 114,
+          "revenue": 96,
+          "units_sold": 108
+        },
+        "dimension": {
+          "category": 102,
+          "customer_segment": 96,
+          "month": 132,
+          "region": 99,
+          "sales_channel": 99
+        },
+        "aggregation": {
+          "average": 132,
+          "maximum": 138,
+          "minimum": 141,
+          "sum": 117
+        },
+        "chart_type": {
+          "bar": 234,
+          "line": 45,
+          "table": 249
+        }
+      }
+    },
+    "test": {
+      "examples": 528,
+      "unique_targets": 176,
+      "field_counts": {
+        "metric": {
+          "cost": 114,
+          "discount_amount": 96,
+          "profit": 114,
+          "revenue": 96,
+          "units_sold": 108
+        },
+        "dimension": {
+          "category": 102,
+          "customer_segment": 96,
+          "month": 132,
+          "region": 99,
+          "sales_channel": 99
+        },
+        "aggregation": {
+          "average": 132,
+          "maximum": 138,
+          "minimum": 141,
+          "sum": 117
+        },
+        "chart_type": {
+          "bar": 234,
+          "line": 45,
+          "table": 249
+        }
+      }
+    },
+    "test_compositional": {
+      "examples": 132,
+      "unique_targets": 44,
+      "field_counts": {
+        "metric": {
+          "cost": 18,
+          "discount_amount": 36,
+          "profit": 18,
+          "revenue": 36,
+          "units_sold": 24
+        },
+        "dimension": {
+          "category": 18,
+          "customer_segment": 24,
+          "month": 48,
+          "region": 21,
+          "sales_channel": 21
+        },
+        "aggregation": {
+          "average": 33,
+          "maximum": 27,
+          "minimum": 24,
+          "sum": 48
+        },
+        "chart_type": {
+          "bar": 66,
+          "line": 15,
+          "table": 51
+        }
+      }
+    }
+  }
+}

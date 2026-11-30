@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Simplified dashboard view specification v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["metric", "dimension", "aggregation", "chart_type"],
+  "properties": {
+    "metric": {"type": "string", "enum": ["revenue", "profit", "cost", "units_sold", "discount_amount"]},
+    "dimension": {"type": "string", "enum": ["region", "category", "month", "customer_segment", "sales_channel"]},
+    "aggregation": {"type": "string", "enum": ["sum", "average", "minimum", "maximum"]},
+    "chart_type": {"type": "string", "enum": ["bar", "line", "table"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"chart_type": {"const": "line"}}},
+      "then": {"properties": {"dimension": {"const": "month"}}}
+    }
+  ]
+}

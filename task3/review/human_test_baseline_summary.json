@@ -1,0 +1,28 @@
+{
+  "benchmark_sha256": "7b6eb07a143637d00220f9e2df796d1b16ef6c3f74d0de7842f302cdb7d29468",
+  "examples": 20,
+  "checkpoint": "task3/runs/baseline/best.pt",
+  "source": "human_authored_declared",
+  "declared_author": "tdh",
+  "correctness": {
+    "examples": 20,
+    "json_validity": 1.0,
+    "schema_compliance": 1.0,
+    "object_exact_match": 1.0,
+    "field_accuracy": 1.0,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "outputs_with_duplicate_keys": 0
+  },
+  "timing": {
+    "examples": 20,
+    "json_validity": 1.0,
+    "object_exact_match": 1.0,
+    "field_accuracy": 1.0,
+    "mean_seconds": 0.3978078799977084,
+    "median_seconds": 0.39389805000973865,
+    "mean_output_tokens": 23.0
+  },
+  "benchmark_hash_format": "UTF-8 with LF line endings; request text and labels unchanged"
+}
