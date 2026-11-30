@@ -1,0 +1,299 @@
+id,premise,hypothesis
+0,If it snows tomorrow the school will close.,The school will close if it snows tomorrow.
+1,The doctor did not say that Paul was sick.,Paul was sick.
+2,The report might be published next month.,The report will be published next month.
+3,The restaurant does not serve breakfast.,The restaurant does not serve dinner.
+4,The meeting started at 9 a.m. and finished at 10 a.m.,The meeting took place between 9 a.m. and 10 a.m.
+5,The intern mentored the senior engineer.,The senior engineer mentored the intern.
+6,"Brandon won, and Sally knows the winner cheated.",Sally knows Brandon cheated
+7,"The flight was scheduled to leave at 9 am, but it left two hours late.",The flight left at 9 am.
+8,At most two of the five kitchen windows were open.,All five kitchen windows were open.
+9,Peter is older than David.,David is older than Peter.
+10,John slipped on a banana in his dream. He later woke up and realised it was just a dream.,John did not physically slip on a banana in real life.
+11,Lena locked the door after she turned off the lights.,Lena turned off the lights before she locked the door.
+12,Ahmad forgot to lock the door.,Ahmad locked the door.
+13,The restaurant was nearly empty on Tuesday night.,The restaurant was crowded on Tuesday night.
+14,"If it rains tomorrow, the match will be cancelled.",The match will be cancelled.
+15,The bridge is 40 meters long.,The bridge is more than 50 meters long.
+16,The library is not open at noon today.,The library is closed at noon today.
+17,At least three students attended the workshop.,Exactly three students attended the workshop.
+18,Mark believes that the shop is open on Sundays.,The shop is open on Sundays.
+19,Emma backed up the database before she installed the software update.,Emma installed the software update after she backed up the database.
+20,Lena plans to bake a cake tomorrow.,Lena will bake a cake tomorrow.
+21,The store closed before the police arrived.,The police arrived after the store had closed.
+22,Either Kim or Jo will present the results tomorrow.,Kim will present the results tomorrow.
+23,Arthur is a lifelong bachelor.,Arthur is legally married.
+24,Only employees are allowed to use this lift. Nora is an employee.,Nora is allowed to use this lift.
+25,Kevin hoped that the key was under the mat.,The key was under the mat.
+26,My dog just ate my homework.,My homework was not eaten by my dog.
+27,Carlos did not pass the exam but Ivan did.,Ivan passed the exam.
+28,The dog just ate my homework.,My homework was completed.
+29,Jia bought a vehicle last week.,Jia bought a motorcycle last week.
+30,The student tried to solve the last problem.,The student solved the last problem.
+31,The printout is a copy of the sketch. Only the printout was torn.,The original sketch was torn.
+32,"The applicant is hired only if the applicant passes the interview, and the applicant failed the interview.",The applicant was hired for the job.
+33,The cyclist was followed by a taxi throughout the race.,A taxi followed the cyclist throughout the race.
+34,"Tom is taller than Ben, and Ben is taller than Raj.",Raj is shorter than Tom.
+35,Exactly one person went to watch the movie,At least one person went to watch the movie
+36,The meeting lasted two hours.,The meeting lasted more than three hours.
+37,The courier delivered the package to the reception desk at noon.,The package was delivered by the courier.
+38,Only two of the five applicants were interviewed.,At least three of the applicants were not interviewed.
+39,The vase fell off the shelf.,The cat knocked the vase off the shelf.
+40,"Hannah knows that if the server crashes, the backup generator kicks in automatically, and she knows the server just crashed.",Hannah knows the backup generator kicked in automatically.
+41,The lights were turned off by the assistant.,The assistant turned on the lights.
+42,"A research group consists of exactly five scientists. Each scientist cited exactly two other scientists in the group. No two scientists cited each other, and no scientist cited themselves.","For every pair of distinct scientists in the group, exactly one scientist cited the other."
+43,Sam bought a book but did not buy a magazine.,Sam bought both a book and a magazine.
+44,The train arrived earlier than expected.,The train arrived late.
+45,"Before the inspector arrived, the chef cleaned the kitchen.",The inspector cleaned the kitchen.
+46,Mateo wrote to ask if the hotel had a pool.,The hotel had a pool.
+47,Anna is taller than Ben and Ben is taller than Chloe.,Chloe is taller than Anna.
+48,Omar missed the last train home on Tuesday.,Omar did not catch the last train home on Tuesday.
+49,Every author who signed the petition received an email. Some authors signed the petition.,Some authors received an email.
+50,If it rains tomorrow the match will be cancelled.,The match will be cancelled.
+51,The scientist who discovered the virus was not invited to the meeting.,The scientist was invited to the meeting.
+52,All of the students passed the exam.,Some of the students failed the exam.
+53,Not all of the twelve students submitted the assignment.,At least one of the twelve students did not submit the assignment.
+54,Several runners finished the race early.,Some runners finished the race early.
+55,The flight might be delayed because of the storm.,The flight is delayed.
+56,Every object in the world is blue.,My favourite dress is pink.
+57,Grace forgot to call her mother on Sunday.,Grace called her mother on Sunday.
+58,Neither the manager nor her assistant attended the meeting.,The assistant did not attend the meeting.
+59,Lena placed the red folder on the desk before leaving the office.,The red folder was on the desk.
+60,I ate breakfast,I ate.
+61,Kenji crossed the finish line after Rahul.,Kenji crossed the finish line before Rahul.
+62,Hannah was born in 1990 and her sister was born in 1995.,Hannah is older than her sister.
+63,"Most birds can fly. Scientists found a new bird, named ""flyowoo"".",The new bird might not be able to fly.
+64,Ethan can run five kilometres without stopping.,Ethan runs five kilometres every day.
+65,Sara has never been to Japan.,Sara visited Tokyo last year.
+66,"The bowl contains exactly two apples and exactly three pears, and no other fruit.",The bowl contains exactly six pieces of fruit.
+67,A man is eating fruit at the table.,A man is eating an apple at the table.
+68,Every nurse at the clinic speaks Spanish. Daniel speaks Spanish.,Daniel is a nurse at the clinic.
+69,Sara forgot to lock the front door.,Sara locked the front door.
+70,The manager hoped that the new policy would reduce costs.,The new policy reduced costs.
+71,Sofia asked whether the train had left.,The train had left.
+72,"Marcus only invests in companies whose CEO he believes holds a chemistry degree; while he knows that the founder of Alternative Energies holds a chemistry degree, he is convinced that Clara Vance has no science background whatsoever - unaware that Clara Vance is the sole founder and CEO of Alternative Energies.",Marcus does not invest in Alternative Energies
+73,The north gate reopened before the west gate. The east gate reopened after the west gate.,The east gate was the first of the three to reopen.
+74,Mary married Ben.,Ben is not Mary's spouse.
+75,No animal in this enclosure is a reptile. The tortoise is a reptile.,The tortoise is not in this enclosure.
+76,Omar missed the last train home on Tuesday.,Omar caught the last train home on Tuesday.
+77,None of the passengers were injured in the crash.,Some passengers were injured in the crash.
+78,"Although Sarah owns three cats, she has never owned a dog.",Sarah does not like dogs.
+79,"Of the two buses, the green one carried more passengers than the silver one.",The silver bus carried as many passengers as the green bus.
+80,"Lena is taller than Omar, and Omar is taller than Pia.",Lena is taller than Pia.
+81,There are exactly five chairs in the meeting room.,There are six chairs in the meeting room.
+82,Kevin realized that his wallet was missing.,Kevin's wallet was missing.
+83,Jamal stopped smoking last year.,Jamal has never smoked.
+84,The shop was closed all day on Sunday.,The shop did not open on Sunday.
+85,Every passenger on the bus had a valid ticket.,All passengers on the bus had tickets.
+86,Exactly three of the eight lamps are switched on.,At least four of the eight lamps are switched on.
+87,Sam adopted a puppy from the shelter.,Sam adopted an animal from the shelter.
+88,Mary loves eating cakes.,Mary does not love eating cakes.
+89,I ate,I ate breakfast
+90,Only two of the ten candidates passed the interview.,Most of the candidates passed the interview.
+91,Sofia has never traveled outside Europe.,Sofia visited Japan last year.
+92,David submitted his assignment two hours before the deadline.,David submitted his assignment after the deadline.
+93,Alice passed her driving test on Monday.,Alice owns a car.
+94,B is taking the module again next semester,B failed the assessment.
+95,My brother was the only person who broke my spectacles.,I was the only person who broke my spectacles.
+96,Each member of the book club read a mystery novel in June.,There was a mystery novel that every member read in June.
+97,The startup acquired the legacy bank.,The legacy bank acquired the startup.
+98,Marcus forgot to lock the front door before leaving.,Marcus locked the front door before leaving.
+99,Tom forgot to send the invoice.,Tom sent the invoice.
+100,Mary crossed the road. She is sick.,Mary is sick.
+101,"The engine starts only if the battery is charged, and the battery was fully charged.",The engine started.
+102,"Anna is taller than Ben, and Ben is taller than Chris.",Chris is taller than Anna.
+103,Ben's bottle only has one colour and it is red.,Ben's bottle has only one colour and it is yellow.
+104,Not every friend brought a gift nobody liked,Some friends brought a gift that someone liked.
+105,The project cost an arm and a leg.,The project was expensive.
+106,The package was delivered by the courier before noon.,The courier delivered the package.
+107,B did not fall asleep during the movie,B enjoyed the movie.
+108,Omar will miss his meeting if the train is delayed.,Omar will miss his meeting.
+109,The mayor was greeted by the children outside the school.,The children greeted the mayor.
+110,Either the spare key is in the drawer or it is in the cupboard. It is not in the drawer.,The spare key is in the cupboard.
+111,"During the meeting, the architect thanked the engineer.","During the meeting, the engineer thanked the architect."
+112,The restaurant is open every day except Sunday.,The restaurant is open on Tuesday.
+113,"All software engineers on the core team have access to the production database, and Priya does not have access to the production database.",Priya is a software engineer on the core team.
+114,"At noon, the oak tree was taller than the pine tree, and the pine tree was taller than the birch tree.","At noon, the oak tree was taller than the birch tree."
+115,Both the blue team and the yellow team finished their runs before the rain started.,The blue team finished before the yellow team.
+116,The security guard forgot to lock the main gate.,The main gate was locked by the security guard.
+117,The suspect pretended to be asleep during the inspection.,The suspect was asleep during the inspection.
+118,"The highway is wider than the avenue, and the avenue is wider than the alley.",The alley is narrower than the highway.
+119,The train departed after the bus arrived.,The bus arrived before the train departed.
+120,I love playing God of War,I love playing video games
+121,A woman is playing the violin on stage.,A woman is playing a musical instrument.
+122,Omar bought a ticket for the concert on Friday.,Omar attended the concert on Friday.
+123,Nadia discovered that the missing cable was in the blue tin.,The missing cable was in the blue tin.
+124,The junior researcher assisted the lead professor.,The lead professor assisted the junior researcher.
+125,The train stopped at every station along the route.,The train stopped at the final station.
+126,Maya's sister works at a hospital.,Maya is a doctor.
+127,The boy pretended to be asleep when his mother walked in.,The boy was asleep when his mother walked in.
+128,It is not true that the bus was not on time.,The bus was on time.
+129,No one in the office except Priya speaks Tamil.,Priya speaks Tamil.
+130,It is not true that the library is never open on weekends.,The library is open on some weekends.
+131,Exactly four students submitted their assignments before the deadline.,At least three students submitted their assignments before the deadline.
+132,None of the guests ate the cake.,Some of the guests ate the cake.
+133,Jun believes that the store closes at ten.,The store closes at ten.
+134,The international flight landed at Changi Airport on Tuesday morning.,The international flight landed in Singapore on Tuesday morning.
+135,"The concert sold out, although the tickets were expensive.",The tickets were expensive.
+136,"The box holds twelve eggs, and six of them are broken.",Half of the eggs in the box are broken.
+137,The store increased its prices last month.,The store reduced its prices last month.
+138,Tom left his only umbrella at home.,Tom brought his umbrella to work.
+139,A receipt is in either the red folder or the blue folder. The red folder is empty.,The receipt is in the blue folder.
+140,Farah voted for Mei on the first ballot. Mei did not cast a vote on that ballot.,Mei voted for Farah on the first ballot.
+141,The bridge was designed by a team of young engineers.,A team of young engineers designed the bridge.
+142,None of the guests stayed after midnight.,A few guests stayed after midnight.
+143,Marco cooked dinner for his sister.,Marco did not wash the dishes.
+144,The manager was praised by the intern.,The manager praised the intern.
+145,Only one of the two badges was printed upside down.,Both badges were printed upside down.
+146,The restaurant stopped serving breakfast at 11:00 AM yesterday.,The restaurant continued serving breakfast at 11:30AM yesterday.
+147,The front door is locked and cannot be opened without a key.,The front door is unlocked.
+148,The doctor prescribed antibiotics to the patient.,The patient received a prescription for antibiotics.
+149,The restaurant has a vegetarian menu.,The restaurant serves vegan dishes.
+150,It is false that the chef did not forget to turn off the oven.,The chef turned off the oven.
+151,Neither Daniel nor Priya attended the morning workshop.,Priya did not attend the morning workshop.
+152,The doctor standing near the actor danced.,The actor danced.
+153,Emma has never visited Japan.,Emma has travelled to Japan before.
+154,Isabel walked her dog in the park after lunch.,Isabel did not bring an umbrella to the park.
+155,The engineer who trained the intern fixed the server.,The intern fixed the server.
+156,None of the students who missed the briefing received a badge. Iman is a student who received a badge.,Iman attended the briefing.
+157,Lisa bought a red dress.,Lisa bought a red skirt.
+158,All five speakers gave exactly one talk each. Two talks were online and the other three were in the hall.,Fewer than half of the speakers gave their talk online.
+159,"At noon, the red rope was longer than the blue rope.","At noon, the blue rope was longer than the red rope."
+160,Aisha stayed home all day on Sunday.,Aisha spent Sunday afternoon at the beach.
+161,Anna did not eat any of the cake.,Anna ate some of the cake.
+162,Tom managed to fix the leaking tap.,Tom fixed the leaking tap.
+163,Peter and Alex are in love.,Peter might be gay.
+164,Jake is 20 and his sister is twice his age.,Jake's sister is 40.
+165,The concert was cancelled due to the haze.,The rain is heavy during concert day.
+166,The team won fewer than five games this season.,The team won seven games this season.
+167,No student in the seminar failed to submit the final report.,Every student in the seminar submitted the final report.
+168,3 children are playing basketball,The children are playing sports
+169,No children were allowed inside the building.,Children were permitted to enter the building.
+170,Wei Jie is a final-year engineering student at SIT.,Wei Jie studies at a university in Singapore.
+171,John finished the report before lunch.,John completed the report after lunch.
+172,Peter likes straight men.,Peter likes straight women.
+173,Not all employees who requested leave were denied approval.,At least one employee who requested leave was not denied approval.
+174,A dog is sleeping under the kitchen table.,A black dog is sleeping under the kitchen table.
+175,Most of the employees take the train to work.,The manager takes the train to work.
+176,All employees must attend the mandatory safety training before starting work.,Employees cannot start work without attending the mandatory safety training.
+177,No student brought a laptop to the exam.,No student brought an old laptop to the exam.
+178,The library does not admit visitors on Sundays.,Visitors cannot enter the library on Sundays.
+179,The keys are either in the car or in the kitchen.,The keys are in the kitchen.
+180,Every room in the building has a window.,The conference room in the building has a window.
+181,Only the interns who finished early received a bonus.,Some interns received a bonus.
+182,Kevin offered to fix the leaking sink.,Kevin fixed the leaking sink.
+183,The bakery sold 12 loaves in the morning and 8 loaves in the afternoon.,The bakery sold more than 15 loaves.
+184,Jack has four brothers and no sisters.,Jack has five siblings.
+185,The library opens at 8 a.m. on weekdays.,The library is crowded every morning.
+186,The red car is faster than the blue car.,The blue car is slower than the red car.
+187,Helen is the biological mother of Lucas.,Lucas is the parent of Helen.
+188,"At noon, exactly four of the twelve lockers were empty.",At least nine of the twelve lockers contained something at noon.
+189,The doctors think the patient may need surgery.,The patient needs surgery.
+190,The river is wider than the canal.,The canal is wider than the river.
+191,The train arrived before the scheduled departure time.,The train arrived after its scheduled departure time.
+192,All of the windows in the house were shut.,One of the windows in the house was open.
+193,The smaller tugboat pulled the cargo ship into the port.,The cargo ship pulled the smaller tugboat into the port.
+194,The company failed to pay the fine on time.,The company paid the fine on time.
+195,"On Monday, the club announced that it planned to hold its Friday rehearsal on Sunday instead.",The rehearsal took place on Sunday.
+196,Only registered members may enter the laboratory.,A person who is not a registered member is allowed to enter the laboratory.
+197,The professor did not invite the student who missed the lecture.,The student who missed the lecture was invited by the professor.
+198,The library closes at 9 PM on weekdays.,The library closes at 9 PM on Saturday.
+199,"If it rains, the match will be moved indoors.",It rained today.
+200,The dog slept under the table.,The table was broken.
+201,Nora has never visited Japan.,Nora visited Japan last year.
+202,"Elena knows that the author of Crimson Tide won a major literary award, though she has no idea that her neighbor, David, wrote the book.",Elena knows that her neighbor David won a major literary award.
+203,The cargo ship departed the harbor at dawn on Monday and the storm hit at noon that same day.,The storm hit before the cargo ship departed.
+204,The film was released in 2019 and won its only award two years later.,The film won an award in 2020.
+205,5 students pass the exam.,More than 3 students have pass the exam.
+206,"Ten passengers boarded an empty bus and four got off at the first stop, and no one else boarded.",Six passengers remained on the bus after the first stop.
+207,Nadia suspected that the missing cable was in the blue tin.,The missing cable was in the blue tin.
+208,The doctor who treated the senator wrote a book.,The senator wrote a book.
+209,"On her first read of the report, Mei stopped for breakfast one page before the end.",Mei had already read the entire report when she stopped for breakfast.
+210,The doctor near the actor danced.,The actor danced.
+211,The witness alleged that the suspect fled the country.,The suspect fled the country.
+212,The report was not written by Sam.,The report was written by Lisa.
+213,Only employees with at least five years of experience are eligible for promotion.,An employee with four years of experience cannot be promoted.
+214,My water bottle is green.,My water bottle is full.
+215,The shop was open on Tuesday and closed on Wednesday.,The shop was open on Wednesday.
+216,Ruth adopted a puppy from the shelter on Friday.,Ruth became the owner of a young dog.
+217,All researchers except Daniel submitted their reports before the deadline.,Daniel was the only researcher who did not submit his report before the deadline.
+218,The scientist published her findings in a journal.,The scientist made her research findings publicly available in a journal.
+219,Emma owns three dogs.,Emma has at least one dog.
+220,The only colour of the road is black.,The road is red.
+221,James did not attend the football match.,James watched the football match at the stadium.
+222,"While the lawyer spoke to the judge, the clerk typed the transcript.",The judge typed the transcript.
+223,It is not true that the baker did not burn the bread.,The baker burned the bread.
+224,The bullet went through his head,He is perfectly fine and healthy
+225,Noah shared thirty-six stickers equally among his four friends.,Each friend received nine stickers.
+226,The tall woman in the red coat bought a newspaper.,The woman bought a newspaper.
+227,The mechanic told me the repair would take two days.,The repair took two days.
+228,Ava owns a bicycle and a helmet.,Ava owns a bicycle.
+229,"Most birds can fly, and penguins are birds.",Penguins can fly.
+230,The chef chopped the onions before he heated the olive oil in the pan.,The chef heated the olive oil in the pan before he chopped the onions.
+231,Peter likes men.,Peter is gay.
+232,Marcus believes every student knows a teacher,Marcus believes every teacher is known by a student
+233,Farah voted for Mei on the first ballot.,Mei voted for Farah on the first ballot.
+234,The chair wobbles whenever someone sits on it.,The chair is unstable.
+235,Peter's most favourite sport is badminton.,Peter plays frisbee everytime he goes to the field.
+236,Every parcel in this cupboard is sealed. This blue parcel is in the cupboard.,This blue parcel is sealed.
+237,The flight departed at 8 AM.,The flight arrived on time.
+238,The concert was held outdoors despite the rain.,The concert took place inside a building.
+239,The shop is open from Monday to Friday.,The shop is open on Saturday.
+240,All the students passed the exam.,No students failed the exam.
+241,Maya sold her bike to Leo.,Leo bought a bike from Maya.
+242,The student that the professor praised looked nervous.,The professor looked nervous.
+243,Not only Ana but also Ben finished the marathon.,Ben finished the marathon.
+244,Rita washed the cups before she dried them.,Rita dried the cups after washing them.
+245,Peter's most favourite sport is badminton.,Peter plays badminton everyday.
+246,Both students failed the exam,Atleast one student passed the exam
+247,More than half of the thirty committee members voted for the proposal.,Exactly twenty committee members voted for the proposal.
+248,The streetlights stayed off throughout the entire night.,The streetlights were switched on during the night.
+249,The meeting started at 9am and lasted two hours.,The meeting ended at noon.
+250,She studies computer science,She is going to be a mcdonald's employee
+251,The cat hid underneath the sofa.,The cat was sitting on top of the sofa.
+252,All five employees attended the meeting.,None of the five employees attended the meeting.
+253,The new phone has a larger screen than the old model.,The new phone is more expensive than the old model.
+254,All the tickets were checked at the entrance.,Some tickets were checked at the entrance.
+255,The sky was cloudy when the hikers left the campsite.,It rained during the hikers' journey.
+256,Neither John nor Peter attended the meeting.,John did not attend the meeting.
+257,Miks has 2 brothers and a sister,Miks is the only child in the family
+258,It is not uncommon for trains to arrive late during heavy rain.,Trains occasionally arrive late during heavy rain.
+259,He locked the door before leaving the house.,The door is locked.
+260,Every student in SUTD must complete at least one internship before graduation.,A student cannot graduate without completing an internship.
+261,Every parcel in the van had a red sticker. One of those parcels was addressed to Hana.,A parcel addressed to Hana had a red sticker.
+262,Every dish on today's lunch menu comes with a bread roll except the pumpkin soup. The rice bowl is on today's menu.,The rice bowl comes with a bread roll.
+263,John is good at studying.,John scores very well in his academics.
+264,Lina managed to finish the marathon.,Lina finished the marathon.
+265,"The cat is sleeping on the sofa, not on the bed.",The cat is sleeping on the bed.
+266,The report suggests that the bridge might be unsafe.,The bridge is unsafe.
+267,The woman borrowed a book from the library.,The woman took a book on loan from the library.
+268,All mammals are warm-blooded animals. Whales are mammals.,Whales are warm-blooded animals.
+269,The exam was not impossible to pass.,It was possible to pass the exam.
+270,Every runner who finished the race got a towel. Ben got a towel.,Ben finished the race.
+271,Only the red car was damaged in the accident.,The blue car was damaged in the accident.
+272,Liam ordered a vegetarian dish for lunch because he is avoiding meat this week.,Liam ordered a mushroom risotto for lunch.
+273,Omar believes that the train has left.,The train has left.
+274,My water is toxic.,My water looks clear.
+275,Two of the five engineers in the lab speak German.,"Elena, one of the engineers in the lab, speaks German."
+276,The meeting ended before the fire alarm went off.,The fire alarm went off before the meeting ended.
+277,B has not started writing the report,B completed the report.
+278,All employees in the department completed the safety training.,At least one employee in the department did not complete the safety training.
+279,Carrie's dog barks at every dog owner.,Carrie's dog never barks at Carrie.
+280,"At the rehearsal, Lina was introduced to the guest speaker by Joel.",Joel introduced Lina to the guest speaker.
+281,The museum on Orchard Road reopened after renovations.,The museum on Orchard Road reopened after renovations that cost millions.
+282,Yara did not attend the lecture and Finn did not either.,Finn attended the lecture.
+283,The only people in the room are Alice and Ben. Alice is standing and Ben is sitting.,Everyone in the room is standing.
+284,Ravi knows that the library closes at six.,The library closes at six.
+285,Chicken rice is Singapore's most popular food.,Chicken rice's price is rising in Singapore.
+286,Not every guest enjoyed the dinner.,Every guest enjoyed the dinner.
+287,Neither the red suitcase nor the blue suitcase belongs to Maya.,The blue suitcase belongs to Maya.
+288,Olga sold her old piano last week.,Olga sold her old piano last week because she was moving abroad.
+289,Priya managed to finish the marathon.,Priya finished the marathon.
+290,The basketball team won the competition.,The basketball team got first place at the competition.
+291,The ticket costs 20 dollars.,The ticket costs more than 30 dollars.
+292,"Despite initially denying any involvement, the witness eventually admitted that she had seen the suspect enter the building.",The witness eventually confirmed having seen the suspect at the building.
+293,At Monday's ceremony Ava arrived before Noah.,At Monday's ceremony Noah arrived before Ava.
+294,None of the cyclists in the club skipped the safety check.,Not all of the cyclists in the club did the safety check.
+295,"If the security alarm is activated, either the front door is unlocked or the back window is open, but not both. The alarm was not activated. The front door was locked.",The back window was closed.
+296,The phone's battery was at 80 percent when Sam checked it.,Sam had charged the phone that morning.
+297,The sofa did not fit through the door because it was too wide.,The sofa was too wide.
