@@ -1,6 +1,6 @@
 # Constrained decoding (Task 3 extension)
 
-Same checkpoint (`task3/runs/baseline/best.pt`), same tokenizer, same frozen benchmarks, no retraining. One run evaluates **both** decoders in the same process, so device, warm-up, prompt format (`Request: ...\nJSON:`), budget (100 new tokens), stopping rule (EOS) and timing boundary are identical. Nothing is repaired after generation.
+Same baseline checkpoint and tokenizer, same frozen benchmarks, no retraining. One run evaluates **both** decoders in the same process, so device, warm-up, prompt format (`Request: ...\nJSON:`), budget (100 new tokens), stopping rule (EOS) and timing boundary are identical. Nothing is repaired after generation.
 
 ## Method
 
@@ -37,22 +37,19 @@ Checks already done without the real checkpoint:
 
 ## Run it
 
-From the repository root, on the machine that has the baseline run folder:
+From the repository root, install the dependencies and place the supplied checkpoint and tokenizer at the paths in [the reproduction guide](README.md#reproduce-the-saved-baseline). These commands also work on Colab or Kaggle after extracting the package and changing into its root.
 
-```powershell
-venv/Scripts/python.exe -m unittest task3/test_constrained_decoding.py -v
-venv/Scripts/python.exe -u task3/constrained_decoding.py --checkpoint task3/runs/baseline/best.pt --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/decoding_synthetic
-venv/Scripts/python.exe -u task3/constrained_decoding.py --checkpoint task3/runs/baseline/best.pt --tokenizer task3/runs/baseline/tokenizer --device cuda --evaluation-files task3/review/human_test.jsonl task3/review/ai_challenge.jsonl --output task3/runs/decoding_review
+```text
+python task3/constrained_decoding.py --checkpoint task3/best.pt --tokenizer task3/tokenizer --device auto --output task3/runs/decoding_synthetic
+python task3/constrained_decoding.py --checkpoint task3/best.pt --tokenizer task3/tokenizer --device auto --evaluation-files task3/review/human_test.jsonl task3/review/ai_challenge.jsonl --output task3/runs/decoding_review
+python task3/measure_constraint_overhead.py --device cuda --checkpoint task3/best.pt --tokenizer task3/tokenizer
 ```
 
-On Colab or Kaggle (GPU runtime), upload the repo plus `best.pt` and the `tokenizer/` folder into `task3/runs/baseline/`. Then:
+The overhead diagnostic shown uses CUDA. Use `--device cpu` for a CPU diagnostic. To run the decoder unit tests against the supplied tokenizer, first point `TASK3_TOKENIZER` at `task3/tokenizer`. For example, in PowerShell:
 
-```python
-!pip install -q "transformers>=4.40,<5" einops
-%cd NLP-Final-Project-Team-24-main
-!python -m unittest task3/test_constrained_decoding.py
-!python -u task3/constrained_decoding.py --checkpoint task3/runs/baseline/best.pt --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/decoding_synthetic
-!python -u task3/constrained_decoding.py --checkpoint task3/runs/baseline/best.pt --tokenizer task3/runs/baseline/tokenizer --device cuda --evaluation-files task3/review/human_test.jsonl task3/review/ai_challenge.jsonl --output task3/runs/decoding_review
+```powershell
+$env:TASK3_TOKENIZER = (Resolve-Path task3/tokenizer).Path
+python -m unittest task3/test_constrained_decoding.py -v
 ```
 
 The first run covers the 528 + 132 synthetic tests. It runs each example twice (once per decoder), so it takes roughly twice the baseline's evaluation time. Each output folder contains:

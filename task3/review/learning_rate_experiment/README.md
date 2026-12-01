@@ -68,13 +68,13 @@ Add `--plot` if matplotlib is available. Re-audit all saved alternative predicti
 python task3/score_predictions.py task3/review/learning_rate_experiment/lr_2e5_predictions --splits test test_compositional human_test ai_challenge
 ```
 
-The completed training/evaluation commands are below. The scripts refuse to overwrite an existing nonempty run directory; use fresh paths for a new experiment.
+The commands below reproduce the alternative run from the original Task 2 small checkpoint. See the [retraining guide](../../README.md#retrain-from-the-task-2-small-checkpoint) for its input path. The scripts refuse to overwrite an existing nonempty run directory; use fresh paths for a new experiment.
 
 ```powershell
 $env:HF_HUB_OFFLINE = "1"
-venv/Scripts/python.exe -u task3/train.py --checkpoint "C:\Users\thoai\Downloads\model.pt" --tokenizer task3/runs/baseline/tokenizer --device cuda --epochs 3 --batch-size 4 --seed 24 --lr 2e-5 --output task3/runs/lr_2e5
+python -u task3/train.py --checkpoint task3/initial-task2-small.pt --tokenizer task3/tokenizer --device auto --epochs 3 --batch-size 4 --seed 24 --lr 2e-5 --output task3/runs/lr_2e5
 python task3/summarize_learning_rate_experiment.py
-venv/Scripts/python.exe -u task3/train.py --mode evaluate --checkpoint task3/runs/lr_2e5/best.pt --tokenizer task3/runs/lr_2e5/tokenizer --device cuda --evaluation-files task3/data/test.jsonl task3/data/test_compositional.jsonl task3/review/human_test.jsonl task3/review/ai_challenge.jsonl --output task3/runs/lr_2e5_eval
+python -u task3/train.py --mode evaluate --checkpoint task3/runs/lr_2e5/best.pt --tokenizer task3/runs/lr_2e5/tokenizer --device auto --evaluation-files task3/data/test.jsonl task3/data/test_compositional.jsonl task3/review/human_test.jsonl task3/review/ai_challenge.jsonl --output task3/runs/lr_2e5_eval
 python task3/score_predictions.py task3/runs/lr_2e5_eval --splits test test_compositional human_test ai_challenge
 python task3/summarize_learning_rate_experiment.py --include-test-results
 ```

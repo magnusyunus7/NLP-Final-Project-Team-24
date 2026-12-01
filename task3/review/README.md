@@ -17,7 +17,7 @@ The following commands describe the initial conversion and evaluation from the r
 
 ```powershell
 python task3/prepare_human_test.py
-venv/Scripts/python.exe -u task3/train.py --mode evaluate --checkpoint task3/runs/baseline/best.pt --tokenizer task3/runs/baseline/tokenizer --device cuda --evaluation-files task3/review/human_test.jsonl --output task3/runs/human_eval
+python -u task3/train.py --mode evaluate --checkpoint task3/best.pt --tokenizer task3/tokenizer --device auto --evaluation-files task3/review/human_test.jsonl --output task3/runs/human_eval
 python task3/score_predictions.py task3/runs/human_eval --splits human_test
 ```
 
@@ -38,7 +38,7 @@ Keep the frozen requests and labels unchanged for the same-checkpoint constraine
 To reproduce the baseline evaluation:
 
 ```powershell
-venv/Scripts/python.exe -u task3/train.py --mode evaluate --checkpoint task3/runs/baseline/best.pt --tokenizer task3/runs/baseline/tokenizer --device cuda --evaluation-files task3/review/ai_challenge.jsonl --output task3/runs/ai_challenge_eval
+python -u task3/train.py --mode evaluate --checkpoint task3/best.pt --tokenizer task3/tokenizer --device auto --evaluation-files task3/review/ai_challenge.jsonl --output task3/runs/ai_challenge_eval
 python task3/score_predictions.py task3/runs/ai_challenge_eval --splits ai_challenge
 ```
 

@@ -80,56 +80,38 @@ python task3/build_dataset.py
 
 Only the Python standard library is required. Seed: 24. The generator validates JSON/target consistency, allowed values, required fields, temporal line-chart restrictions, duplicate requests and IDs, template separation, and held-out combination separation before writing files. It only writes the dataset files in `task3/data/`; it does not load or modify any model checkpoint.
 
-## Next step: train the baseline
+## Reproduce the saved baseline
 
-`train.py` reuses the team's model classes and AdamW from the notebook without executing its experiment cells. It loads the supplied **small** Task 2 weights, trains on the JSON response plus EOS, and selects `best.pt` using development response-token loss. The initial recipe is 3 epochs, batch size 4, constant learning rate 5e-5, weight decay 0.01, and gradient clipping at norm 1. This is a starting experiment, not a tuned result. It does not implement constrained decoding yet.
+Use the project files and the model and tokenizer supplied in the Task 3 reproduction ZIP. Extract the ZIP as a folder, or extract its contents into a checkout. From the root (the folder containing the notebook), confirm these paths:
 
-Run the following from the repository root in your GPU environment. Install a CUDA-enabled PyTorch build appropriate for that environment if it is not already supplied. These requirements otherwise use the environment's installed package versions; save `python -m pip freeze` with your final experiment for reproducibility.
+- Model weights: `task3/best.pt` (500,190,026 bytes)
+- Tokenizer: `task3/tokenizer/`, including `vocab.json`, `merges.txt`, `tokenizer_config.json`, and `special_tokens_map.json`
+- Frozen data and saved results: `task3/data/` and `task3/review/`
 
-```powershell
+The checkpoint SHA-256 is `bad1486305fecf2f4c89a2f7a677c9b179b02f19072942c1be8426af8d7be939`. On PowerShell, verify it with `Get-FileHash -Algorithm SHA256 task3/best.pt`. These commands use the supplied tokenizer and do not need to fetch it. Activate a Python environment first. For GPU evaluation, use a CUDA-enabled PyTorch installation. The commands use `--device auto`, which chooses CUDA when available and CPU otherwise.
+
+```text
 python -m pip install -r task3/requirements.txt
-python task3/train.py --mode check --checkpoint "C:\Users\thoai\Downloads\model.pt"
-```
-
-For Kaggle or a cluster, replace the checkpoint path with its uploaded location. The tokenizer is downloaded on first use unless `--tokenizer` points to a local GPT-2 tokenizer directory. The check command loads weights and tokenizes the data, but does not train or save outputs.
-
-First run a small smoke test on 8 training and 8 validation examples:
-
-```powershell
-python task3/train.py --checkpoint "C:\Users\thoai\Downloads\model.pt" --device cuda --limit 8 --epochs 1 --output task3/runs/smoke
-```
-
-Then run the full baseline:
-
-```powershell
-python task3/train.py --checkpoint "C:\Users\thoai\Downloads\model.pt" --device cuda --output task3/runs/baseline
-```
-
-Evaluate the selected checkpoint separately:
-
-```powershell
-python task3/train.py --mode evaluate --checkpoint task3/runs/baseline/best.pt --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/baseline_eval
-```
-
-The evaluator saves per-example generated responses and basic baseline metrics: JSON parse validity, four-field accuracy, object exact match, latency, and token counts. Run the standard-library audit below to add schema compliance and micro precision/recall/F1. The audit also rejects nonfinite constants and ambiguous duplicate keys for field/schema scoring; duplicate keys can still count as JSON-parsable. Use `audit_metrics.json` for correctness scores and `metrics.json` for latency. Generation is greedy over the full vocabulary, with no JSON repair, constraints, or KV caching. The timer includes token decoding steps on the device and token selection overhead, but excludes prompt tokenization and final text decoding. Keep this boundary identical when adding constrained decoding.
-
-```powershell
+python task3/train.py --mode evaluate --checkpoint task3/best.pt --tokenizer task3/tokenizer --device auto --output task3/runs/baseline_eval
 python task3/score_predictions.py task3/runs/baseline_eval
 ```
 
-### Local Windows environment
+The default evaluation covers the wording and compositional tests. Use [the constrained-decoding commands](CONSTRAINED_DECODING.md#run-it) for the paired comparison on all four splits. Use `audit_metrics.json` for correctness scores and `metrics.json` for baseline latency. Generation is greedy with no output repair or KV cache. Timing includes model steps and token selection, and excludes prompt tokenization and final text decoding.
 
-The project-local virtual environment is `venv/`; the system `python` initially had CPU-only PyTorch. Use `venv/Scripts/python.exe` to select the GPU-enabled installation. Keep the tokenizer cache local by setting these variables in the PowerShell session that launches training:
+[Archived results](review/constrained_decoding_results/) and [learning-rate records](review/learning_rate_experiment/) are available for inspecting the reported scores without downloading dependencies or running inference.
 
-```powershell
-$env:HF_HOME = Join-Path (Get-Location) "venv/huggingface"
-$env:HF_HUB_DISABLE_IMPLICIT_TOKEN = "1"
-venv/Scripts/python.exe -u task3/train.py --checkpoint "C:\Users\thoai\Downloads\model.pt" --device cuda --output task3/runs/baseline
+## Retrain from the Task 2 small checkpoint
+
+Retraining requires access to the original Task 2 English NLI **GPT-2 small** checkpoint. Put it at `task3/initial-task2-small.pt` or replace that argument with its location. The reproduction ZIP supplies the final Task 3 evaluation checkpoint. `train.py` extracts the team's GPT-2 classes and AdamW from the main notebook, masks the prompt from the loss, supervises the JSON response and EOS, and selects the checkpoint by minimum development response-token loss.
+
+```text
+python task3/train.py --mode check --checkpoint task3/initial-task2-small.pt --tokenizer task3/tokenizer --device auto
+python task3/train.py --checkpoint task3/initial-task2-small.pt --tokenizer task3/tokenizer --device auto --limit 8 --epochs 1 --output task3/runs/smoke
+python task3/train.py --checkpoint task3/initial-task2-small.pt --tokenizer task3/tokenizer --device auto --epochs 3 --batch-size 4 --seed 24 --lr 5e-5 --output task3/runs/baseline
+python task3/train.py --checkpoint task3/initial-task2-small.pt --tokenizer task3/tokenizer --device auto --epochs 3 --batch-size 4 --seed 24 --lr 2e-5 --output task3/runs/lr_2e5
 ```
 
-The script prints the total and unfrozen parameter counts and checks gradients for every GPT-2 language-model parameter after the first backward pass. The notebook also contains an unused `pooler_dense` layer; it is included in the optimizer but has no role in next-token prediction and receives no gradients. No GPT-2 transformer or embedding weights are frozen. Run settings record package versions, GPU name, data hashes, and training/validation sample counts.
-
-All checkpoints/logs are saved under `task3/runs/`, which is ignored by git. The input checkpoint is never overwritten. Use a fresh output directory for each experiment. Training saves the best model at each epoch; optimizer-state resumption is not implemented, so interrupted runs need a fresh run directory. A run using `--limit` is only a smoke test and must not be reported as the full experiment.
+Both full runs use weight decay 0.01 and gradient clipping at norm 1. Training records include package versions, GPU name, data hashes, and split sizes. The GPT-2 language-model parameters all receive gradients. The notebook's unused pooler has no role in next-token prediction. Use an empty output folder for each run. The `--limit` example is only a smoke test.
 
 ## Completed local baseline (30 November 2026)
 
@@ -147,18 +129,9 @@ Training including epoch validation/checkpoint saves took 136.4 seconds. Peak Py
 | Micro precision / recall / F1 | 100% / 100% / 100% | 100% / 100% / 100% |
 | Mean generation latency | 0.364 seconds | 0.393 seconds |
 
-These are actual results from one run (seed 24), on the synthetic dataset described above. They establish that the baseline pipeline learns this controlled task. They do not establish real-user performance or any benefit from constrained decoding, which has not been implemented. With baseline validity already at 100%, this benchmark alone has no room to show a validity improvement. Add an independent human-written or explicitly defined stress-test benchmark before drawing broader conclusions; keep it separate from tuning data and report it separately.
+These results describe one seeded run on the controlled synthetic dataset. The separate human-written and AI-written review sets are documented in [the review README](review/README.md). The paired decoder comparison and learning-rate experiment are summarized below.
 
-Local artifacts:
-
-- Model: `task3/runs/baseline/best.pt`
-- Training settings and versions: `task3/runs/baseline/run_config.json`
-- Loss history: `task3/runs/baseline/history.json`
-- Weight-update verification: `task3/runs/baseline/weight_update_check.json`
-- Generated answers and latency: `task3/runs/baseline_eval/*_predictions.jsonl`
-- Audited correctness scores: `task3/runs/baseline_eval/audit_metrics.json`
-- Timing statistics: `task3/runs/baseline_eval/metrics.json`
-- Installed package snapshot: `task3/requirements-local-lock.txt` (the CUDA torch wheel uses the official `https://download.pytorch.org/whl/cu128` index)
+The original training run saved its model in `task3/runs/baseline/`. The reproduction copy is `task3/best.pt`. The archived training config, loss history, validity and accuracy results, and weight-update evidence are in [the learning-rate experiment folder](review/learning_rate_experiment/). The [package snapshot](requirements-local-lock.txt) records the original versions.
 
 ## Completed extensions (1 December 2026)
 
