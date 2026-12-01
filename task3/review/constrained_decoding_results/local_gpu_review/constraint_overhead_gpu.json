@@ -1,0 +1,10 @@
+{
+  "device": "cuda",
+  "steps": 965,
+  "constraint_us_per_step_mean": 160.7615541403756,
+  "constraint_us_per_step_median": 125.79999747686088,
+  "constraint_us_per_step_max": 6377.500016242266,
+  "model_ms_per_step_mean": 16.281749430224732,
+  "constraint_share_of_step_percent": 0.9777190010287413,
+  "constraint_ms_per_request_mean": 3.8783724936365616
+}

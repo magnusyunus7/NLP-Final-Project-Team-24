@@ -1,0 +1,148 @@
+{
+  "selection": {
+    "criterion": "minimum development response-token loss; tie favors original baseline",
+    "preferred_run_on_dev_loss": "baseline",
+    "preferred_learning_rate": 5e-05,
+    "best_epochs": {
+      "baseline": 3,
+      "lr_2e5": 3
+    },
+    "best_dev_losses": {
+      "baseline": 1.7636629679704287e-06,
+      "lr_2e5": 7.0360748136313244e-06
+    },
+    "test_metrics_used_for_selection": false,
+    "existing_decoding_comparison_checkpoint": "task3/runs/baseline/best.pt"
+  },
+  "controlled_settings": {
+    "checkpoint": "C:\\Users\\thoai\\Downloads\\model.pt",
+    "epochs": 3,
+    "batch_size": 4,
+    "seed": 24,
+    "max_length": 256,
+    "limit": 0,
+    "device": "cuda",
+    "train_examples": 1760,
+    "dev_examples": 528,
+    "trainable_parameters": 125030400,
+    "frozen_parameters": 0,
+    "dataset_sha256": {
+      "train": "0abac7ffc79aae2a581c86f1e87684b5d474f40ee1c14634f1898a3547521d55",
+      "dev": "b11f14fbb0ae2716449ee68f1233cc9c2a038ccc96b34cc5f71b38ac2145c29d"
+    },
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "transformers": "4.57.6",
+      "einops": "0.8.2"
+    }
+  },
+  "single_seed_limitation": "One run per learning rate, seed 24. No statistical superiority claim.",
+  "runs": {
+    "baseline": {
+      "learning_rate": 5e-05,
+      "best_epoch": 3,
+      "best_dev_response_token_loss": 1.7636629679704287e-06,
+      "training_seconds_including_validation": 136.39382690002094,
+      "checkpoint": "task3/runs/baseline/best.pt",
+      "test_scores": {
+        "test": {
+          "examples": 528,
+          "json_validity": 1.0,
+          "schema_compliance": 1.0,
+          "object_exact_match": 1.0,
+          "field_accuracy": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0,
+          "micro_f1": 1.0,
+          "outputs_with_duplicate_keys": 0
+        },
+        "test_compositional": {
+          "examples": 132,
+          "json_validity": 1.0,
+          "schema_compliance": 1.0,
+          "object_exact_match": 1.0,
+          "field_accuracy": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0,
+          "micro_f1": 1.0,
+          "outputs_with_duplicate_keys": 0
+        },
+        "human_test": {
+          "examples": 20,
+          "json_validity": 1.0,
+          "schema_compliance": 1.0,
+          "object_exact_match": 1.0,
+          "field_accuracy": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0,
+          "micro_f1": 1.0,
+          "outputs_with_duplicate_keys": 0
+        },
+        "ai_challenge": {
+          "examples": 20,
+          "json_validity": 1.0,
+          "schema_compliance": 1.0,
+          "object_exact_match": 0.95,
+          "field_accuracy": 0.9875,
+          "micro_precision": 0.9875,
+          "micro_recall": 0.9875,
+          "micro_f1": 0.9875,
+          "outputs_with_duplicate_keys": 0
+        }
+      }
+    },
+    "lr_2e5": {
+      "learning_rate": 2e-05,
+      "best_epoch": 3,
+      "best_dev_response_token_loss": 7.0360748136313244e-06,
+      "training_seconds_including_validation": 109.69973520000349,
+      "checkpoint": "task3/runs/lr_2e5/best.pt",
+      "test_scores": {
+        "test": {
+          "examples": 528,
+          "json_validity": 1.0,
+          "schema_compliance": 1.0,
+          "object_exact_match": 1.0,
+          "field_accuracy": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0,
+          "micro_f1": 1.0,
+          "outputs_with_duplicate_keys": 0
+        },
+        "test_compositional": {
+          "examples": 132,
+          "json_validity": 1.0,
+          "schema_compliance": 1.0,
+          "object_exact_match": 1.0,
+          "field_accuracy": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0,
+          "micro_f1": 1.0,
+          "outputs_with_duplicate_keys": 0
+        },
+        "human_test": {
+          "examples": 20,
+          "json_validity": 1.0,
+          "schema_compliance": 1.0,
+          "object_exact_match": 1.0,
+          "field_accuracy": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0,
+          "micro_f1": 1.0,
+          "outputs_with_duplicate_keys": 0
+        },
+        "ai_challenge": {
+          "examples": 20,
+          "json_validity": 1.0,
+          "schema_compliance": 1.0,
+          "object_exact_match": 1.0,
+          "field_accuracy": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0,
+          "micro_f1": 1.0,
+          "outputs_with_duplicate_keys": 0
+        }
+      }
+    }
+  }
+}

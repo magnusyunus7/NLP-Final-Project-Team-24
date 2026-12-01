@@ -1,0 +1,30 @@
+{
+  "checkpoint": "task3/runs/baseline/best.pt",
+  "checkpoint_sha256": "bad1486305fecf2f4c89a2f7a677c9b179b02f19072942c1be8426af8d7be939",
+  "tokenizer": "task3/runs/baseline/tokenizer",
+  "device": "cpu",
+  "gpu": null,
+  "decoders": [
+    "unconstrained",
+    "constrained"
+  ],
+  "max_new_tokens": 100,
+  "top_k": 64,
+  "limit": 0,
+  "prompt_format": "Request: <request>\nJSON:",
+  "constraint": {
+    "legal_objects": 220,
+    "legal_strings": 440,
+    "serialisation": "compact JSON, key order metric, dimension, aggregation, chart_type, optional leading space",
+    "setup_seconds_excluded": 0.20421527700000297
+  },
+  "benchmarks": {
+    "/home/claude/proj/NLP-Final-Project-Team-24-main/task3/data/test.jsonl": "9b6f438c5f6cf37dd5ab89fbe262ded4958d2b3755acd3af4e139d7fe3adaf48",
+    "/home/claude/proj/NLP-Final-Project-Team-24-main/task3/data/test_compositional.jsonl": "4e625131d9a7dc172d8d2d360568b60311ebc9f71c13a504c10914e39cbbb32d"
+  },
+  "order": "decoders alternate per example (even index: listed order; odd index: reversed)",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6"
+  }
+}

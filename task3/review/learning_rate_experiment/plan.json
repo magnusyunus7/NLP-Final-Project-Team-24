@@ -1,0 +1,23 @@
+{
+  "experiment": "one-factor learning-rate sensitivity",
+  "planned_before_new_training": true,
+  "baseline_learning_rate": 5e-05,
+  "alternative_learning_rate": 2e-05,
+  "epochs": 3,
+  "batch_size": 4,
+  "seed": 24,
+  "weight_decay": 0.01,
+  "training_examples": 1760,
+  "dev_examples": 528,
+  "initial_checkpoint": "C:\\Users\\thoai\\Downloads\\model.pt",
+  "initial_checkpoint_sha256": "b843364827c4e8ed1947761a9be84420c4c503c6f0cc1c1d99bbc31171a27253",
+  "dataset_sha256": {
+    "train": "0abac7ffc79aae2a581c86f1e87684b5d474f40ee1c14634f1898a3547521d55",
+    "dev": "b11f14fbb0ae2716449ee68f1233cc9c2a038ccc96b34cc5f71b38ac2145c29d"
+  },
+  "checkpoint_selection": "minimum development response-token loss within each run",
+  "learning_rate_comparison": "development loss, with one seed per setting; report test performance only after selecting epoch using dev",
+  "test_policy": "test sets excluded from training and checkpoint selection; existing tests already observed for baseline; alternative fixed before its test results",
+  "decoding_comparison_policy": "keep original baseline checkpoint unchanged for the already completed constrained versus unconstrained comparison",
+  "training_run_directory": "task3/runs/lr_2e5"
+}

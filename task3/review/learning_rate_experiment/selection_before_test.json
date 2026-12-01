@@ -1,0 +1,15 @@
+{
+  "criterion": "minimum development response-token loss; tie favors original baseline",
+  "preferred_run_on_dev_loss": "baseline",
+  "preferred_learning_rate": 5e-05,
+  "best_epochs": {
+    "baseline": 3,
+    "lr_2e5": 3
+  },
+  "best_dev_losses": {
+    "baseline": 1.7636629679704287e-06,
+    "lr_2e5": 7.0360748136313244e-06
+  },
+  "test_metrics_used_for_selection": false,
+  "existing_decoding_comparison_checkpoint": "task3/runs/baseline/best.pt"
+}

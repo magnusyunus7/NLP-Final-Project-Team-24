@@ -60,8 +60,10 @@ These are supplemental results on 20 AI-written examples, separate from the subm
 
 ## Split with your groupmate
 
+The teammate's constrained-decoding implementation has now been integrated and verified. See `../CONSTRAINED_DECODING.md` for the method, eight passing tests, supplied CPU comparisons on all 700 cases, and the local paired GPU comparison on the 40 review cases. The files under `constrained_decoding_results/` contain the received results and separately labelled local GPU results. The work split below is retained as the original handoff plan; constrained decoding and its comparison are now completed for the existing baseline.
+
 - You: human-written sheet, label review, baseline results, and report text about the dataset/limitations.
 - Groupmate: constrained generation using the existing `schema.json` and the same `baseline/best.pt` checkpoint/tokenizer.
 - Together: evaluate both decoding methods on identical frozen benchmarks; compare validity, field/object accuracy, precision/recall/F1, and latency. Keep device, timing boundaries, generation budget, and prompt format the same. Report complete outputs and failure counts, rather than silently repairing invalid JSON.
 
-One additional hyperparameter training run is still needed to meet the proposal's exploration plan. Choose it using dev data, independently of the final test results. Retrain from the original Task 2 checkpoint for that experiment, and keep it separate from the same-model decoding comparison.
+The additional hyperparameter experiment is now complete: a full 3-epoch run at learning rate 2e-5 was compared with the original 5e-5 run, with all other training settings fixed. The original run had lower development loss, while the alternative answered the one previously missed AI challenge correctly. The original baseline remains the fixed model for the decoding comparison. See `learning_rate_experiment/README.md` for the controlled setup, learning curves, all test scores, and a suggested report paragraph.

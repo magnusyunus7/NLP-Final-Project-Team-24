@@ -1,0 +1,9 @@
+run,learning_rate,split,examples,json_validity,schema_compliance,object_exact_match,field_accuracy,micro_precision,micro_recall,micro_f1,outputs_with_duplicate_keys
+baseline,5e-05,test,528,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0
+baseline,5e-05,test_compositional,132,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0
+baseline,5e-05,human_test,20,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0
+baseline,5e-05,ai_challenge,20,1.0,1.0,0.95,0.9875,0.9875,0.9875,0.9875,0
+lr_2e5,2e-05,test,528,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0
+lr_2e5,2e-05,test_compositional,132,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0
+lr_2e5,2e-05,human_test,20,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0
+lr_2e5,2e-05,ai_challenge,20,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0

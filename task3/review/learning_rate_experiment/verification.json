@@ -1,0 +1,10 @@
+{
+  "all_196_language_model_tensors_changed_from_initial_checkpoint": true,
+  "checkpoint_sha256": {
+    "baseline": "bad1486305fecf2f4c89a2f7a677c9b179b02f19072942c1be8426af8d7be939",
+    "lr_2e5": "6c3d9043c2b4b9d18252ec91d11a3f3856be77c84efbb150344e7fcfc205ef45"
+  },
+  "original_baseline_checkpoint_preserved": true,
+  "tokenizer_vocabulary_merges_and_special_tokens_identical": true,
+  "training_and_dev_bytes_match_original_baseline_hashes": true
+}

@@ -159,3 +159,9 @@ Local artifacts:
 - Audited correctness scores: `task3/runs/baseline_eval/audit_metrics.json`
 - Timing statistics: `task3/runs/baseline_eval/metrics.json`
 - Installed package snapshot: `task3/requirements-local-lock.txt` (the CUDA torch wheel uses the official `https://download.pytorch.org/whl/cu128` index)
+
+## Completed extensions (1 December 2026)
+
+Constrained decoding has been integrated and verified: see `CONSTRAINED_DECODING.md` for eight passing tests, checked CPU artifacts on all 700 test cases, and a paired local GPU comparison on the 40 review requests. The original baseline outputs were unchanged by the constraint because they already satisfied the schema.
+
+A controlled learning-rate experiment also compared full fine-tuning at 2e-5 with the original 5e-5. The original has lower best development response-token loss (1.764e-6 versus 7.036e-6), while the alternative achieves 20/20 rather than 19/20 on the AI challenge. Both score 100% exact match on the other three test splits. The original remains the fixed checkpoint for the existing decoding comparison; the alternative is reported separately. Full records, limitations, the plot, and report text are in `review/learning_rate_experiment/README.md`.

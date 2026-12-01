@@ -1,0 +1,30 @@
+{
+  "checkpoint": "task3/runs/baseline/best.pt",
+  "checkpoint_sha256": "bad1486305fecf2f4c89a2f7a677c9b179b02f19072942c1be8426af8d7be939",
+  "tokenizer": "task3/runs/baseline/tokenizer",
+  "device": "cpu",
+  "gpu": null,
+  "decoders": [
+    "unconstrained",
+    "constrained"
+  ],
+  "max_new_tokens": 100,
+  "top_k": 64,
+  "limit": 0,
+  "prompt_format": "Request: <request>\nJSON:",
+  "constraint": {
+    "legal_objects": 220,
+    "legal_strings": 440,
+    "serialisation": "compact JSON, key order metric, dimension, aggregation, chart_type, optional leading space",
+    "setup_seconds_excluded": 0.2020931230000116
+  },
+  "benchmarks": {
+    "task3/review/human_test.jsonl": "7b6eb07a143637d00220f9e2df796d1b16ef6c3f74d0de7842f302cdb7d29468",
+    "task3/review/ai_challenge.jsonl": "3abebcf4005373c9c7858c3d976aa897edf8c34f51e5e9040537aeadb8b8eb85"
+  },
+  "order": "decoders alternate per example (even index: listed order; odd index: reversed)",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6"
+  }
+}

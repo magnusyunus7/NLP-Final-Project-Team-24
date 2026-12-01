@@ -1,0 +1,9 @@
+{
+  "steps": 965,
+  "constraint_us_per_step_mean": 151.38550569753687,
+  "constraint_us_per_step_median": 143.0749998689862,
+  "constraint_us_per_step_max": 825.3260002675233,
+  "model_ms_per_step_mean": 59.949570515029635,
+  "constraint_share_of_step_percent": 0.25188535377927795,
+  "constraint_ms_per_request_mean": 3.6521753249530775
+}

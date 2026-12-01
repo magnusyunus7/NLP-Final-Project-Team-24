@@ -1,0 +1,50 @@
+{
+  "mode": "constrained_greedy",
+  "checkpoint": "task3/runs/baseline/best.pt",
+  "device": "cpu",
+  "max_new_tokens": 100,
+  "splits": {
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "schema_compliance": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "micro_precision": 1.0,
+      "micro_recall": 1.0,
+      "micro_f1": 1.0,
+      "outputs_with_duplicate_keys": 0,
+      "invalid_outputs": 0,
+      "wrong_objects": 0,
+      "mean_seconds": 1.464402378900001,
+      "median_seconds": 1.4294268140000028,
+      "p95_seconds": 1.8526590649999974,
+      "mean_output_tokens": 23.0,
+      "ms_per_decoding_step": 61.01676578750004,
+      "stopped_by_budget": 0,
+      "examples_with_interventions": 0,
+      "total_interventions": 0
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "schema_compliance": 1.0,
+      "object_exact_match": 0.95,
+      "field_accuracy": 0.9875,
+      "micro_precision": 0.9875,
+      "micro_recall": 0.9875,
+      "micro_f1": 0.9875,
+      "outputs_with_duplicate_keys": 0,
+      "invalid_outputs": 0,
+      "wrong_objects": 1,
+      "mean_seconds": 1.5494688639499998,
+      "median_seconds": 1.5092737924999966,
+      "p95_seconds": 1.850411680999997,
+      "mean_output_tokens": 23.25,
+      "ms_per_decoding_step": 63.895623255670095,
+      "stopped_by_budget": 0,
+      "examples_with_interventions": 0,
+      "total_interventions": 0
+    }
+  }
+}

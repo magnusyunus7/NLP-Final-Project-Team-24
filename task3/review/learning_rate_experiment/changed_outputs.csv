@@ -1,0 +1,2 @@
+split,id,request,expected_json,baseline_generated,lr_2e5_generated
+ai_challenge,ai_010,"Use a table, not a line chart, for month-by-month totals of operating cost.","{""metric"":""cost"",""dimension"":""month"",""aggregation"":""sum"",""chart_type"":""table""}"," {""metric"":""cost"",""dimension"":""month"",""aggregation"":""maximum"",""chart_type"":""table""}"," {""metric"":""cost"",""dimension"":""month"",""aggregation"":""sum"",""chart_type"":""table""}"

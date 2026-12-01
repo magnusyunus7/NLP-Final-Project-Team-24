@@ -1,0 +1,12 @@
+{
+  "source_archive": "task3_constrained_decoding.zip",
+  "source_archive_sha256": "187008a151c287f5a9597dae6d83e062ae12c9438a6572cf878120e8d3a8c653",
+  "unit_tests_passed": 8,
+  "received_paired_examples_audited": 700,
+  "received_cases_matching_original_generations": 700,
+  "local_gpu_paired_examples": 40,
+  "local_gpu_decoders_matching_original_generations": true,
+  "model_and_four_benchmark_hashes_match": true,
+  "neural_random_weight_experiment": "Teammate-reported in documentation; no corresponding run artifacts provided. Not independently reproduced.",
+  "gpu_timing_note": "Single paired run with alternating order; direct overhead diagnostic is separate and includes first model call. No statistically established speedup claim."
+}
