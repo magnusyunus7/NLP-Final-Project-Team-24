@@ -1,0 +1,52 @@
+{
+  "task2_initial_checkpoint (C:/Users/thoai/Downloads/model.pt)": {
+    "sha256": "b843364827c4e8ed1947761a9be84420c4c503c6f0cc1c1d99bbc31171a27253",
+    "bytes": 500190231,
+    "how_to_rebuild": null
+  },
+  "task3/runs/baseline/best.pt": {
+    "sha256": "bad1486305fecf2f4c89a2f7a677c9b179b02f19072942c1be8426af8d7be939",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --epochs 3 --batch-size 4 --lr 5e-05 --seed 24 --output task3/runs/baseline"
+  },
+  "task3/runs/lr_2e5/best.pt": {
+    "sha256": "6c3d9043c2b4b9d18252ec91d11a3f3856be77c84efbb150344e7fcfc205ef45",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --epochs 3 --batch-size 4 --lr 2e-05 --seed 24 --output task3/runs/lr_2e5"
+  },
+  "task3/runs/lr_1e4/best.pt": {
+    "sha256": "3813ae87511962cfc20d1940d276f32e019aa242180a9e22d5cf12d3e9e9d963",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --epochs 3 --batch-size 4 --lr 0.0001 --seed 24 --output task3/runs/lr_1e4"
+  },
+  "task3/runs/epochs_1/best.pt": {
+    "sha256": "321ac557f94a920c2e3dc31315e348bee5ac5d7dee04ccda1b96d4a5763a31a7",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --epochs 1 --batch-size 4 --lr 5e-05 --seed 24 --output task3/runs/epochs_1"
+  },
+  "task3/runs/data_size/n4_s24/best.pt": {
+    "sha256": "a0b6c400e44b8172279b7549eb0beca32d95c365c6dc4dc03c403128ebb7a333",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --epochs 3 --batch-size 4 --lr 5e-05 --seed 24 --train-size 4 --output task3/runs/data_size/n4_s24"
+  },
+  "task3/runs/data_size/n8_s24/best.pt": {
+    "sha256": "f3b8e3532d0f1d2da632ae12da88a0f92bb4343a42c72b0307f47d43a6080e50",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --epochs 3 --batch-size 4 --lr 5e-05 --seed 24 --train-size 8 --output task3/runs/data_size/n8_s24"
+  },
+  "task3/runs/data_size/n16_s24/best.pt": {
+    "sha256": "a25d049ef59346cd16143e5b7ebeb7451cb3e37010544529f5fa22878ca27117",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --epochs 3 --batch-size 4 --lr 5e-05 --seed 24 --train-size 16 --output task3/runs/data_size/n16_s24"
+  },
+  "task3/runs/data_size/n32_s24/best.pt": {
+    "sha256": "227d5ab4f9244d746c81c79c3ddb0f56b3b469b681a5d410eb070928483c832b",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --epochs 3 --batch-size 4 --lr 5e-05 --seed 24 --train-size 32 --output task3/runs/data_size/n32_s24"
+  },
+  "task3/runs/data_size/n128_s24/best.pt": {
+    "sha256": "8a306ac49cf437f8cca536dbd27617e97b19f1671f7eff8cd59a85e7615ac63c",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --epochs 3 --batch-size 4 --lr 5e-05 --seed 24 --train-size 128 --output task3/runs/data_size/n128_s24"
+  }
+}

@@ -30,6 +30,9 @@ def parser():
     p.add_argument("--max-length", type=int, default=256)
     p.add_argument("--max-new-tokens", type=int, default=100)
     p.add_argument("--limit", type=int, default=0, help="Smoke test only: limit rows per split; 0 uses all rows")
+    p.add_argument("--train-size", type=int, default=0,
+                   help="Data-size experiment: train on a seeded random sample of N training rows "
+                        "(dev stays complete); 0 uses all rows")
     p.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     p.add_argument("--evaluation-files", type=Path, nargs="+", help="Evaluate separate JSONL benchmarks instead of the two default test splits")
     return p
@@ -100,6 +103,10 @@ def main():
         raise SystemExit("--evaluation-files requires --mode evaluate; external tests must not enter training.")
     if args.epochs < 1 or args.batch_size < 1 or args.limit < 0 or args.lr <= 0:
         raise SystemExit("epochs/batch-size/lr must be positive and limit must be nonnegative")
+    if args.train_size < 0 or (args.train_size and args.limit):
+        raise SystemExit("--train-size must be nonnegative and cannot be combined with --limit")
+    if args.train_size and args.mode == "evaluate":
+        raise SystemExit("--train-size applies to training only")
     if not 1 < args.max_length <= 1024 or args.max_new_tokens < 1:
         raise SystemExit("max-length must be 2..1024 and max-new-tokens must be positive")
     if not args.checkpoint.is_file():
@@ -132,8 +139,15 @@ def main():
     if parameter_count != trainable_count:
         raise RuntimeError("Full fine-tuning requires every parameter to be unfrozen.")
     print(f"Full fine-tuning: {trainable_count:,}/{parameter_count:,} parameters unfrozen.", flush=True)
-    data = {split: encode_rows(read_rows(split, args.limit), tokenizer, args.max_length)
-            for split in ("train", "dev")}
+    rows = {split: read_rows(split, args.limit) for split in ("train", "dev")}
+    train_ids = None
+    if args.train_size:
+        if args.train_size > len(rows["train"]):
+            raise SystemExit(f"--train-size exceeds the {len(rows['train'])} training rows")
+        # Separate RNG so the sample depends only on the seed, not on other random calls.
+        rows["train"] = random.Random(f"train-size-{args.seed}").sample(rows["train"], args.train_size)
+        train_ids = [row["id"] for row in rows["train"]]
+    data = {split: encode_rows(rows[split], tokenizer, args.max_length) for split in ("train", "dev")}
     print(f"Checkpoint loaded; encoded train={len(data['train'])}, dev={len(data['dev'])} examples.", flush=True)
     if args.mode == "check":
         print("Setup check passed. No training or output files written.")
@@ -171,6 +185,7 @@ def main():
                           torch_version=torch.__version__, cuda_version=torch.version.cuda,
                           gpu=torch.cuda.get_device_name() if device == "cuda" else None,
                           train_examples=len(data["train"]), dev_examples=len(data["dev"]),
+                          sampled_train_ids=train_ids,
                           packages={name: importlib.metadata.version(name) for name in
                                     ("torch", "transformers", "einops")},
                           dataset_sha256={name: hashlib.sha256((ROOT / "data" / f"{name}.jsonl").read_bytes()).hexdigest()

@@ -1,0 +1,23 @@
+{
+  "experiment": "one-factor hyperparameter sensitivity, extending review/learning_rate_experiment",
+  "planned_before_new_training": true,
+  "planned_on": "2026-12-02",
+  "baseline": {"run": "task3/runs/baseline", "epochs": 3, "learning_rate": 5e-05},
+  "existing_alternative": {"run": "task3/runs/lr_2e5", "epochs": 3, "learning_rate": 2e-05},
+  "new_settings": [
+    {"name": "epochs_1", "change": "epochs 3 -> 1", "epochs": 1, "learning_rate": 5e-05, "training_run_directory": "task3/runs/epochs_1"},
+    {"name": "lr_1e4", "change": "learning rate 5e-5 -> 1e-4", "epochs": 3, "learning_rate": 0.0001, "training_run_directory": "task3/runs/lr_1e4"}
+  ],
+  "fixed_controls": {"training_examples": 1760, "dev_examples": 528, "batch_size": 4, "seed": 24, "weight_decay": 0.01, "gradient_clip_norm": 1.0, "max_length": 256, "constant_learning_rate": true, "full_fine_tuning": true, "tokenizer": "task3/runs/baseline/tokenizer"},
+  "initial_checkpoint": "C:\\Users\\thoai\\Downloads\\model.pt",
+  "initial_checkpoint_sha256": "b843364827c4e8ed1947761a9be84420c4c503c6f0cc1c1d99bbc31171a27253",
+  "dataset_sha256": {
+    "train": "0abac7ffc79aae2a581c86f1e87684b5d474f40ee1c14634f1898a3547521d55",
+    "dev": "b11f14fbb0ae2716449ee68f1233cc9c2a038ccc96b34cc5f71b38ac2145c29d"
+  },
+  "checkpoint_selection": "minimum development response-token loss within each run",
+  "setting_comparison": "development loss first; test results reported for every setting afterwards, one seed each",
+  "evaluation": "train.py --mode evaluate (unconstrained greedy, 100-token budget) on test, test_compositional, human_test and ai_challenge, then score_predictions.py",
+  "test_policy": "test sets excluded from training and selection; all settings reported, none dropped",
+  "decoding_comparison_policy": "the baseline checkpoint stays the fixed model for the constrained-versus-unconstrained comparison"
+}

@@ -5,3 +5,7 @@ gpt2*/
 best_model*/
 .ipynb_checkpoints/
 task3/runs/
+
+# Reference PDFs (project handout and proposal)
+50040_nlp_default_project_2026Fall*.pdf
+NLP Default Project Proposal*.pdf

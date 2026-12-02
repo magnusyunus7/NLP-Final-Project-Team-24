@@ -1,0 +1,51 @@
+{
+  "mode": "unconstrained_greedy",
+  "checkpoint": "task3\\runs\\lr_1e4\\best.pt",
+  "device": "cuda",
+  "max_new_tokens": 100,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "examples": 528,
+      "json_validity": 1.0,
+      "object_exact_match": 0.9943181818181818,
+      "field_accuracy": 0.9985795454545454,
+      "mean_seconds": 0.3350215579545985,
+      "median_seconds": 0.3777346500010026,
+      "mean_output_tokens": 23.426136363636363
+    },
+    "test_compositional": {
+      "examples": 132,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.2732231098483625,
+      "median_seconds": 0.20470025000031455,
+      "mean_output_tokens": 23.65909090909091
+    },
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.4074448500001381,
+      "median_seconds": 0.40234610000061366,
+      "mean_output_tokens": 23.0
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 0.95,
+      "field_accuracy": 0.9875,
+      "mean_seconds": 0.4031875499998023,
+      "median_seconds": 0.40518224999959784,
+      "mean_output_tokens": 23.1
+    }
+  },
+  "evaluation_files": [
+    "task3\\data\\test.jsonl",
+    "task3\\data\\test_compositional.jsonl",
+    "task3\\review\\human_test.jsonl",
+    "task3\\review\\ai_challenge.jsonl"
+  ]
+}

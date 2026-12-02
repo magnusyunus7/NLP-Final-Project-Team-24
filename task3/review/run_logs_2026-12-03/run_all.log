@@ -1,0 +1,1276 @@
+=== W2 epochs_1 train Wed Dec  2 22:19:42 MPST 2026
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Gradient check passed for all GPT-2 language-model parameters.
+Epoch 1/1 step 25/440 response-token loss=15.5311 elapsed=3s
+Epoch 1/1 step 50/440 response-token loss=9.5817 elapsed=4s
+Epoch 1/1 step 75/440 response-token loss=6.6791 elapsed=6s
+Epoch 1/1 step 100/440 response-token loss=5.1036 elapsed=8s
+Epoch 1/1 step 125/440 response-token loss=4.1021 elapsed=10s
+Epoch 1/1 step 150/440 response-token loss=3.4218 elapsed=12s
+Epoch 1/1 step 175/440 response-token loss=2.9356 elapsed=14s
+Epoch 1/1 step 200/440 response-token loss=2.5620 elapsed=16s
+Epoch 1/1 step 225/440 response-token loss=2.2750 elapsed=18s
+Epoch 1/1 step 250/440 response-token loss=2.0461 elapsed=21s
+Epoch 1/1 step 275/440 response-token loss=1.8587 elapsed=23s
+Epoch 1/1 step 300/440 response-token loss=1.7034 elapsed=26s
+Epoch 1/1 step 325/440 response-token loss=1.5725 elapsed=28s
+Epoch 1/1 step 350/440 response-token loss=1.4595 elapsed=31s
+Epoch 1/1 step 375/440 response-token loss=1.3609 elapsed=33s
+Epoch 1/1 step 400/440 response-token loss=1.2752 elapsed=36s
+Epoch 1/1 step 425/440 response-token loss=1.2007 elapsed=39s
+Epoch 1/1 step 440/440 response-token loss=1.1592 elapsed=41s
+Dev response-token loss=0.0000; best checkpoint: task3\runs\epochs_1\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+=== W2 lr_1e4 train Wed Dec  2 22:20:34 MPST 2026
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Gradient check passed for all GPT-2 language-model parameters.
+Epoch 1/3 step 25/440 response-token loss=10.7982 elapsed=3s
+Epoch 1/3 step 50/440 response-token loss=6.0100 elapsed=6s
+Epoch 1/3 step 75/440 response-token loss=4.1124 elapsed=9s
+Epoch 1/3 step 100/440 response-token loss=3.1171 elapsed=11s
+Epoch 1/3 step 125/440 response-token loss=2.4927 elapsed=14s
+Epoch 1/3 step 150/440 response-token loss=2.0771 elapsed=16s
+Epoch 1/3 step 175/440 response-token loss=1.7815 elapsed=19s
+Epoch 1/3 step 200/440 response-token loss=1.5546 elapsed=21s
+Epoch 1/3 step 225/440 response-token loss=1.3804 elapsed=24s
+Epoch 1/3 step 250/440 response-token loss=1.2414 elapsed=27s
+Epoch 1/3 step 275/440 response-token loss=1.1277 elapsed=29s
+Epoch 1/3 step 300/440 response-token loss=1.0333 elapsed=32s
+Epoch 1/3 step 325/440 response-token loss=0.9539 elapsed=35s
+Epoch 1/3 step 350/440 response-token loss=0.8854 elapsed=37s
+Epoch 1/3 step 375/440 response-token loss=0.8256 elapsed=40s
+Epoch 1/3 step 400/440 response-token loss=0.7736 elapsed=43s
+Epoch 1/3 step 425/440 response-token loss=0.7286 elapsed=45s
+Epoch 1/3 step 440/440 response-token loss=0.7034 elapsed=47s
+Dev response-token loss=0.0002; best checkpoint: task3\runs\lr_1e4\best.pt
+Epoch 2/3 step 25/440 response-token loss=0.0001 elapsed=53s
+Epoch 2/3 step 50/440 response-token loss=0.0001 elapsed=56s
+Epoch 2/3 step 75/440 response-token loss=0.0002 elapsed=58s
+Epoch 2/3 step 100/440 response-token loss=0.0001 elapsed=61s
+Epoch 2/3 step 125/440 response-token loss=0.0001 elapsed=63s
+Epoch 2/3 step 150/440 response-token loss=0.0001 elapsed=65s
+Epoch 2/3 step 175/440 response-token loss=0.0001 elapsed=67s
+Epoch 2/3 step 200/440 response-token loss=0.0001 elapsed=69s
+Epoch 2/3 step 225/440 response-token loss=0.0001 elapsed=72s
+Epoch 2/3 step 250/440 response-token loss=0.0001 elapsed=74s
+Epoch 2/3 step 275/440 response-token loss=0.0001 elapsed=77s
+Epoch 2/3 step 300/440 response-token loss=0.0001 elapsed=79s
+Epoch 2/3 step 325/440 response-token loss=0.0001 elapsed=81s
+Epoch 2/3 step 350/440 response-token loss=0.0001 elapsed=84s
+Epoch 2/3 step 375/440 response-token loss=0.0002 elapsed=87s
+Epoch 2/3 step 400/440 response-token loss=0.0003 elapsed=89s
+Epoch 2/3 step 425/440 response-token loss=0.0004 elapsed=92s
+Epoch 2/3 step 440/440 response-token loss=0.0006 elapsed=93s
+Dev response-token loss=0.0034; best checkpoint: task3\runs\lr_1e4\best.pt
+Epoch 3/3 step 25/440 response-token loss=0.0169 elapsed=98s
+Epoch 3/3 step 50/440 response-token loss=0.0086 elapsed=100s
+Epoch 3/3 step 75/440 response-token loss=0.0066 elapsed=103s
+Epoch 3/3 step 100/440 response-token loss=0.0055 elapsed=105s
+Epoch 3/3 step 125/440 response-token loss=0.0046 elapsed=107s
+Epoch 3/3 step 150/440 response-token loss=0.0041 elapsed=109s
+Epoch 3/3 step 175/440 response-token loss=0.0035 elapsed=111s
+Epoch 3/3 step 200/440 response-token loss=0.0031 elapsed=114s
+Epoch 3/3 step 225/440 response-token loss=0.0028 elapsed=116s
+Epoch 3/3 step 250/440 response-token loss=0.0025 elapsed=119s
+Epoch 3/3 step 275/440 response-token loss=0.0023 elapsed=122s
+Epoch 3/3 step 300/440 response-token loss=0.0021 elapsed=125s
+Epoch 3/3 step 325/440 response-token loss=0.0019 elapsed=128s
+Epoch 3/3 step 350/440 response-token loss=0.0018 elapsed=131s
+Epoch 3/3 step 375/440 response-token loss=0.0017 elapsed=134s
+Epoch 3/3 step 400/440 response-token loss=0.0016 elapsed=136s
+Epoch 3/3 step 425/440 response-token loss=0.0015 elapsed=139s
+Epoch 3/3 step 440/440 response-token loss=0.0014 elapsed=140s
+Dev response-token loss=0.0000; best checkpoint: task3\runs\lr_1e4\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+=== W2 epochs_1 eval Wed Dec  2 22:23:07 MPST 2026
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Evaluating test: 25/528
+Evaluating test: 50/528
+Evaluating test: 75/528
+Evaluating test: 100/528
+Evaluating test: 125/528
+Evaluating test: 150/528
+Evaluating test: 175/528
+Evaluating test: 200/528
+Evaluating test: 225/528
+Evaluating test: 250/528
+Evaluating test: 275/528
+Evaluating test: 300/528
+Evaluating test: 325/528
+Evaluating test: 350/528
+Evaluating test: 375/528
+Evaluating test: 400/528
+Evaluating test: 425/528
+Evaluating test: 450/528
+Evaluating test: 475/528
+Evaluating test: 500/528
+Evaluating test: 525/528
+Evaluating test_compositional: 25/132
+Evaluating test_compositional: 50/132
+Evaluating test_compositional: 75/132
+Evaluating test_compositional: 100/132
+Evaluating test_compositional: 125/132
+{
+  "mode": "unconstrained_greedy",
+  "checkpoint": "task3\\runs\\epochs_1\\best.pt",
+  "device": "cuda",
+  "max_new_tokens": 100,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "examples": 528,
+      "json_validity": 1.0,
+      "object_exact_match": 0.9981060606060606,
+      "field_accuracy": 0.9995265151515151,
+      "mean_seconds": 0.2655013196969817,
+      "median_seconds": 0.19817239999883896,
+      "mean_output_tokens": 23.426136363636363
+    },
+    "test_compositional": {
+      "examples": 132,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.4071526174242205,
+      "median_seconds": 0.3991040499995506,
+      "mean_output_tokens": 23.65909090909091
+    },
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.40862320500009447,
+      "median_seconds": 0.3978688500001226,
+      "mean_output_tokens": 23.0
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.3989661949999572,
+      "median_seconds": 0.3821676000006846,
+      "mean_output_tokens": 23.25
+    }
+  },
+  "evaluation_files": [
+    "task3\\data\\test.jsonl",
+    "task3\\data\\test_compositional.jsonl",
+    "task3\\review\\human_test.jsonl",
+    "task3\\review\\ai_challenge.jsonl"
+  ]
+}
+{
+  "test": {
+    "examples": 528,
+    "json_validity": 1.0,
+    "schema_compliance": 1.0,
+    "object_exact_match": 0.9981060606060606,
+    "field_accuracy": 0.9995265151515151,
+    "micro_precision": 0.9995265151515151,
+    "micro_recall": 0.9995265151515151,
+    "micro_f1": 0.9995265151515151,
+    "outputs_with_duplicate_keys": 0
+  },
+  "test_compositional": {
+    "examples": 132,
+    "json_validity": 1.0,
+    "schema_compliance": 1.0,
+    "object_exact_match": 1.0,
+    "field_accuracy": 1.0,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "outputs_with_duplicate_keys": 0
+  },
+  "human_test": {
+    "examples": 20,
+    "json_validity": 1.0,
+    "schema_compliance": 1.0,
+    "object_exact_match": 1.0,
+    "field_accuracy": 1.0,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "outputs_with_duplicate_keys": 0
+  },
+  "ai_challenge": {
+    "examples": 20,
+    "json_validity": 1.0,
+    "schema_compliance": 1.0,
+    "object_exact_match": 1.0,
+    "field_accuracy": 1.0,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "outputs_with_duplicate_keys": 0
+  }
+}
+=== W2 lr_1e4 eval Wed Dec  2 22:26:47 MPST 2026
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Evaluating test: 25/528
+Evaluating test: 50/528
+Evaluating test: 75/528
+Evaluating test: 100/528
+Evaluating test: 125/528
+Evaluating test: 150/528
+Evaluating test: 175/528
+Evaluating test: 200/528
+Evaluating test: 225/528
+Evaluating test: 250/528
+Evaluating test: 275/528
+Evaluating test: 300/528
+Evaluating test: 325/528
+Evaluating test: 350/528
+Evaluating test: 375/528
+Evaluating test: 400/528
+Evaluating test: 425/528
+Evaluating test: 450/528
+Evaluating test: 475/528
+Evaluating test: 500/528
+Evaluating test: 525/528
+Evaluating test_compositional: 25/132
+Evaluating test_compositional: 50/132
+Evaluating test_compositional: 75/132
+Evaluating test_compositional: 100/132
+Evaluating test_compositional: 125/132
+{
+  "mode": "unconstrained_greedy",
+  "checkpoint": "task3\\runs\\lr_1e4\\best.pt",
+  "device": "cuda",
+  "max_new_tokens": 100,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "examples": 528,
+      "json_validity": 1.0,
+      "object_exact_match": 0.9943181818181818,
+      "field_accuracy": 0.9985795454545454,
+      "mean_seconds": 0.3350215579545985,
+      "median_seconds": 0.3777346500010026,
+      "mean_output_tokens": 23.426136363636363
+    },
+    "test_compositional": {
+      "examples": 132,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.2732231098483625,
+      "median_seconds": 0.20470025000031455,
+      "mean_output_tokens": 23.65909090909091
+    },
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.4074448500001381,
+      "median_seconds": 0.40234610000061366,
+      "mean_output_tokens": 23.0
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 0.95,
+      "field_accuracy": 0.9875,
+      "mean_seconds": 0.4031875499998023,
+      "median_seconds": 0.40518224999959784,
+      "mean_output_tokens": 23.1
+    }
+  },
+  "evaluation_files": [
+    "task3\\data\\test.jsonl",
+    "task3\\data\\test_compositional.jsonl",
+    "task3\\review\\human_test.jsonl",
+    "task3\\review\\ai_challenge.jsonl"
+  ]
+}
+{
+  "test": {
+    "examples": 528,
+    "json_validity": 1.0,
+    "schema_compliance": 0.9943181818181818,
+    "object_exact_match": 0.9943181818181818,
+    "field_accuracy": 0.9985795454545454,
+    "micro_precision": 0.9985795454545454,
+    "micro_recall": 0.9985795454545454,
+    "micro_f1": 0.9985795454545454,
+    "outputs_with_duplicate_keys": 0
+  },
+  "test_compositional": {
+    "examples": 132,
+    "json_validity": 1.0,
+    "schema_compliance": 1.0,
+    "object_exact_match": 1.0,
+    "field_accuracy": 1.0,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "outputs_with_duplicate_keys": 0
+  },
+  "human_test": {
+    "examples": 20,
+    "json_validity": 1.0,
+    "schema_compliance": 1.0,
+    "object_exact_match": 1.0,
+    "field_accuracy": 1.0,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "outputs_with_duplicate_keys": 0
+  },
+  "ai_challenge": {
+    "examples": 20,
+    "json_validity": 1.0,
+    "schema_compliance": 1.0,
+    "object_exact_match": 0.95,
+    "field_accuracy": 0.9875,
+    "micro_precision": 0.9875,
+    "micro_recall": 0.9875,
+    "micro_f1": 0.9875,
+    "outputs_with_duplicate_keys": 0
+  }
+}
+=== W1 start Wed Dec  2 22:30:45 MPST 2026
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\constrained_decoding.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size_eval\n0_s24
+Device: cuda; legal objects: 220; legal strings: 440; constraint setup 0.38s (excluded from latency)
+test: 25/528
+test: 50/528
+test: 75/528
+test: 100/528
+test: 125/528
+test: 150/528
+test: 175/528
+test: 200/528
+test: 225/528
+test: 250/528
+test: 275/528
+test: 300/528
+test: 325/528
+test: 350/528
+test: 375/528
+test: 400/528
+test: 425/528
+test: 450/528
+test: 475/528
+test: 500/528
+test: 525/528
+test_compositional: 25/132
+test_compositional: 50/132
+test_compositional: 75/132
+test_compositional: 100/132
+test_compositional: 125/132
+### test
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 528 | 528 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.57% |
+| Field accuracy | 0.00% | 27.41% |
+| Micro precision | 0.00% | 27.41% |
+| Micro recall | 0.00% | 27.41% |
+| Micro F1 | 0.00% | 27.41% |
+| Invalid outputs | 528 | 0 |
+| Wrong objects | 528 | 525 |
+| Mean latency (s) | 1.5190 | 1.2415 |
+| Median latency (s) | 1.6738 | 1.3355 |
+| p95 latency (s) | 1.7917 | 1.5150 |
+| Mean output tokens | 100.00 | 62.66 |
+| ms per decoding step | 15.19 | 19.50 |
+| Stopped by budget | 528 | 0 |
+| Examples with interventions | 0 | 528 |
+
+Outputs changed by the constraint: 528; mean latency overhead: -277.6 ms.
+
+### test_compositional
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 132 | 132 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.00% |
+| Field accuracy | 0.00% | 26.14% |
+| Micro precision | 0.00% | 26.14% |
+| Micro recall | 0.00% | 26.14% |
+| Micro F1 | 0.00% | 26.14% |
+| Invalid outputs | 132 | 0 |
+| Wrong objects | 132 | 132 |
+| Mean latency (s) | 1.4707 | 1.2111 |
+| Median latency (s) | 1.6657 | 1.3215 |
+| p95 latency (s) | 1.8027 | 1.5420 |
+| Mean output tokens | 100.00 | 62.82 |
+| ms per decoding step | 14.71 | 18.98 |
+| Stopped by budget | 132 | 0 |
+| Examples with interventions | 0 | 132 |
+
+Outputs changed by the constraint: 132; mean latency overhead: -259.6 ms.
+
+### human_test
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 20 | 20 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.00% |
+| Field accuracy | 0.00% | 11.25% |
+| Micro precision | 0.00% | 11.25% |
+| Micro recall | 0.00% | 11.25% |
+| Micro F1 | 0.00% | 11.25% |
+| Invalid outputs | 20 | 0 |
+| Wrong objects | 20 | 20 |
+| Mean latency (s) | 1.5823 | 1.4190 |
+| Median latency (s) | 1.7000 | 1.4462 |
+| p95 latency (s) | 1.8832 | 1.7321 |
+| Mean output tokens | 100.00 | 64.65 |
+| ms per decoding step | 15.82 | 21.62 |
+| Stopped by budget | 20 | 0 |
+| Examples with interventions | 0 | 20 |
+
+Outputs changed by the constraint: 20; mean latency overhead: -163.2 ms.
+
+### ai_challenge
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 20 | 20 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.00% |
+| Field accuracy | 0.00% | 23.75% |
+| Micro precision | 0.00% | 23.75% |
+| Micro recall | 0.00% | 23.75% |
+| Micro F1 | 0.00% | 23.75% |
+| Invalid outputs | 20 | 0 |
+| Wrong objects | 20 | 20 |
+| Mean latency (s) | 1.7755 | 1.4841 |
+| Median latency (s) | 1.7493 | 1.4577 |
+| p95 latency (s) | 1.9913 | 1.6723 |
+| Mean output tokens | 100.00 | 63.45 |
+| ms per decoding step | 17.76 | 23.03 |
+| Stopped by budget | 20 | 0 |
+| Examples with interventions | 0 | 20 |
+
+Outputs changed by the constraint: 20; mean latency overhead: -291.4 ms.
+
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --train-size 4 --seed 24 --epochs 3 --batch-size 4 --lr 5e-05 --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n4_s24
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=4, dev=528 examples.
+Gradient check passed for all GPT-2 language-model parameters.
+Epoch 1/3 step 1/1 response-token loss=21.2160 elapsed=0s
+Dev response-token loss=21.2156; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n4_s24\best.pt
+Epoch 2/3 step 1/1 response-token loss=21.1179 elapsed=4s
+Dev response-token loss=20.8570; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n4_s24\best.pt
+Epoch 3/3 step 1/1 response-token loss=20.5702 elapsed=7s
+Dev response-token loss=20.4848; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n4_s24\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\constrained_decoding.py --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n4_s24\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size_eval\n4_s24
+Device: cuda; legal objects: 220; legal strings: 440; constraint setup 0.39s (excluded from latency)
+test: 25/528
+test: 50/528
+test: 75/528
+test: 100/528
+test: 125/528
+test: 150/528
+test: 175/528
+test: 200/528
+test: 225/528
+test: 250/528
+test: 275/528
+test: 300/528
+test: 325/528
+test: 350/528
+test: 375/528
+test: 400/528
+test: 425/528
+test: 450/528
+test: 475/528
+test: 500/528
+test: 525/528
+test_compositional: 25/132
+test_compositional: 50/132
+test_compositional: 75/132
+test_compositional: 100/132
+test_compositional: 125/132
+### test
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 528 | 528 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.57% |
+| Field accuracy | 0.00% | 27.41% |
+| Micro precision | 0.00% | 27.41% |
+| Micro recall | 0.00% | 27.41% |
+| Micro F1 | 0.00% | 27.41% |
+| Invalid outputs | 528 | 0 |
+| Wrong objects | 528 | 525 |
+| Mean latency (s) | 1.7450 | 1.3259 |
+| Median latency (s) | 1.7660 | 1.3438 |
+| p95 latency (s) | 2.4728 | 1.7930 |
+| Mean output tokens | 100.00 | 61.01 |
+| ms per decoding step | 17.45 | 21.38 |
+| Stopped by budget | 528 | 0 |
+| Examples with interventions | 0 | 528 |
+
+Outputs changed by the constraint: 528; mean latency overhead: -419.1 ms.
+
+### test_compositional
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 132 | 132 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.00% |
+| Field accuracy | 0.00% | 26.14% |
+| Micro precision | 0.00% | 26.14% |
+| Micro recall | 0.00% | 26.14% |
+| Micro F1 | 0.00% | 26.14% |
+| Invalid outputs | 132 | 0 |
+| Wrong objects | 132 | 132 |
+| Mean latency (s) | 1.7116 | 1.3210 |
+| Median latency (s) | 1.6795 | 1.2907 |
+| p95 latency (s) | 1.8853 | 1.5022 |
+| Mean output tokens | 100.00 | 61.00 |
+| ms per decoding step | 17.12 | 21.31 |
+| Stopped by budget | 132 | 0 |
+| Examples with interventions | 0 | 132 |
+
+Outputs changed by the constraint: 132; mean latency overhead: -390.7 ms.
+
+### human_test
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 20 | 20 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.00% |
+| Field accuracy | 0.00% | 11.25% |
+| Micro precision | 0.00% | 11.25% |
+| Micro recall | 0.00% | 11.25% |
+| Micro F1 | 0.00% | 11.25% |
+| Invalid outputs | 20 | 0 |
+| Wrong objects | 20 | 20 |
+| Mean latency (s) | 1.7140 | 1.3394 |
+| Median latency (s) | 1.6634 | 1.3512 |
+| p95 latency (s) | 1.8746 | 1.4607 |
+| Mean output tokens | 100.00 | 61.25 |
+| ms per decoding step | 17.14 | 21.52 |
+| Stopped by budget | 20 | 0 |
+| Examples with interventions | 0 | 20 |
+
+Outputs changed by the constraint: 20; mean latency overhead: -374.6 ms.
+
+### ai_challenge
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 20 | 20 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.00% |
+| Field accuracy | 0.00% | 23.75% |
+| Micro precision | 0.00% | 23.75% |
+| Micro recall | 0.00% | 23.75% |
+| Micro F1 | 0.00% | 23.75% |
+| Invalid outputs | 20 | 0 |
+| Wrong objects | 20 | 20 |
+| Mean latency (s) | 1.6340 | 1.2812 |
+| Median latency (s) | 1.6049 | 1.2525 |
+| p95 latency (s) | 1.7370 | 1.4372 |
+| Mean output tokens | 100.00 | 61.45 |
+| ms per decoding step | 16.34 | 20.52 |
+| Stopped by budget | 20 | 0 |
+| Examples with interventions | 0 | 20 |
+
+Outputs changed by the constraint: 20; mean latency overhead: -352.7 ms.
+
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --train-size 8 --seed 24 --epochs 3 --batch-size 4 --lr 5e-05 --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n8_s24
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=8, dev=528 examples.
+Gradient check passed for all GPT-2 language-model parameters.
+Epoch 1/3 step 2/2 response-token loss=21.0763 elapsed=1s
+Dev response-token loss=20.8733; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n8_s24\best.pt
+Epoch 2/3 step 2/2 response-token loss=20.6166 elapsed=4s
+Dev response-token loss=20.1261; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n8_s24\best.pt
+Epoch 3/3 step 2/2 response-token loss=19.8906 elapsed=9s
+Dev response-token loss=19.3485; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n8_s24\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\constrained_decoding.py --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n8_s24\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size_eval\n8_s24
+Device: cuda; legal objects: 220; legal strings: 440; constraint setup 0.37s (excluded from latency)
+test: 25/528
+test: 50/528
+test: 75/528
+test: 100/528
+test: 125/528
+test: 150/528
+test: 175/528
+test: 200/528
+test: 225/528
+test: 250/528
+test: 275/528
+test: 300/528
+test: 325/528
+test: 350/528
+test: 375/528
+test: 400/528
+test: 425/528
+test: 450/528
+test: 475/528
+test: 500/528
+test: 525/528
+test_compositional: 25/132
+test_compositional: 50/132
+test_compositional: 75/132
+test_compositional: 100/132
+test_compositional: 125/132
+### test
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 528 | 528 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.57% |
+| Field accuracy | 0.00% | 27.41% |
+| Micro precision | 0.00% | 27.41% |
+| Micro recall | 0.00% | 27.41% |
+| Micro F1 | 0.00% | 27.41% |
+| Invalid outputs | 528 | 0 |
+| Wrong objects | 528 | 525 |
+| Mean latency (s) | 1.4559 | 1.0968 |
+| Median latency (s) | 1.6336 | 1.2243 |
+| p95 latency (s) | 1.9064 | 1.4428 |
+| Mean output tokens | 100.00 | 61.00 |
+| ms per decoding step | 14.56 | 17.69 |
+| Stopped by budget | 528 | 0 |
+| Examples with interventions | 0 | 528 |
+
+Outputs changed by the constraint: 528; mean latency overhead: -359.1 ms.
+
+### test_compositional
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 132 | 132 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.00% |
+| Field accuracy | 0.00% | 26.14% |
+| Micro precision | 0.00% | 26.14% |
+| Micro recall | 0.00% | 26.14% |
+| Micro F1 | 0.00% | 26.14% |
+| Invalid outputs | 132 | 0 |
+| Wrong objects | 132 | 132 |
+| Mean latency (s) | 1.2138 | 0.9184 |
+| Median latency (s) | 1.1636 | 0.8796 |
+| p95 latency (s) | 1.9133 | 1.4205 |
+| Mean output tokens | 100.00 | 61.00 |
+| ms per decoding step | 12.14 | 14.81 |
+| Stopped by budget | 132 | 0 |
+| Examples with interventions | 0 | 132 |
+
+Outputs changed by the constraint: 132; mean latency overhead: -295.3 ms.
+
+### human_test
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 20 | 20 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.00% |
+| Field accuracy | 0.00% | 11.25% |
+| Micro precision | 0.00% | 11.25% |
+| Micro recall | 0.00% | 11.25% |
+| Micro F1 | 0.00% | 11.25% |
+| Invalid outputs | 20 | 0 |
+| Wrong objects | 20 | 20 |
+| Mean latency (s) | 0.7128 | 0.5532 |
+| Median latency (s) | 0.7091 | 0.5506 |
+| p95 latency (s) | 0.7435 | 0.5653 |
+| Mean output tokens | 100.00 | 61.05 |
+| ms per decoding step | 7.13 | 8.92 |
+| Stopped by budget | 20 | 0 |
+| Examples with interventions | 0 | 20 |
+
+Outputs changed by the constraint: 20; mean latency overhead: -159.5 ms.
+
+### ai_challenge
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 20 | 20 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.00% |
+| Field accuracy | 0.00% | 23.75% |
+| Micro precision | 0.00% | 23.75% |
+| Micro recall | 0.00% | 23.75% |
+| Micro F1 | 0.00% | 23.75% |
+| Invalid outputs | 20 | 0 |
+| Wrong objects | 20 | 20 |
+| Mean latency (s) | 0.7865 | 0.6138 |
+| Median latency (s) | 0.7156 | 0.5652 |
+| p95 latency (s) | 1.0329 | 0.7486 |
+| Mean output tokens | 100.00 | 61.05 |
+| ms per decoding step | 7.87 | 9.89 |
+| Stopped by budget | 20 | 0 |
+| Examples with interventions | 0 | 20 |
+
+Outputs changed by the constraint: 20; mean latency overhead: -172.7 ms.
+
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --train-size 16 --seed 24 --epochs 3 --batch-size 4 --lr 5e-05 --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n16_s24
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=16, dev=528 examples.
+Gradient check passed for all GPT-2 language-model parameters.
+Epoch 1/3 step 4/4 response-token loss=20.9182 elapsed=1s
+Dev response-token loss=20.1051; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n16_s24\best.pt
+Epoch 2/3 step 4/4 response-token loss=19.4613 elapsed=3s
+Dev response-token loss=18.4347; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n16_s24\best.pt
+Epoch 3/3 step 4/4 response-token loss=17.4929 elapsed=5s
+Dev response-token loss=16.3511; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n16_s24\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\constrained_decoding.py --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n16_s24\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size_eval\n16_s24
+Device: cuda; legal objects: 220; legal strings: 440; constraint setup 0.21s (excluded from latency)
+test: 25/528
+test: 50/528
+test: 75/528
+test: 100/528
+test: 125/528
+test: 150/528
+test: 175/528
+test: 200/528
+test: 225/528
+test: 250/528
+test: 275/528
+test: 300/528
+test: 325/528
+test: 350/528
+test: 375/528
+test: 400/528
+test: 425/528
+test: 450/528
+test: 475/528
+test: 500/528
+test: 525/528
+test_compositional: 25/132
+test_compositional: 50/132
+test_compositional: 75/132
+test_compositional: 100/132
+test_compositional: 125/132
+### test
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 528 | 528 |
+| JSON validity | 99.62% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.57% |
+| Field accuracy | 0.00% | 27.65% |
+| Micro precision | 0.00% | 27.65% |
+| Micro recall | 0.00% | 27.65% |
+| Micro F1 | 0.00% | 27.65% |
+| Invalid outputs | 528 | 0 |
+| Wrong objects | 528 | 525 |
+| Mean latency (s) | 0.7064 | 0.5490 |
+| Median latency (s) | 0.6991 | 0.5423 |
+| p95 latency (s) | 0.7469 | 0.5788 |
+| Mean output tokens | 100.00 | 62.32 |
+| ms per decoding step | 7.06 | 8.67 |
+| Stopped by budget | 528 | 0 |
+| Examples with interventions | 0 | 528 |
+
+Outputs changed by the constraint: 528; mean latency overhead: -157.4 ms.
+
+### test_compositional
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 132 | 132 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.00% |
+| Field accuracy | 0.00% | 27.08% |
+| Micro precision | 0.00% | 27.08% |
+| Micro recall | 0.00% | 27.08% |
+| Micro F1 | 0.00% | 27.08% |
+| Invalid outputs | 132 | 0 |
+| Wrong objects | 132 | 132 |
+| Mean latency (s) | 0.7143 | 0.5536 |
+| Median latency (s) | 0.7029 | 0.5472 |
+| p95 latency (s) | 0.7840 | 0.5980 |
+| Mean output tokens | 100.00 | 62.32 |
+| ms per decoding step | 7.14 | 8.74 |
+| Stopped by budget | 132 | 0 |
+| Examples with interventions | 0 | 132 |
+
+Outputs changed by the constraint: 132; mean latency overhead: -160.7 ms.
+
+### human_test
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 20 | 20 |
+| JSON validity | 90.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.00% |
+| Field accuracy | 0.00% | 13.75% |
+| Micro precision | 0.00% | 13.75% |
+| Micro recall | 0.00% | 13.75% |
+| Micro F1 | 0.00% | 13.75% |
+| Invalid outputs | 20 | 0 |
+| Wrong objects | 20 | 20 |
+| Mean latency (s) | 0.6997 | 0.5511 |
+| Median latency (s) | 0.6977 | 0.5476 |
+| p95 latency (s) | 0.7083 | 0.5745 |
+| Mean output tokens | 100.00 | 63.20 |
+| ms per decoding step | 7.00 | 8.58 |
+| Stopped by budget | 20 | 0 |
+| Examples with interventions | 0 | 20 |
+
+Outputs changed by the constraint: 20; mean latency overhead: -148.6 ms.
+
+### ai_challenge
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 20 | 20 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.00% |
+| Field accuracy | 0.00% | 22.50% |
+| Micro precision | 0.00% | 22.50% |
+| Micro recall | 0.00% | 22.50% |
+| Micro F1 | 0.00% | 22.50% |
+| Invalid outputs | 20 | 0 |
+| Wrong objects | 20 | 20 |
+| Mean latency (s) | 0.7039 | 0.5453 |
+| Median latency (s) | 0.7026 | 0.5447 |
+| p95 latency (s) | 0.7130 | 0.5636 |
+| Mean output tokens | 100.00 | 62.80 |
+| ms per decoding step | 7.04 | 8.55 |
+| Stopped by budget | 20 | 0 |
+| Examples with interventions | 0 | 20 |
+
+Outputs changed by the constraint: 20; mean latency overhead: -158.6 ms.
+
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --train-size 32 --seed 24 --epochs 3 --batch-size 4 --lr 5e-05 --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n32_s24
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=32, dev=528 examples.
+Gradient check passed for all GPT-2 language-model parameters.
+Epoch 1/3 step 8/8 response-token loss=20.1229 elapsed=1s
+Dev response-token loss=18.4687; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n32_s24\best.pt
+Epoch 2/3 step 8/8 response-token loss=16.6834 elapsed=3s
+Dev response-token loss=13.4636; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n32_s24\best.pt
+Epoch 3/3 step 8/8 response-token loss=10.4054 elapsed=5s
+Dev response-token loss=8.6355; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n32_s24\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\constrained_decoding.py --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n32_s24\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size_eval\n32_s24
+Device: cuda; legal objects: 220; legal strings: 440; constraint setup 0.21s (excluded from latency)
+test: 25/528
+test: 50/528
+test: 75/528
+test: 100/528
+test: 125/528
+test: 150/528
+test: 175/528
+test: 200/528
+test: 225/528
+test: 250/528
+test: 275/528
+test: 300/528
+test: 325/528
+test: 350/528
+test: 375/528
+test: 400/528
+test: 425/528
+test: 450/528
+test: 475/528
+test: 500/528
+test: 525/528
+test_compositional: 25/132
+test_compositional: 50/132
+test_compositional: 75/132
+test_compositional: 100/132
+test_compositional: 125/132
+### test
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 528 | 528 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.57% |
+| Field accuracy | 0.00% | 26.56% |
+| Micro precision | 0.00% | 26.56% |
+| Micro recall | 0.00% | 26.56% |
+| Micro F1 | 0.00% | 26.56% |
+| Invalid outputs | 528 | 0 |
+| Wrong objects | 528 | 525 |
+| Mean latency (s) | 1.1601 | 0.7222 |
+| Median latency (s) | 0.7727 | 0.4894 |
+| p95 latency (s) | 1.7515 | 1.0747 |
+| Mean output tokens | 100.00 | 57.02 |
+| ms per decoding step | 11.60 | 12.45 |
+| Stopped by budget | 528 | 0 |
+| Examples with interventions | 0 | 528 |
+
+Outputs changed by the constraint: 528; mean latency overhead: -437.8 ms.
+
+### test_compositional
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 132 | 132 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.00% |
+| Field accuracy | 0.00% | 29.55% |
+| Micro precision | 0.00% | 29.55% |
+| Micro recall | 0.00% | 29.55% |
+| Micro F1 | 0.00% | 29.55% |
+| Invalid outputs | 132 | 0 |
+| Wrong objects | 132 | 132 |
+| Mean latency (s) | 1.0295 | 0.6548 |
+| Median latency (s) | 0.7293 | 0.4613 |
+| p95 latency (s) | 1.7236 | 1.0620 |
+| Mean output tokens | 100.00 | 57.03 |
+| ms per decoding step | 10.30 | 11.28 |
+| Stopped by budget | 132 | 0 |
+| Examples with interventions | 0 | 132 |
+
+Outputs changed by the constraint: 132; mean latency overhead: -374.8 ms.
+
+### human_test
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 20 | 20 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 0.00% |
+| Field accuracy | 0.00% | 26.25% |
+| Micro precision | 0.00% | 26.25% |
+| Micro recall | 0.00% | 26.25% |
+| Micro F1 | 0.00% | 26.25% |
+| Invalid outputs | 20 | 0 |
+| Wrong objects | 20 | 20 |
+| Mean latency (s) | 1.2016 | 0.7711 |
+| Median latency (s) | 1.5389 | 0.9557 |
+| p95 latency (s) | 1.6133 | 1.0295 |
+| Mean output tokens | 100.00 | 57.25 |
+| ms per decoding step | 12.02 | 13.24 |
+| Stopped by budget | 20 | 0 |
+| Examples with interventions | 0 | 20 |
+
+Outputs changed by the constraint: 20; mean latency overhead: -430.6 ms.
+
+### ai_challenge
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 20 | 20 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 0.00% | 100.00% |
+| Object exact match | 0.00% | 5.00% |
+| Field accuracy | 0.00% | 25.00% |
+| Micro precision | 0.00% | 25.00% |
+| Micro recall | 0.00% | 25.00% |
+| Micro F1 | 0.00% | 25.00% |
+| Invalid outputs | 20 | 0 |
+| Wrong objects | 20 | 19 |
+| Mean latency (s) | 1.5044 | 0.9331 |
+| Median latency (s) | 1.6157 | 1.0023 |
+| p95 latency (s) | 1.7259 | 1.0529 |
+| Mean output tokens | 100.00 | 57.05 |
+| ms per decoding step | 15.04 | 16.07 |
+| Stopped by budget | 20 | 0 |
+| Examples with interventions | 0 | 20 |
+
+Outputs changed by the constraint: 20; mean latency overhead: -571.3 ms.
+
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --train-size 128 --seed 24 --epochs 3 --batch-size 4 --lr 5e-05 --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n128_s24
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=128, dev=528 examples.
+Gradient check passed for all GPT-2 language-model parameters.
+Epoch 1/3 step 25/32 response-token loss=15.4012 elapsed=2s
+Epoch 1/3 step 32/32 response-token loss=13.3167 elapsed=2s
+Dev response-token loss=4.9248; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n128_s24\best.pt
+Epoch 2/3 step 25/32 response-token loss=2.4199 elapsed=6s
+Epoch 2/3 step 32/32 response-token loss=2.0739 elapsed=6s
+Dev response-token loss=0.6236; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n128_s24\best.pt
+Epoch 3/3 step 25/32 response-token loss=0.4424 elapsed=10s
+Epoch 3/3 step 32/32 response-token loss=0.4030 elapsed=10s
+Dev response-token loss=0.1797; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n128_s24\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\constrained_decoding.py --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size\n128_s24\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size_eval\n128_s24
+Device: cuda; legal objects: 220; legal strings: 440; constraint setup 0.21s (excluded from latency)
+test: 25/528
+test: 50/528
+test: 75/528
+test: 100/528
+test: 125/528
+test: 150/528
+test: 175/528
+test: 200/528
+test: 225/528
+test: 250/528
+test: 275/528
+test: 300/528
+test: 325/528
+test: 350/528
+test: 375/528
+test: 400/528
+test: 425/528
+test: 450/528
+test: 475/528
+test: 500/528
+test: 525/528
+test_compositional: 25/132
+test_compositional: 50/132
+test_compositional: 75/132
+test_compositional: 100/132
+test_compositional: 125/132
+### test
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 528 | 528 |
+| JSON validity | 99.05% | 100.00% |
+| Schema compliance | 81.63% | 100.00% |
+| Object exact match | 9.85% | 12.31% |
+| Field accuracy | 57.34% | 60.13% |
+| Micro precision | 57.89% | 60.13% |
+| Micro recall | 57.34% | 60.13% |
+| Micro F1 | 57.61% | 60.13% |
+| Invalid outputs | 97 | 0 |
+| Wrong objects | 476 | 463 |
+| Mean latency (s) | 0.1757 | 0.1748 |
+| Median latency (s) | 0.1680 | 0.1686 |
+| p95 latency (s) | 0.2166 | 0.2049 |
+| Mean output tokens | 23.29 | 23.14 |
+| ms per decoding step | 7.23 | 7.24 |
+| Stopped by budget | 0 | 0 |
+| Examples with interventions | 0 | 97 |
+
+Outputs changed by the constraint: 97; mean latency overhead: -0.8 ms.
+
+### test_compositional
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 132 | 132 |
+| JSON validity | 99.24% | 100.00% |
+| Schema compliance | 82.58% | 100.00% |
+| Object exact match | 6.82% | 7.58% |
+| Field accuracy | 58.52% | 60.98% |
+| Micro precision | 58.97% | 60.98% |
+| Micro recall | 58.52% | 60.98% |
+| Micro F1 | 58.75% | 60.98% |
+| Invalid outputs | 23 | 0 |
+| Wrong objects | 123 | 122 |
+| Mean latency (s) | 0.1766 | 0.1768 |
+| Median latency (s) | 0.1692 | 0.1693 |
+| p95 latency (s) | 0.2207 | 0.2067 |
+| Mean output tokens | 23.20 | 23.17 |
+| ms per decoding step | 7.30 | 7.31 |
+| Stopped by budget | 0 | 0 |
+| Examples with interventions | 0 | 23 |
+
+Outputs changed by the constraint: 23; mean latency overhead: +0.2 ms.
+
+### human_test
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 20 | 20 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 90.00% | 100.00% |
+| Object exact match | 15.00% | 15.00% |
+| Field accuracy | 65.00% | 66.25% |
+| Micro precision | 65.00% | 66.25% |
+| Micro recall | 65.00% | 66.25% |
+| Micro F1 | 65.00% | 66.25% |
+| Invalid outputs | 2 | 0 |
+| Wrong objects | 17 | 17 |
+| Mean latency (s) | 0.1747 | 0.1755 |
+| Median latency (s) | 0.1699 | 0.1725 |
+| p95 latency (s) | 0.1976 | 0.1955 |
+| Mean output tokens | 22.90 | 22.80 |
+| ms per decoding step | 7.31 | 7.37 |
+| Stopped by budget | 0 | 0 |
+| Examples with interventions | 0 | 2 |
+
+Outputs changed by the constraint: 2; mean latency overhead: +0.8 ms.
+
+### ai_challenge
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 20 | 20 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 80.00% | 100.00% |
+| Object exact match | 10.00% | 10.00% |
+| Field accuracy | 56.25% | 56.25% |
+| Micro precision | 56.25% | 56.25% |
+| Micro recall | 56.25% | 56.25% |
+| Micro F1 | 56.25% | 56.25% |
+| Invalid outputs | 4 | 0 |
+| Wrong objects | 18 | 18 |
+| Mean latency (s) | 0.1718 | 0.1708 |
+| Median latency (s) | 0.1636 | 0.1647 |
+| p95 latency (s) | 0.2090 | 0.1927 |
+| Mean output tokens | 22.95 | 22.80 |
+| ms per decoding step | 7.17 | 7.18 |
+| Stopped by budget | 0 | 0 |
+| Examples with interventions | 0 | 4 |
+
+Outputs changed by the constraint: 4; mean latency overhead: -0.9 ms.
+
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\constrained_decoding.py --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\data_size_eval\n1760_s24
+Device: cuda; legal objects: 220; legal strings: 440; constraint setup 0.21s (excluded from latency)
+test: 25/528
+test: 50/528
+test: 75/528
+test: 100/528
+test: 125/528
+test: 150/528
+test: 175/528
+test: 200/528
+test: 225/528
+test: 250/528
+test: 275/528
+test: 300/528
+test: 325/528
+test: 350/528
+test: 375/528
+test: 400/528
+test: 425/528
+test: 450/528
+test: 475/528
+test: 500/528
+test: 525/528
+test_compositional: 25/132
+test_compositional: 50/132
+test_compositional: 75/132
+test_compositional: 100/132
+test_compositional: 125/132
+### test
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 528 | 528 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 100.00% | 100.00% |
+| Object exact match | 100.00% | 100.00% |
+| Field accuracy | 100.00% | 100.00% |
+| Micro precision | 100.00% | 100.00% |
+| Micro recall | 100.00% | 100.00% |
+| Micro F1 | 100.00% | 100.00% |
+| Invalid outputs | 0 | 0 |
+| Wrong objects | 0 | 0 |
+| Mean latency (s) | 0.1746 | 0.1743 |
+| Median latency (s) | 0.1742 | 0.1738 |
+| p95 latency (s) | 0.2029 | 0.2026 |
+| Mean output tokens | 23.43 | 23.43 |
+| ms per decoding step | 7.15 | 7.13 |
+| Stopped by budget | 0 | 0 |
+| Examples with interventions | 0 | 0 |
+
+Outputs changed by the constraint: 0; mean latency overhead: -0.3 ms.
+
+### test_compositional
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 132 | 132 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 100.00% | 100.00% |
+| Object exact match | 100.00% | 100.00% |
+| Field accuracy | 100.00% | 100.00% |
+| Micro precision | 100.00% | 100.00% |
+| Micro recall | 100.00% | 100.00% |
+| Micro F1 | 100.00% | 100.00% |
+| Invalid outputs | 0 | 0 |
+| Wrong objects | 0 | 0 |
+| Mean latency (s) | 0.1756 | 0.1759 |
+| Median latency (s) | 0.1722 | 0.1724 |
+| p95 latency (s) | 0.2035 | 0.2052 |
+| Mean output tokens | 23.66 | 23.66 |
+| ms per decoding step | 7.12 | 7.14 |
+| Stopped by budget | 0 | 0 |
+| Examples with interventions | 0 | 0 |
+
+Outputs changed by the constraint: 0; mean latency overhead: +0.3 ms.
+
+### human_test
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 20 | 20 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 100.00% | 100.00% |
+| Object exact match | 100.00% | 100.00% |
+| Field accuracy | 100.00% | 100.00% |
+| Micro precision | 100.00% | 100.00% |
+| Micro recall | 100.00% | 100.00% |
+| Micro F1 | 100.00% | 100.00% |
+| Invalid outputs | 0 | 0 |
+| Wrong objects | 0 | 0 |
+| Mean latency (s) | 0.1683 | 0.1702 |
+| Median latency (s) | 0.1674 | 0.1695 |
+| p95 latency (s) | 0.1904 | 0.1965 |
+| Mean output tokens | 23.00 | 23.00 |
+| ms per decoding step | 7.01 | 7.09 |
+| Stopped by budget | 0 | 0 |
+| Examples with interventions | 0 | 0 |
+
+Outputs changed by the constraint: 0; mean latency overhead: +1.9 ms.
+
+### ai_challenge
+
+| Metric | unconstrained | constrained |
+|---|---:|---:|
+| Examples | 20 | 20 |
+| JSON validity | 100.00% | 100.00% |
+| Schema compliance | 100.00% | 100.00% |
+| Object exact match | 95.00% | 95.00% |
+| Field accuracy | 98.75% | 98.75% |
+| Micro precision | 98.75% | 98.75% |
+| Micro recall | 98.75% | 98.75% |
+| Micro F1 | 98.75% | 98.75% |
+| Invalid outputs | 0 | 0 |
+| Wrong objects | 1 | 1 |
+| Mean latency (s) | 0.1687 | 0.1708 |
+| Median latency (s) | 0.1662 | 0.1688 |
+| p95 latency (s) | 0.1917 | 0.1932 |
+| Mean output tokens | 23.25 | 23.25 |
+| ms per decoding step | 6.96 | 7.04 |
+| Stopped by budget | 0 | 0 |
+| Examples with interventions | 0 | 0 |
+
+Outputs changed by the constraint: 0; mean latency overhead: +2.1 ms.
+
+All planned steps finished.
+=== ALL DONE Thu Dec  3 00:53:57 MPST 2026

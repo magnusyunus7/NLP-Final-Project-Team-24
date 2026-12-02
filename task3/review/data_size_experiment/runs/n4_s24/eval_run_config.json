@@ -1,0 +1,32 @@
+{
+  "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\data_size\\n4_s24\\best.pt",
+  "checkpoint_sha256": "a0b6c400e44b8172279b7549eb0beca32d95c365c6dc4dc03c403128ebb7a333",
+  "tokenizer": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\baseline\\tokenizer",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "decoders": [
+    "unconstrained",
+    "constrained"
+  ],
+  "max_new_tokens": 100,
+  "top_k": 64,
+  "limit": 0,
+  "prompt_format": "Request: <request>\nJSON:",
+  "constraint": {
+    "legal_objects": 220,
+    "legal_strings": 440,
+    "serialisation": "compact JSON, key order metric, dimension, aggregation, chart_type, optional leading space",
+    "setup_seconds_excluded": 0.38886989999991783
+  },
+  "benchmarks": {
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test.jsonl": "9b6f438c5f6cf37dd5ab89fbe262ded4958d2b3755acd3af4e139d7fe3adaf48",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test_compositional.jsonl": "4e625131d9a7dc172d8d2d360568b60311ebc9f71c13a504c10914e39cbbb32d",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\human_test.jsonl": "7b6eb07a143637d00220f9e2df796d1b16ef6c3f74d0de7842f302cdb7d29468",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\ai_challenge.jsonl": "3abebcf4005373c9c7858c3d976aa897edf8c34f51e5e9040537aeadb8b8eb85"
+  },
+  "order": "decoders alternate per example (even index: listed order; odd index: reversed)",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  }
+}

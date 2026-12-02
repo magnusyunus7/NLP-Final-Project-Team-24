@@ -1,0 +1,46 @@
+{
+  "test": {
+    "examples": 528,
+    "json_validity": 1.0,
+    "schema_compliance": 0.9943181818181818,
+    "object_exact_match": 0.9943181818181818,
+    "field_accuracy": 0.9985795454545454,
+    "micro_precision": 0.9985795454545454,
+    "micro_recall": 0.9985795454545454,
+    "micro_f1": 0.9985795454545454,
+    "outputs_with_duplicate_keys": 0
+  },
+  "test_compositional": {
+    "examples": 132,
+    "json_validity": 1.0,
+    "schema_compliance": 1.0,
+    "object_exact_match": 1.0,
+    "field_accuracy": 1.0,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "outputs_with_duplicate_keys": 0
+  },
+  "human_test": {
+    "examples": 20,
+    "json_validity": 1.0,
+    "schema_compliance": 1.0,
+    "object_exact_match": 1.0,
+    "field_accuracy": 1.0,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "outputs_with_duplicate_keys": 0
+  },
+  "ai_challenge": {
+    "examples": 20,
+    "json_validity": 1.0,
+    "schema_compliance": 1.0,
+    "object_exact_match": 0.95,
+    "field_accuracy": 0.9875,
+    "micro_precision": 0.9875,
+    "micro_recall": 0.9875,
+    "micro_f1": 0.9875,
+    "outputs_with_duplicate_keys": 0
+  }
+}

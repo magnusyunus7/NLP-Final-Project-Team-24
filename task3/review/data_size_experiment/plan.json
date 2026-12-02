@@ -1,0 +1,38 @@
+{
+  "experiment": "training-data size versus the effect of schema-constrained decoding",
+  "question": "How much does constrained decoding change JSON validity, schema compliance and accuracy as the fine-tuned model gets weaker (less training data)?",
+  "planned_before_any_training_or_test_results": true,
+  "planned_on": "2026-12-02",
+  "training_sizes": [0, 4, 8, 16, 32, 128, 1760],
+  "size_0": "the Task 2 English-NLI checkpoint evaluated with no JSON training",
+  "size_1760": "the existing baseline checkpoint (task3/runs/baseline/best.pt), not retrained, re-evaluated on GPU with the same evaluation command as every other size",
+  "primary_seed": 24,
+  "optional_extra_seeds": {"seeds": [25, 26], "sizes": [4, 8, 16, 32], "condition": "only if time allows after all primary runs; reported as mean and range, never selectively"},
+  "sampling": "train.py --train-size N: random.Random('train-size-<seed>').sample of the 1,760 training rows; the full 528-row dev set is kept for checkpoint selection",
+  "training_settings": {"epochs": 3, "batch_size": 4, "learning_rate": 5e-05, "weight_decay": 0.01, "gradient_clip_norm": 1.0, "max_length": 256, "full_fine_tuning": true},
+  "checkpoint_selection": "minimum development response-token loss within each run (unchanged)",
+  "initial_checkpoint": "C:\\Users\\thoai\\Downloads\\model.pt",
+  "initial_checkpoint_sha256": "b843364827c4e8ed1947761a9be84420c4c503c6f0cc1c1d99bbc31171a27253",
+  "baseline_checkpoint_sha256": "bad1486305fecf2f4c89a2f7a677c9b179b02f19072942c1be8426af8d7be939",
+  "evaluation": {
+    "command": "constrained_decoding.py with both decoders, alternating order per example",
+    "benchmarks": {
+      "task3/data/test.jsonl": "9b6f438c5f6cf37dd5ab89fbe262ded4958d2b3755acd3af4e139d7fe3adaf48",
+      "task3/data/test_compositional.jsonl": "4e625131d9a7dc172d8d2d360568b60311ebc9f71c13a504c10914e39cbbb32d",
+      "task3/review/human_test.jsonl": "7b6eb07a143637d00220f9e2df796d1b16ef6c3f74d0de7842f302cdb7d29468",
+      "task3/review/ai_challenge.jsonl": "3abebcf4005373c9c7858c3d976aa897edf8c34f51e5e9040537aeadb8b8eb85"
+    },
+    "tokenizer": "task3/runs/baseline/tokenizer (saved GPT-2 tokenizer, identical for all runs)",
+    "prompt": "Request: <request>\\nJSON:",
+    "max_new_tokens": 100,
+    "device": "cuda (RTX 4060 Laptop GPU)"
+  },
+  "dataset_sha256": {
+    "train": "0abac7ffc79aae2a581c86f1e87684b5d474f40ee1c14634f1898a3547521d55",
+    "dev": "b11f14fbb0ae2716449ee68f1233cc9c2a038ccc96b34cc5f71b38ac2145c29d"
+  },
+  "metrics": ["json_validity", "schema_compliance", "object_exact_match", "field_accuracy", "micro_f1", "interventions", "outputs_changed_by_constraint", "stopped_by_budget", "mean_seconds"],
+  "reporting": "every planned size is reported, per benchmark and pooled over all 700 test requests; no size, seed or benchmark is dropped after seeing results",
+  "test_policy": "test sets are never used for training, sampling or checkpoint selection",
+  "run_directories": {"training": "task3/runs/data_size/n<size>_s<seed>", "evaluation": "task3/runs/data_size_eval/n<size>_s<seed>"}
+}
