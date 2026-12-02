@@ -1,0 +1,20 @@
+{
+  "experiment": "does JSON fine-tuning make the model forget English NLI (catastrophic forgetting)?",
+  "planned_before_running": true,
+  "planned_on": "2026-12-03",
+  "benchmark": "XNLI-1.0 English test split, all 5,010 examples (the Task 2 test set), loaded with the notebook's own XNLIDataset class",
+  "prompt": "Premise: {premise}\\nHypothesis: {hypothesis}\\nLabel:  (identical to Task 2 evaluation)",
+  "models": {
+    "task2": "C:/Users/thoai/Downloads/model.pt (Task 2 English NLI, GPT-2 small; the starting point of every Task 3 model)",
+    "task3_128_examples": "task3/runs/data_size/n128_s24/best.pt",
+    "task3_1_epoch": "task3/runs/epochs_1/best.pt",
+    "task3_baseline_3_epochs": "task3/runs/baseline/best.pt"
+  },
+  "metrics": {
+    "greedy_accuracy": "Task 2's metric: the single greedy next token, decoded and stripped, must equal the gold digit (0 entailment, 1 contradiction, 2 neutral)",
+    "label_restricted_accuracy": "argmax over only the three label tokens; shows whether NLI knowledge survives even when the model no longer chooses to answer with a digit",
+    "prediction_distribution": "share of greedy predictions that are 0, 1, 2 or something else"
+  },
+  "test_policy": "no training; XNLI was never used in Task 3 training or selection",
+  "device": "cuda, batch size 1; latency not measured"
+}

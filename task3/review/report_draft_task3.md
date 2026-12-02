@@ -17,7 +17,7 @@ The JSON has four required fields, each from a closed set: 5 metrics, 5 dimensio
 |---|---|---:|
 | Dataset & task formulation | Schema; reproducible synthetic dataset with disjoint templates and a held-out-combination split; human-written and AI-written supplementary test sets; data distribution analysis | 3 |
 | Fine-tuning & baseline | Full fine-tuning of our Task 2 GPT-2; one-factor hyperparameter study (learning rate 2e-5 / 5e-5 / 1e-4, epochs 1 / 3); unconstrained greedy evaluation | 4 |
-| Constrained decoding & evaluation | Schema-constrained decoder; comparison with unconstrained decoding on validity, schema compliance, field accuracy, exact match, precision/recall/F1 and latency; training-data-size study | 3 |
+| Constrained decoding & evaluation | Schema-constrained decoder; comparison with unconstrained decoding on validity, schema compliance, field accuracy, exact match, precision/recall/F1 and latency; training-data-size study; NLI forgetting check | 3 |
 
 ## 3.2 Dataset
 
@@ -92,7 +92,20 @@ Three regimes appear:
 
 The constraint costs nothing measurable here: mean latency is equal for both decoders at 128 and 1,760 examples (about 0.175 s). For weak models it is faster, because it stops at a complete answer instead of running to the budget. **Conclusion:** constrained decoding guarantees schema-valid output at negligible cost, and the guarantee matters most for under-trained models. It cannot supply meaning the model has not learned, so accuracy still depends on training.
 
-## 3.5 Limitations
+## 3.5 Does the model forget NLI?
+
+Task 3 retrains our Task 2 NLI model, so we checked for catastrophic forgetting. We evaluated the Task 2 model and three Task 3 models on the full XNLI English test set (5,010 examples), using Task 2's prompt and metric (`review/nli_forgetting_check/`).
+
+| Model | NLI test accuracy |
+|---|---:|
+| Task 2 model (before JSON training) | 75.23% |
+| Task 3, 128 JSON examples | 75.77% |
+| Task 3, 1 epoch | 75.73% |
+| Task 3 baseline, 3 epochs | 75.61% |
+
+The Task 2 score reproduces the notebook's recorded test accuracy exactly (75.23%). No Task 3 model forgot NLI: all are within 0.6 points of the original, which is inside the sampling uncertainty of about ±1.2 points. Every model still answers NLI prompts with a label digit. A likely reason is that the two tasks use different prompts (`Premise: … Label:` versus `Request: … JSON:`) and the JSON fine-tune is short. The model learned a new behaviour for a new prompt without overwriting the old one.
+
+## 3.6 Limitations
 
 - The training data and main test sets are synthetic and share a small vocabulary. Results do not establish performance on real user requests or on requests outside the schema (filters, date ranges, several metrics).
 - The human-written and AI-written sets have only 20 requests each, so a single example moves exact match by 5 percentage points.

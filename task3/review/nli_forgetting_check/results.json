@@ -1,0 +1,50 @@
+{
+  "task2": {
+    "checkpoint": "C:\\Users\\thoai\\Downloads\\model.pt",
+    "examples": 5010,
+    "greedy_accuracy": 0.7522954091816367,
+    "label_restricted_accuracy": 0.7522954091816367,
+    "prediction_share": {
+      "0": 0.25249500998003993,
+      "1": 0.4590818363273453,
+      "2": 0.2884231536926148
+    },
+    "most_common_non_label_predictions": []
+  },
+  "task3_128_examples": {
+    "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\data_size\\n128_s24\\best.pt",
+    "examples": 5010,
+    "greedy_accuracy": 0.757684630738523,
+    "label_restricted_accuracy": 0.757684630738523,
+    "prediction_share": {
+      "0": 0.26626746506986027,
+      "1": 0.4469061876247505,
+      "2": 0.2868263473053892
+    },
+    "most_common_non_label_predictions": []
+  },
+  "task3_1_epoch": {
+    "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\epochs_1\\best.pt",
+    "examples": 5010,
+    "greedy_accuracy": 0.7572854291417166,
+    "label_restricted_accuracy": 0.7572854291417166,
+    "prediction_share": {
+      "0": 0.26467065868263473,
+      "1": 0.43892215568862275,
+      "2": 0.2964071856287425
+    },
+    "most_common_non_label_predictions": []
+  },
+  "task3_baseline_3_epochs": {
+    "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\baseline\\best.pt",
+    "examples": 5010,
+    "greedy_accuracy": 0.7560878243512974,
+    "label_restricted_accuracy": 0.7560878243512974,
+    "prediction_share": {
+      "0": 0.26387225548902193,
+      "1": 0.4373253493013972,
+      "2": 0.29880239520958085
+    },
+    "most_common_non_label_predictions": []
+  }
+}

@@ -1,0 +1,33 @@
+Dataset initialized: split='test', lang='en', total=5010, subset=1.0, subset_count=5010
+task2: 1000/5010
+task2: 2000/5010
+task2: 3000/5010
+task2: 4000/5010
+task2: 5000/5010
+task2 {"checkpoint": "C:\\Users\\thoai\\Downloads\\model.pt", "examples": 5010, "greedy_accuracy": 0.7522954091816367, "label_restricted_accuracy": 0.7522954091816367, "prediction_share": {"0": 0.25249500998003993, "1": 0.4590818363273453, "2": 0.2884231536926148}, "most_common_non_label_predictions": []}
+task3_128_examples: 1000/5010
+task3_128_examples: 2000/5010
+task3_128_examples: 3000/5010
+task3_128_examples: 4000/5010
+task3_128_examples: 5000/5010
+task3_128_examples {"checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\data_size\\n128_s24\\best.pt", "examples": 5010, "greedy_accuracy": 0.757684630738523, "label_restricted_accuracy": 0.757684630738523, "prediction_share": {"0": 0.26626746506986027, "1": 0.4469061876247505, "2": 0.2868263473053892}, "most_common_non_label_predictions": []}
+task3_1_epoch: 1000/5010
+task3_1_epoch: 2000/5010
+task3_1_epoch: 3000/5010
+task3_1_epoch: 4000/5010
+task3_1_epoch: 5000/5010
+task3_1_epoch {"checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\epochs_1\\best.pt", "examples": 5010, "greedy_accuracy": 0.7572854291417166, "label_restricted_accuracy": 0.7572854291417166, "prediction_share": {"0": 0.26467065868263473, "1": 0.43892215568862275, "2": 0.2964071856287425}, "most_common_non_label_predictions": []}
+task3_baseline_3_epochs: 1000/5010
+task3_baseline_3_epochs: 2000/5010
+task3_baseline_3_epochs: 3000/5010
+task3_baseline_3_epochs: 4000/5010
+task3_baseline_3_epochs: 5000/5010
+task3_baseline_3_epochs {"checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\baseline\\best.pt", "examples": 5010, "greedy_accuracy": 0.7560878243512974, "label_restricted_accuracy": 0.7560878243512974, "prediction_share": {"0": 0.26387225548902193, "1": 0.4373253493013972, "2": 0.29880239520958085}, "most_common_non_label_predictions": []}
+# NLI forgetting check (XNLI English test, 5,010 examples)
+
+| Model | Greedy accuracy (Task 2 metric) | Accuracy restricted to labels 0/1/2 | Greedy answers that are a label |
+|---|---:|---:|---:|
+| task2 | 75.23% | 75.23% | 100.0% |
+| task3_128_examples | 75.77% | 75.77% | 100.0% |
+| task3_1_epoch | 75.73% | 75.73% | 100.0% |
+| task3_baseline_3_epochs | 75.61% | 75.61% | 100.0% |

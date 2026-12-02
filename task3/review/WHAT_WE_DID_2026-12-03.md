@@ -25,6 +25,7 @@ Our model was already perfect at the format (100% valid on every test), so the s
 | W2 | Two more **hyperparameter runs**: 1 epoch instead of 3, and learning rate 1e-4 | The rubric says "hyperparameter exploration"; before this we only had two learning rates | `hyperparameter_experiment/` |
 | W3 | **Charts and tables of the dataset** | The rubric says "data distribution analysis" | `data_analysis/` |
 | W4 | **Report text** for Task 3, with all results filled in | To make writing the final report easier | `report_draft_task3.md` |
+| W5 | **Checked whether the Task 3 model forgot NLI** (tested on the Task 2 NLI test set, 5,010 examples) | Task 3 retrains our Task 2 model, so it could have lost its NLI skill. This also links Task 3 back to Task 2 | `nli_forgetting_check/` |
 
 Each experiment's settings were written down in a `plan.json` **before** it ran, so no result was cherry-picked.
 
@@ -40,7 +41,8 @@ Each experiment's settings were written down in a `plan.json` **before** it ran,
 5. **Hyperparameters:**
    - Learning rate 1e-4 had the *lowest* dev loss but made the only format errors of any fully trained model: it copied "net" from "net profit" into the aggregation field.
    - 1 epoch was nearly as good as 3 (527/528 correct).
-6. **Dataset:** test requests are longer than training requests (about 26 vs 20 tokens), because they use different sentence templates. So the tests also check generalisation to new phrasing.
+6. **No forgetting.** The Task 3 models still score about 75.6% on the Task 2 NLI test, the same as the Task 2 model (75.23%, exactly what the notebook recorded). Different prompts (`Premise: … Label:` vs `Request: … JSON:`) let the model keep both skills.
+7. **Dataset:** test requests are longer than training requests (about 26 vs 20 tokens), because they use different sentence templates. So the tests also check generalisation to new phrasing.
 
 ![data size results](data_size_experiment/data_size_curves.png)
 
@@ -62,7 +64,8 @@ These runs started from the repository before the "Finalize Task 3 notebook" com
 ## What's still open
 
 - The professors' answers from the consult (3 Dec) may change the plan.
-- Not run yet (optional): extra random seeds for the small training sizes, and checking whether the Task 3 model forgot NLI. The latter needs the XNLI data.
+- Not run yet (optional): extra random seeds for the small training sizes.
+- The XNLI-1.0 data used for W5 is on Thoai's laptop in the repository root (ignored by git, as before). Re-download it from https://dl.fbaipublicfiles.com/XNLI/XNLI-1.0.zip if needed.
 - Someone should review `report_draft_task3.md` before it goes into the final report.
 
 ## Files added or changed
@@ -73,5 +76,6 @@ These runs started from the repository before the "Finalize Task 3 notebook" com
 | `task3/run_data_size_experiment.py` | Runs the whole W1 experiment; skips finished steps if restarted |
 | `task3/summarize_data_size_experiment.py` | Builds the W1 table and chart |
 | `task3/analyze_dataset.py` | Builds the W3 dataset charts and tables |
+| `task3/nli_forgetting_check.py` | Runs the W5 NLI check (needs XNLI-1.0/ in the repository root) |
 | `task3/review/run_logs_2026-12-03/` | The exact script and full log of the overnight run |
 | `.gitignore` | Ignores the two reference PDFs |
