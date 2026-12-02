@@ -52,6 +52,13 @@ Model files are about 480 MB each, too big for GitHub, which rejects files over 
 - **Every model can be rebuilt exactly.** Training is deterministic: the 1-epoch run reproduced the baseline's first epoch to every digit, and the re-tested baseline reproduced its old outputs 700/700. `model_checkpoints_manifest.json` lists each model's rebuild command and its SHA-256 fingerprint, so a rebuilt model can be checked against the original. Rebuilding takes about 1–2 minutes per model on a GPU, on the same kind of machine. A different GPU may give tiny numerical differences.
 - **Recommended:** upload at least `task3/runs/baseline/best.pt` (the main Task 3 model) and the Task 2 `model.pt` to the team Google Drive.
 
+## Compatibility with the 1 December notebook update
+
+These runs started from the repository before the "Finalize Task 3 notebook" commit (a780d3f) and were then rebased onto it. We checked that the update does not affect the results:
+
+- The GPT-2 and AdamW code that `train.py` loads from the notebook is identical apart from docstrings.
+- The new `task3/tokenizer/` has the same vocabulary and merges as the tokenizer these runs used (`task3/runs/baseline/tokenizer`). Use either one.
+
 ## What's still open
 
 - The professors' answers from the consult (3 Dec) may change the plan.
