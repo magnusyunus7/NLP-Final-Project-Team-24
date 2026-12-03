@@ -105,8 +105,7 @@ def main():
         for f in FIELDS:
             counts[f][best["target"][f]] += 1
     chosen.sort(key=lambda c: c["cid"])
-    with final.open("w", encoding="utf-8", newline="
-") as fh:
+    with final.open("w", encoding="utf-8", newline="\n") as fh:
         for i, c in enumerate(chosen, 1):
             fh.write(json.dumps({"id": f"llm_{i:03d}", "request": c["request"], "target": c["target"],
                                  "target_json": json.dumps({f: c["target"][f] for f in FIELDS}, separators=(",", ":")),
