@@ -80,13 +80,17 @@ def evaluate(checkpoint, out, files, dry):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--regimes", nargs="+", choices=["full", "low128"], default=["full", "low128"],
+                   help="Second parallel worker: e.g. --regimes low128 --reverse (skips the regression check)")
+    p.add_argument("--reverse", action="store_true", help="Process the one-factor changes in reverse order")
     args = p.parse_args()
     if not LLM_TEST.exists():
         raise SystemExit("Build the LLM test set first (build_llm_test.py)")
 
     # 1. Regression check of the new training options.
-    train(RUNS / "hp_full" / "default_check", {}, 0, args.dry_run)
-    if not args.dry_run:
+    if "full" in args.regimes:
+        train(RUNS / "hp_full" / "default_check", {}, 0, args.dry_run)
+    if not args.dry_run and "full" in args.regimes:
         new = [e["dev_response_token_loss"] for e in json.loads((RUNS / "hp_full" / "default_check" / "history.json").read_text())]
         old = [e["dev_response_token_loss"] for e in json.loads((RUNS / "baseline" / "history.json").read_text())]
         if new != old:
@@ -96,7 +100,10 @@ def main():
     # 2. One-factor changes in both regimes.
     variants = PLAN["one_factor_changes"]
     for regime, size, extra in (("full", 0, {}), ("low128", 128, LOW_DATA_EXTRA)):
-        for name, changes in {**variants, **extra}.items():
+        if regime not in args.regimes:
+            continue
+        items = list({**variants, **extra}.items())
+        for name, changes in (items[::-1] if args.reverse else items):
             out = RUNS / f"hp_{regime}" / name
             train(out, changes, size, args.dry_run)
             evaluate(out / "best.pt", RUNS / f"hp_{regime}_eval" / name, BENCHMARKS, args.dry_run)

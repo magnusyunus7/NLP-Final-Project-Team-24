@@ -1,0 +1,40 @@
+{
+  "mode": "train",
+  "checkpoint": "C:\\Users\\thoai\\Downloads\\model.pt",
+  "output": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\hp_full\\seed_25",
+  "tokenizer": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\baseline\\tokenizer",
+  "epochs": 3,
+  "batch_size": 4,
+  "lr": 5e-05,
+  "seed": 25,
+  "max_length": 256,
+  "max_new_tokens": 100,
+  "limit": 0,
+  "train_size": 0,
+  "weight_decay": 0.01,
+  "clip_norm": 1.0,
+  "schedule": "constant",
+  "warmup_ratio": 0.0,
+  "trainable_layers": 0,
+  "device": "cuda",
+  "evaluation_files": null,
+  "total_parameters": 125030400,
+  "trainable_parameters": 125030400,
+  "frozen_parameters": 0,
+  "checkpoint_selection": "minimum_dev_response_token_loss",
+  "torch_version": "2.11.0+cu128",
+  "cuda_version": "12.8",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "train_examples": 1760,
+  "dev_examples": 528,
+  "sampled_train_ids": null,
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "einops": "0.8.2"
+  },
+  "dataset_sha256": {
+    "train": "0abac7ffc79aae2a581c86f1e87684b5d474f40ee1c14634f1898a3547521d55",
+    "dev": "b11f14fbb0ae2716449ee68f1233cc9c2a038ccc96b34cc5f71b38ac2145c29d"
+  }
+}

@@ -61,7 +61,37 @@ The two extra seeds show how much results change by pure chance, so we don't ove
 
 Every model is tested on all 5 test sets, including the new 100-request one. The spell-checker (constrained decoding) is also tested on the new set.
 
-Status: **running on Thoai's laptop GPU since 3 Dec** (about 2 hours). Results will be added here and in `report_draft_task3.md`.
+Status: **done (3 Dec).** The safety check passed: with the new options left at their defaults, the retrained model matched the original exactly.
+
+## What we found
+
+Full tables: `hyperparameter_experiment/v2/results.md`. Exact match over all 800 test requests:
+
+| One change from the baseline | All 1,760 examples | Only 128 examples |
+|---|---:|---:|
+| Baseline | 98.8% | 9.9% |
+| Other seeds (25 / 26) | 97.9% / 98.9% | 21.0% / 10.4% |
+| Learning rate 2e-5 / 1e-4 | 98.4% / 97.8% | 0% / 60.5% |
+| 1 epoch | 98.2% | 0% |
+| Batch size 1 / 16 | 98.4% / 98.8% | **97.4%** / 0% |
+| Weight decay 0 / 0.1 | 98.9% / 98.5% | 9.9% / 9.9% |
+| Warm-up then decay | 98.5% | 0% |
+| No gradient clipping | 98.4% | 2.4% |
+| Train only the last 2 layers | **41.0%** | 0% |
+
+In plain words:
+
+1. **With all the data, the settings barely matter.** Every full-training setting scores 98–99%. Just changing the random seed moves results as much as changing a setting does, so none is truly better.
+2. **With little data, what matters is how many updates the model gets.** 128 examples at batch size 4 is only 96 updates. Anything that makes fewer or smaller updates leaves the model still answering like the NLI model (0%). Anything that makes more or bigger updates helps a lot: **batch size 1 (384 updates) reaches 97.4% from only 128 examples**, almost as good as all the data.
+3. **This corrects our earlier data-size story.** The 128-example model was weak because it got too few updates, not because 128 examples are too few. It is still a fine test case for the spell-checker, which just needs a model that makes format mistakes.
+4. **Training only the last 2 layers isn't enough.** The format stays right, but only 41% of answers are fully correct.
+5. **The new 100-request test set is harder.** The full model gets 91/100 (seeds: 84–91), against about 100% on our template tests. All 9 mistakes follow two patterns:
+   - "column chart", a word never seen in training, gets read as a table;
+   - "add up … and divide by the number of records" (an average) gets read as a sum.
+   So the model leans on keywords it has seen before.
+6. **Spell-checker on the new set:** the same as before. It never acts on the full model, and it fixes all 18 broken answers of the 128-example model without making them more correct.
+
+All of this is now in `report_draft_task3.md` (§3.3, §3.4, §3.6 and §3.7).
 
 ### 3. Report draft (`report_draft_task3.md`)
 
@@ -87,4 +117,6 @@ Status: **running on Thoai's laptop GPU since 3 Dec** (about 2 hours). Results w
 | `task3/build_llm_test.py` | Builds and checks the test set |
 | `task3/review/hyperparameter_experiment/plan_v2.json` | The study plan, written before running |
 | `task3/run_hyperparameter_study.py` | Runs the whole study; skips finished steps if restarted |
+| `task3/summarize_hyperparameter_study.py` | Builds the results tables; archives every run's predictions and settings in `hyperparameter_experiment/v2/runs/` |
+| `task3/review/run_logs_2026-12-03/hp_study*.log` | Full logs of the GPU run (two parallel workers) |
 | `task3/train.py` | New options: weight decay, clipping, schedule, warm-up, partial training |

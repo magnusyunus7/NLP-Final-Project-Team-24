@@ -23,3 +23,10 @@ All outputs in every setting are parsable JSON. The compositional and human sets
 - `plan.json`: settings fixed before training.
 - `epochs_1/`, `lr_1e4/`: training history, run configuration, all test predictions, and audited metrics (`audit_metrics.json`). Unconstrained latency is in `metrics.json`; it was measured on the same GPU but in a different session from the baseline, so do not compare latencies across rows.
 - Rescore without a model: `python task3/score_predictions.py task3/review/hyperparameter_experiment/lr_1e4 --splits test test_compositional human_test ai_challenge`.
+
+## Varied study (v2, after the professor consult)
+
+Plan: `plan_v2.json` (fixed before running). Results: `v2/results.md` and `v2/results.csv`; every run's history, settings and predictions are in `v2/runs/<regime>/<setting>/`. Run with `task3/run_hyperparameter_study.py`; summarise with `task3/summarize_hyperparameter_study.py`. Interpretation: `../report_draft_task3.md` §3.3 and `../CONSULT_FOLLOWUP_2026-12-03.md`.
+
+The run used two GPU processes in parallel to save time. Per-request latencies in these evaluations are therefore not comparable with other timings and are not reported. Accuracy is unaffected.
+

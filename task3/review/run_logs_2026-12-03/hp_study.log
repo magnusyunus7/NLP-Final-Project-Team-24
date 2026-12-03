@@ -1,0 +1,1729 @@
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\default_check
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Gradient check passed for all trainable GPT-2 language-model parameters.
+Epoch 1/3 step 25/440 response-token loss=15.5311 elapsed=2s
+Epoch 1/3 step 50/440 response-token loss=9.5817 elapsed=4s
+Epoch 1/3 step 75/440 response-token loss=6.6791 elapsed=6s
+Epoch 1/3 step 100/440 response-token loss=5.1036 elapsed=8s
+Epoch 1/3 step 125/440 response-token loss=4.1021 elapsed=10s
+Epoch 1/3 step 150/440 response-token loss=3.4218 elapsed=11s
+Epoch 1/3 step 175/440 response-token loss=2.9356 elapsed=13s
+Epoch 1/3 step 200/440 response-token loss=2.5620 elapsed=15s
+Epoch 1/3 step 225/440 response-token loss=2.2750 elapsed=16s
+Epoch 1/3 step 250/440 response-token loss=2.0461 elapsed=18s
+Epoch 1/3 step 275/440 response-token loss=1.8587 elapsed=20s
+Epoch 1/3 step 300/440 response-token loss=1.7034 elapsed=21s
+Epoch 1/3 step 325/440 response-token loss=1.5725 elapsed=24s
+Epoch 1/3 step 350/440 response-token loss=1.4595 elapsed=27s
+Epoch 1/3 step 375/440 response-token loss=1.3609 elapsed=29s
+Epoch 1/3 step 400/440 response-token loss=1.2752 elapsed=32s
+Epoch 1/3 step 425/440 response-token loss=1.2007 elapsed=35s
+Epoch 1/3 step 440/440 response-token loss=1.1592 elapsed=36s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\default_check\best.pt
+Epoch 2/3 step 25/440 response-token loss=0.0001 elapsed=42s
+Epoch 2/3 step 50/440 response-token loss=0.0001 elapsed=45s
+Epoch 2/3 step 75/440 response-token loss=0.0001 elapsed=48s
+Epoch 2/3 step 100/440 response-token loss=0.0001 elapsed=51s
+Epoch 2/3 step 125/440 response-token loss=0.0001 elapsed=53s
+Epoch 2/3 step 150/440 response-token loss=0.0002 elapsed=56s
+Epoch 2/3 step 175/440 response-token loss=0.0002 elapsed=59s
+Epoch 2/3 step 200/440 response-token loss=0.0002 elapsed=61s
+Epoch 2/3 step 225/440 response-token loss=0.0002 elapsed=64s
+Epoch 2/3 step 250/440 response-token loss=0.0002 elapsed=67s
+Epoch 2/3 step 275/440 response-token loss=0.0001 elapsed=70s
+Epoch 2/3 step 300/440 response-token loss=0.0001 elapsed=72s
+Epoch 2/3 step 325/440 response-token loss=0.0001 elapsed=75s
+Epoch 2/3 step 350/440 response-token loss=0.0001 elapsed=78s
+Epoch 2/3 step 375/440 response-token loss=0.0003 elapsed=80s
+Epoch 2/3 step 400/440 response-token loss=0.0003 elapsed=81s
+Epoch 2/3 step 425/440 response-token loss=0.0003 elapsed=83s
+Epoch 2/3 step 440/440 response-token loss=0.0003 elapsed=84s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\default_check\best.pt
+Epoch 3/3 step 25/440 response-token loss=0.0001 elapsed=88s
+Epoch 3/3 step 50/440 response-token loss=0.0001 elapsed=90s
+Epoch 3/3 step 75/440 response-token loss=0.0000 elapsed=94s
+Epoch 3/3 step 100/440 response-token loss=0.0000 elapsed=96s
+Epoch 3/3 step 125/440 response-token loss=0.0001 elapsed=98s
+Epoch 3/3 step 150/440 response-token loss=0.0003 elapsed=100s
+Epoch 3/3 step 175/440 response-token loss=0.0004 elapsed=101s
+Epoch 3/3 step 200/440 response-token loss=0.0004 elapsed=104s
+Epoch 3/3 step 225/440 response-token loss=0.0007 elapsed=107s
+Epoch 3/3 step 250/440 response-token loss=0.0009 elapsed=110s
+Epoch 3/3 step 275/440 response-token loss=0.0010 elapsed=113s
+Epoch 3/3 step 300/440 response-token loss=0.0009 elapsed=116s
+Epoch 3/3 step 325/440 response-token loss=0.0010 elapsed=119s
+Epoch 3/3 step 350/440 response-token loss=0.0009 elapsed=123s
+Epoch 3/3 step 375/440 response-token loss=0.0009 elapsed=126s
+Epoch 3/3 step 400/440 response-token loss=0.0009 elapsed=129s
+Epoch 3/3 step 425/440 response-token loss=0.0008 elapsed=132s
+Epoch 3/3 step 440/440 response-token loss=0.0008 elapsed=133s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\default_check\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+Regression check passed: default options reproduce the baseline exactly.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\batch_1 --batch-size 1
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Gradient check passed for all trainable GPT-2 language-model parameters.
+Epoch 1/3 step 25/1760 response-token loss=16.2225 elapsed=3s
+Epoch 1/3 step 50/1760 response-token loss=10.7491 elapsed=6s
+Epoch 1/3 step 75/1760 response-token loss=7.7607 elapsed=9s
+Epoch 1/3 step 100/1760 response-token loss=6.0554 elapsed=11s
+Epoch 1/3 step 125/1760 response-token loss=4.9596 elapsed=14s
+Epoch 1/3 step 150/1760 response-token loss=4.2198 elapsed=17s
+Epoch 1/3 step 175/1760 response-token loss=3.6576 elapsed=20s
+Epoch 1/3 step 200/1760 response-token loss=3.2158 elapsed=22s
+Epoch 1/3 step 225/1760 response-token loss=2.8719 elapsed=25s
+Epoch 1/3 step 250/1760 response-token loss=2.5950 elapsed=28s
+Epoch 1/3 step 275/1760 response-token loss=2.3627 elapsed=31s
+Epoch 1/3 step 300/1760 response-token loss=2.1717 elapsed=34s
+Epoch 1/3 step 325/1760 response-token loss=2.0079 elapsed=36s
+Epoch 1/3 step 350/1760 response-token loss=1.8686 elapsed=39s
+Epoch 1/3 step 375/1760 response-token loss=1.7462 elapsed=42s
+Epoch 1/3 step 400/1760 response-token loss=1.6365 elapsed=45s
+Epoch 1/3 step 425/1760 response-token loss=1.5402 elapsed=48s
+Epoch 1/3 step 450/1760 response-token loss=1.4541 elapsed=50s
+Epoch 1/3 step 475/1760 response-token loss=1.3777 elapsed=53s
+Epoch 1/3 step 500/1760 response-token loss=1.3080 elapsed=56s
+Epoch 1/3 step 525/1760 response-token loss=1.2432 elapsed=59s
+Epoch 1/3 step 550/1760 response-token loss=1.1872 elapsed=62s
+Epoch 1/3 step 575/1760 response-token loss=1.1361 elapsed=64s
+Epoch 1/3 step 600/1760 response-token loss=1.0896 elapsed=68s
+Epoch 1/3 step 625/1760 response-token loss=1.0466 elapsed=71s
+Epoch 1/3 step 650/1760 response-token loss=1.0060 elapsed=75s
+Epoch 1/3 step 675/1760 response-token loss=0.9689 elapsed=78s
+Epoch 1/3 step 700/1760 response-token loss=0.9345 elapsed=81s
+Epoch 1/3 step 725/1760 response-token loss=0.9017 elapsed=84s
+Epoch 1/3 step 750/1760 response-token loss=0.8706 elapsed=86s
+Epoch 1/3 step 775/1760 response-token loss=0.8417 elapsed=89s
+Epoch 1/3 step 800/1760 response-token loss=0.8155 elapsed=92s
+Epoch 1/3 step 825/1760 response-token loss=0.7905 elapsed=95s
+Epoch 1/3 step 850/1760 response-token loss=0.7673 elapsed=98s
+Epoch 1/3 step 875/1760 response-token loss=0.7450 elapsed=101s
+Epoch 1/3 step 900/1760 response-token loss=0.7241 elapsed=104s
+Epoch 1/3 step 925/1760 response-token loss=0.7045 elapsed=107s
+Epoch 1/3 step 950/1760 response-token loss=0.6860 elapsed=110s
+Epoch 1/3 step 975/1760 response-token loss=0.6684 elapsed=113s
+Epoch 1/3 step 1000/1760 response-token loss=0.6513 elapsed=116s
+Epoch 1/3 step 1025/1760 response-token loss=0.6352 elapsed=119s
+Epoch 1/3 step 1050/1760 response-token loss=0.6201 elapsed=121s
+Epoch 1/3 step 1075/1760 response-token loss=0.6058 elapsed=124s
+Epoch 1/3 step 1100/1760 response-token loss=0.5916 elapsed=127s
+Epoch 1/3 step 1125/1760 response-token loss=0.5785 elapsed=130s
+Epoch 1/3 step 1150/1760 response-token loss=0.5659 elapsed=133s
+Epoch 1/3 step 1175/1760 response-token loss=0.5537 elapsed=136s
+Epoch 1/3 step 1200/1760 response-token loss=0.5422 elapsed=139s
+Epoch 1/3 step 1225/1760 response-token loss=0.5313 elapsed=143s
+Epoch 1/3 step 1250/1760 response-token loss=0.5207 elapsed=146s
+Epoch 1/3 step 1275/1760 response-token loss=0.5105 elapsed=149s
+Epoch 1/3 step 1300/1760 response-token loss=0.5008 elapsed=153s
+Epoch 1/3 step 1325/1760 response-token loss=0.4914 elapsed=156s
+Epoch 1/3 step 1350/1760 response-token loss=0.4823 elapsed=160s
+Epoch 1/3 step 1375/1760 response-token loss=0.4734 elapsed=163s
+Epoch 1/3 step 1400/1760 response-token loss=0.4648 elapsed=166s
+Epoch 1/3 step 1425/1760 response-token loss=0.4565 elapsed=170s
+Epoch 1/3 step 1450/1760 response-token loss=0.4485 elapsed=173s
+Epoch 1/3 step 1475/1760 response-token loss=0.4409 elapsed=176s
+Epoch 1/3 step 1500/1760 response-token loss=0.4334 elapsed=180s
+Epoch 1/3 step 1525/1760 response-token loss=0.4261 elapsed=183s
+Epoch 1/3 step 1550/1760 response-token loss=0.4194 elapsed=187s
+Epoch 1/3 step 1575/1760 response-token loss=0.4126 elapsed=190s
+Epoch 1/3 step 1600/1760 response-token loss=0.4061 elapsed=193s
+Epoch 1/3 step 1625/1760 response-token loss=0.3999 elapsed=197s
+Epoch 1/3 step 1650/1760 response-token loss=0.3939 elapsed=200s
+Epoch 1/3 step 1675/1760 response-token loss=0.3880 elapsed=203s
+Epoch 1/3 step 1700/1760 response-token loss=0.3824 elapsed=207s
+Epoch 1/3 step 1725/1760 response-token loss=0.3767 elapsed=210s
+Epoch 1/3 step 1750/1760 response-token loss=0.3712 elapsed=213s
+Epoch 1/3 step 1760/1760 response-token loss=0.3691 elapsed=215s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\batch_1\best.pt
+Epoch 2/3 step 25/1760 response-token loss=0.0000 elapsed=228s
+Epoch 2/3 step 50/1760 response-token loss=0.0000 elapsed=232s
+Epoch 2/3 step 75/1760 response-token loss=0.0000 elapsed=234s
+Epoch 2/3 step 100/1760 response-token loss=0.0000 elapsed=237s
+Epoch 2/3 step 125/1760 response-token loss=0.0000 elapsed=240s
+Epoch 2/3 step 150/1760 response-token loss=0.0000 elapsed=243s
+Epoch 2/3 step 175/1760 response-token loss=0.0000 elapsed=246s
+Epoch 2/3 step 200/1760 response-token loss=0.0000 elapsed=248s
+Epoch 2/3 step 225/1760 response-token loss=0.0000 elapsed=251s
+Epoch 2/3 step 250/1760 response-token loss=0.0000 elapsed=254s
+Epoch 2/3 step 275/1760 response-token loss=0.0000 elapsed=257s
+Epoch 2/3 step 300/1760 response-token loss=0.0000 elapsed=260s
+Epoch 2/3 step 325/1760 response-token loss=0.0000 elapsed=262s
+Epoch 2/3 step 350/1760 response-token loss=0.0000 elapsed=265s
+Epoch 2/3 step 375/1760 response-token loss=0.0000 elapsed=268s
+Epoch 2/3 step 400/1760 response-token loss=0.0000 elapsed=271s
+Epoch 2/3 step 425/1760 response-token loss=0.0000 elapsed=274s
+Epoch 2/3 step 450/1760 response-token loss=0.0000 elapsed=276s
+Epoch 2/3 step 475/1760 response-token loss=0.0000 elapsed=279s
+Epoch 2/3 step 500/1760 response-token loss=0.0000 elapsed=282s
+Epoch 2/3 step 525/1760 response-token loss=0.0000 elapsed=285s
+Epoch 2/3 step 550/1760 response-token loss=0.0000 elapsed=288s
+Epoch 2/3 step 575/1760 response-token loss=0.0000 elapsed=290s
+Epoch 2/3 step 600/1760 response-token loss=0.0000 elapsed=293s
+Epoch 2/3 step 625/1760 response-token loss=0.0000 elapsed=296s
+Epoch 2/3 step 650/1760 response-token loss=0.0000 elapsed=299s
+Epoch 2/3 step 675/1760 response-token loss=0.0000 elapsed=302s
+Epoch 2/3 step 700/1760 response-token loss=0.0000 elapsed=304s
+Epoch 2/3 step 725/1760 response-token loss=0.0000 elapsed=307s
+Epoch 2/3 step 750/1760 response-token loss=0.0000 elapsed=310s
+Epoch 2/3 step 775/1760 response-token loss=0.0000 elapsed=313s
+Epoch 2/3 step 800/1760 response-token loss=0.0000 elapsed=316s
+Epoch 2/3 step 825/1760 response-token loss=0.0000 elapsed=318s
+Epoch 2/3 step 850/1760 response-token loss=0.0000 elapsed=321s
+Epoch 2/3 step 875/1760 response-token loss=0.0000 elapsed=324s
+Epoch 2/3 step 900/1760 response-token loss=0.0000 elapsed=327s
+Epoch 2/3 step 925/1760 response-token loss=0.0000 elapsed=330s
+Epoch 2/3 step 950/1760 response-token loss=0.0000 elapsed=332s
+Epoch 2/3 step 975/1760 response-token loss=0.0000 elapsed=335s
+Epoch 2/3 step 1000/1760 response-token loss=0.0000 elapsed=338s
+Epoch 2/3 step 1025/1760 response-token loss=0.0000 elapsed=341s
+Epoch 2/3 step 1050/1760 response-token loss=0.0000 elapsed=344s
+Epoch 2/3 step 1075/1760 response-token loss=0.0000 elapsed=346s
+Epoch 2/3 step 1100/1760 response-token loss=0.0000 elapsed=349s
+Epoch 2/3 step 1125/1760 response-token loss=0.0000 elapsed=352s
+Epoch 2/3 step 1150/1760 response-token loss=0.0000 elapsed=355s
+Epoch 2/3 step 1175/1760 response-token loss=0.0000 elapsed=358s
+Epoch 2/3 step 1200/1760 response-token loss=0.0000 elapsed=360s
+Epoch 2/3 step 1225/1760 response-token loss=0.0000 elapsed=363s
+Epoch 2/3 step 1250/1760 response-token loss=0.0000 elapsed=366s
+Epoch 2/3 step 1275/1760 response-token loss=0.0000 elapsed=368s
+Epoch 2/3 step 1300/1760 response-token loss=0.0000 elapsed=371s
+Epoch 2/3 step 1325/1760 response-token loss=0.0000 elapsed=374s
+Epoch 2/3 step 1350/1760 response-token loss=0.0000 elapsed=376s
+Epoch 2/3 step 1375/1760 response-token loss=0.0000 elapsed=379s
+Epoch 2/3 step 1400/1760 response-token loss=0.0000 elapsed=382s
+Epoch 2/3 step 1425/1760 response-token loss=0.0000 elapsed=385s
+Epoch 2/3 step 1450/1760 response-token loss=0.0000 elapsed=388s
+Epoch 2/3 step 1475/1760 response-token loss=0.0000 elapsed=391s
+Epoch 2/3 step 1500/1760 response-token loss=0.0000 elapsed=394s
+Epoch 2/3 step 1525/1760 response-token loss=0.0000 elapsed=396s
+Epoch 2/3 step 1550/1760 response-token loss=0.0000 elapsed=399s
+Epoch 2/3 step 1575/1760 response-token loss=0.0000 elapsed=402s
+Epoch 2/3 step 1600/1760 response-token loss=0.0000 elapsed=405s
+Epoch 2/3 step 1625/1760 response-token loss=0.0000 elapsed=408s
+Epoch 2/3 step 1650/1760 response-token loss=0.0000 elapsed=410s
+Epoch 2/3 step 1675/1760 response-token loss=0.0000 elapsed=413s
+Epoch 2/3 step 1700/1760 response-token loss=0.0000 elapsed=416s
+Epoch 2/3 step 1725/1760 response-token loss=0.0000 elapsed=419s
+Epoch 2/3 step 1750/1760 response-token loss=0.0000 elapsed=421s
+Epoch 2/3 step 1760/1760 response-token loss=0.0000 elapsed=422s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\batch_1\best.pt
+Epoch 3/3 step 25/1760 response-token loss=0.0000 elapsed=432s
+Epoch 3/3 step 50/1760 response-token loss=0.0000 elapsed=435s
+Epoch 3/3 step 75/1760 response-token loss=0.0000 elapsed=438s
+Epoch 3/3 step 100/1760 response-token loss=0.0000 elapsed=440s
+Epoch 3/3 step 125/1760 response-token loss=0.0000 elapsed=443s
+Epoch 3/3 step 150/1760 response-token loss=0.0000 elapsed=446s
+Epoch 3/3 step 175/1760 response-token loss=0.0000 elapsed=449s
+Epoch 3/3 step 200/1760 response-token loss=0.0006 elapsed=452s
+Epoch 3/3 step 225/1760 response-token loss=0.0035 elapsed=454s
+Epoch 3/3 step 250/1760 response-token loss=0.0056 elapsed=457s
+Epoch 3/3 step 275/1760 response-token loss=0.0077 elapsed=460s
+Epoch 3/3 step 300/1760 response-token loss=0.0076 elapsed=463s
+Epoch 3/3 step 325/1760 response-token loss=0.0071 elapsed=466s
+Epoch 3/3 step 350/1760 response-token loss=0.0068 elapsed=468s
+Epoch 3/3 step 375/1760 response-token loss=0.0063 elapsed=471s
+Epoch 3/3 step 400/1760 response-token loss=0.0060 elapsed=474s
+Epoch 3/3 step 425/1760 response-token loss=0.0056 elapsed=477s
+Epoch 3/3 step 450/1760 response-token loss=0.0053 elapsed=479s
+Epoch 3/3 step 475/1760 response-token loss=0.0050 elapsed=482s
+Epoch 3/3 step 500/1760 response-token loss=0.0048 elapsed=485s
+Epoch 3/3 step 525/1760 response-token loss=0.0046 elapsed=488s
+Epoch 3/3 step 550/1760 response-token loss=0.0044 elapsed=491s
+Epoch 3/3 step 575/1760 response-token loss=0.0042 elapsed=494s
+Epoch 3/3 step 600/1760 response-token loss=0.0040 elapsed=496s
+Epoch 3/3 step 625/1760 response-token loss=0.0038 elapsed=499s
+Epoch 3/3 step 650/1760 response-token loss=0.0037 elapsed=502s
+Epoch 3/3 step 675/1760 response-token loss=0.0035 elapsed=505s
+Epoch 3/3 step 700/1760 response-token loss=0.0034 elapsed=507s
+Epoch 3/3 step 725/1760 response-token loss=0.0033 elapsed=510s
+Epoch 3/3 step 750/1760 response-token loss=0.0032 elapsed=513s
+Epoch 3/3 step 775/1760 response-token loss=0.0031 elapsed=516s
+Epoch 3/3 step 800/1760 response-token loss=0.0030 elapsed=519s
+Epoch 3/3 step 825/1760 response-token loss=0.0029 elapsed=522s
+Epoch 3/3 step 850/1760 response-token loss=0.0028 elapsed=525s
+Epoch 3/3 step 875/1760 response-token loss=0.0027 elapsed=528s
+Epoch 3/3 step 900/1760 response-token loss=0.0027 elapsed=530s
+Epoch 3/3 step 925/1760 response-token loss=0.0026 elapsed=533s
+Epoch 3/3 step 950/1760 response-token loss=0.0025 elapsed=536s
+Epoch 3/3 step 975/1760 response-token loss=0.0025 elapsed=539s
+Epoch 3/3 step 1000/1760 response-token loss=0.0024 elapsed=542s
+Epoch 3/3 step 1025/1760 response-token loss=0.0023 elapsed=545s
+Epoch 3/3 step 1050/1760 response-token loss=0.0023 elapsed=547s
+Epoch 3/3 step 1075/1760 response-token loss=0.0022 elapsed=550s
+Epoch 3/3 step 1100/1760 response-token loss=0.0022 elapsed=553s
+Epoch 3/3 step 1125/1760 response-token loss=0.0021 elapsed=556s
+Epoch 3/3 step 1150/1760 response-token loss=0.0021 elapsed=559s
+Epoch 3/3 step 1175/1760 response-token loss=0.0020 elapsed=561s
+Epoch 3/3 step 1200/1760 response-token loss=0.0020 elapsed=564s
+Epoch 3/3 step 1225/1760 response-token loss=0.0020 elapsed=567s
+Epoch 3/3 step 1250/1760 response-token loss=0.0019 elapsed=570s
+Epoch 3/3 step 1275/1760 response-token loss=0.0019 elapsed=573s
+Epoch 3/3 step 1300/1760 response-token loss=0.0018 elapsed=575s
+Epoch 3/3 step 1325/1760 response-token loss=0.0018 elapsed=578s
+Epoch 3/3 step 1350/1760 response-token loss=0.0018 elapsed=581s
+Epoch 3/3 step 1375/1760 response-token loss=0.0017 elapsed=584s
+Epoch 3/3 step 1400/1760 response-token loss=0.0017 elapsed=587s
+Epoch 3/3 step 1425/1760 response-token loss=0.0017 elapsed=589s
+Epoch 3/3 step 1450/1760 response-token loss=0.0017 elapsed=592s
+Epoch 3/3 step 1475/1760 response-token loss=0.0016 elapsed=595s
+Epoch 3/3 step 1500/1760 response-token loss=0.0016 elapsed=598s
+Epoch 3/3 step 1525/1760 response-token loss=0.0016 elapsed=600s
+Epoch 3/3 step 1550/1760 response-token loss=0.0015 elapsed=603s
+Epoch 3/3 step 1575/1760 response-token loss=0.0015 elapsed=606s
+Epoch 3/3 step 1600/1760 response-token loss=0.0015 elapsed=609s
+Epoch 3/3 step 1625/1760 response-token loss=0.0015 elapsed=612s
+Epoch 3/3 step 1650/1760 response-token loss=0.0015 elapsed=615s
+Epoch 3/3 step 1675/1760 response-token loss=0.0014 elapsed=617s
+Epoch 3/3 step 1700/1760 response-token loss=0.0014 elapsed=620s
+Epoch 3/3 step 1725/1760 response-token loss=0.0014 elapsed=623s
+Epoch 3/3 step 1750/1760 response-token loss=0.0014 elapsed=626s
+Epoch 3/3 step 1760/1760 response-token loss=0.0014 elapsed=627s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\batch_1\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --mode evaluate --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\batch_1\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\llm_test_v1\llm_test_v1.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full_eval\batch_1
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Evaluating test: 25/528
+Evaluating test: 50/528
+Evaluating test: 75/528
+Evaluating test: 100/528
+Evaluating test: 125/528
+Evaluating test: 150/528
+Evaluating test: 175/528
+Evaluating test: 200/528
+Evaluating test: 225/528
+Evaluating test: 250/528
+Evaluating test: 275/528
+Evaluating test: 300/528
+Evaluating test: 325/528
+Evaluating test: 350/528
+Evaluating test: 375/528
+Evaluating test: 400/528
+Evaluating test: 425/528
+Evaluating test: 450/528
+Evaluating test: 475/528
+Evaluating test: 500/528
+Evaluating test: 525/528
+Evaluating test_compositional: 25/132
+Evaluating test_compositional: 50/132
+Evaluating test_compositional: 75/132
+Evaluating test_compositional: 100/132
+Evaluating test_compositional: 125/132
+Evaluating llm_test_v1: 25/100
+Evaluating llm_test_v1: 50/100
+Evaluating llm_test_v1: 75/100
+Evaluating llm_test_v1: 100/100
+{
+  "mode": "unconstrained_greedy",
+  "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\hp_full\\batch_1\\best.pt",
+  "device": "cuda",
+  "max_new_tokens": 100,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "examples": 528,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.2536735189394566,
+      "median_seconds": 0.25133359999745153,
+      "mean_output_tokens": 23.426136363636363
+    },
+    "test_compositional": {
+      "examples": 132,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.2554317803035453,
+      "median_seconds": 0.25120439999591326,
+      "mean_output_tokens": 23.65909090909091
+    },
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.2437001300000702,
+      "median_seconds": 0.2355795500043314,
+      "mean_output_tokens": 23.0
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 0.95,
+      "field_accuracy": 0.9875,
+      "mean_seconds": 0.2517957350006327,
+      "median_seconds": 0.250707949999196,
+      "mean_output_tokens": 23.1
+    },
+    "llm_test_v1": {
+      "examples": 100,
+      "json_validity": 1.0,
+      "object_exact_match": 0.88,
+      "field_accuracy": 0.9675,
+      "mean_seconds": 0.25187959300004875,
+      "median_seconds": 0.24875059999612859,
+      "mean_output_tokens": 23.6
+    }
+  },
+  "evaluation_files": [
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test_compositional.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\human_test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\ai_challenge.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\llm_test_v1\\llm_test_v1.jsonl"
+  ]
+}
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\batch_16 --batch-size 16
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Gradient check passed for all trainable GPT-2 language-model parameters.
+Epoch 1/3 step 25/110 response-token loss=15.1340 elapsed=5s
+Epoch 1/3 step 50/110 response-token loss=9.0066 elapsed=10s
+Epoch 1/3 step 75/110 response-token loss=6.1473 elapsed=15s
+Epoch 1/3 step 100/110 response-token loss=4.6249 elapsed=20s
+Epoch 1/3 step 110/110 response-token loss=4.2053 elapsed=22s
+Dev response-token loss=0.0050; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\batch_16\best.pt
+Epoch 2/3 step 25/110 response-token loss=0.0044 elapsed=29s
+Epoch 2/3 step 50/110 response-token loss=0.0027 elapsed=34s
+Epoch 2/3 step 75/110 response-token loss=0.0020 elapsed=39s
+Epoch 2/3 step 100/110 response-token loss=0.0016 elapsed=44s
+Epoch 2/3 step 110/110 response-token loss=0.0015 elapsed=46s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\batch_16\best.pt
+Epoch 3/3 step 25/110 response-token loss=0.0004 elapsed=51s
+Epoch 3/3 step 50/110 response-token loss=0.0007 elapsed=54s
+Epoch 3/3 step 75/110 response-token loss=0.0006 elapsed=59s
+Epoch 3/3 step 100/110 response-token loss=0.0005 elapsed=64s
+Epoch 3/3 step 110/110 response-token loss=0.0005 elapsed=67s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\batch_16\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --mode evaluate --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\batch_16\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\llm_test_v1\llm_test_v1.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full_eval\batch_16
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Evaluating test: 25/528
+Evaluating test: 50/528
+Evaluating test: 75/528
+Evaluating test: 100/528
+Evaluating test: 125/528
+Evaluating test: 150/528
+Evaluating test: 175/528
+Evaluating test: 200/528
+Evaluating test: 225/528
+Evaluating test: 250/528
+Evaluating test: 275/528
+Evaluating test: 300/528
+Evaluating test: 325/528
+Evaluating test: 350/528
+Evaluating test: 375/528
+Evaluating test: 400/528
+Evaluating test: 425/528
+Evaluating test: 450/528
+Evaluating test: 475/528
+Evaluating test: 500/528
+Evaluating test: 525/528
+Evaluating test_compositional: 25/132
+Evaluating test_compositional: 50/132
+Evaluating test_compositional: 75/132
+Evaluating test_compositional: 100/132
+Evaluating test_compositional: 125/132
+Evaluating llm_test_v1: 25/100
+Evaluating llm_test_v1: 50/100
+Evaluating llm_test_v1: 75/100
+Evaluating llm_test_v1: 100/100
+{
+  "mode": "unconstrained_greedy",
+  "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\hp_full\\batch_16\\best.pt",
+  "device": "cuda",
+  "max_new_tokens": 100,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "examples": 528,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.22468072556798827,
+      "median_seconds": 0.22403085000405554,
+      "mean_output_tokens": 23.426136363636363
+    },
+    "test_compositional": {
+      "examples": 132,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.22921895454595814,
+      "median_seconds": 0.2282859000042663,
+      "mean_output_tokens": 23.65909090909091
+    },
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.2198133899975801,
+      "median_seconds": 0.21553850000054808,
+      "mean_output_tokens": 23.0
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.22279240999923786,
+      "median_seconds": 0.22143135000078473,
+      "mean_output_tokens": 23.25
+    },
+    "llm_test_v1": {
+      "examples": 100,
+      "json_validity": 1.0,
+      "object_exact_match": 0.9,
+      "field_accuracy": 0.975,
+      "mean_seconds": 0.22719142799993278,
+      "median_seconds": 0.22595124999497784,
+      "mean_output_tokens": 23.6
+    }
+  },
+  "evaluation_files": [
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test_compositional.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\human_test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\ai_challenge.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\llm_test_v1\\llm_test_v1.jsonl"
+  ]
+}
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\wd_0 --weight-decay 0.0
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Gradient check passed for all trainable GPT-2 language-model parameters.
+Epoch 1/3 step 25/440 response-token loss=15.5312 elapsed=2s
+Epoch 1/3 step 50/440 response-token loss=9.5817 elapsed=4s
+Epoch 1/3 step 75/440 response-token loss=6.6792 elapsed=7s
+Epoch 1/3 step 100/440 response-token loss=5.1036 elapsed=10s
+Epoch 1/3 step 125/440 response-token loss=4.1021 elapsed=13s
+Epoch 1/3 step 150/440 response-token loss=3.4218 elapsed=16s
+Epoch 1/3 step 175/440 response-token loss=2.9356 elapsed=19s
+Epoch 1/3 step 200/440 response-token loss=2.5620 elapsed=22s
+Epoch 1/3 step 225/440 response-token loss=2.2750 elapsed=25s
+Epoch 1/3 step 250/440 response-token loss=2.0461 elapsed=28s
+Epoch 1/3 step 275/440 response-token loss=1.8588 elapsed=29s
+Epoch 1/3 step 300/440 response-token loss=1.7034 elapsed=31s
+Epoch 1/3 step 325/440 response-token loss=1.5725 elapsed=33s
+Epoch 1/3 step 350/440 response-token loss=1.4595 elapsed=35s
+Epoch 1/3 step 375/440 response-token loss=1.3609 elapsed=37s
+Epoch 1/3 step 400/440 response-token loss=1.2753 elapsed=40s
+Epoch 1/3 step 425/440 response-token loss=1.2007 elapsed=43s
+Epoch 1/3 step 440/440 response-token loss=1.1592 elapsed=44s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\wd_0\best.pt
+Epoch 2/3 step 25/440 response-token loss=0.0001 elapsed=49s
+Epoch 2/3 step 50/440 response-token loss=0.0001 elapsed=52s
+Epoch 2/3 step 75/440 response-token loss=0.0001 elapsed=54s
+Epoch 2/3 step 100/440 response-token loss=0.0001 elapsed=57s
+Epoch 2/3 step 125/440 response-token loss=0.0001 elapsed=60s
+Epoch 2/3 step 150/440 response-token loss=0.0002 elapsed=62s
+Epoch 2/3 step 175/440 response-token loss=0.0002 elapsed=65s
+Epoch 2/3 step 200/440 response-token loss=0.0002 elapsed=67s
+Epoch 2/3 step 225/440 response-token loss=0.0002 elapsed=70s
+Epoch 2/3 step 250/440 response-token loss=0.0002 elapsed=73s
+Epoch 2/3 step 275/440 response-token loss=0.0001 elapsed=75s
+Epoch 2/3 step 300/440 response-token loss=0.0001 elapsed=78s
+Epoch 2/3 step 325/440 response-token loss=0.0001 elapsed=80s
+Epoch 2/3 step 350/440 response-token loss=0.0001 elapsed=83s
+Epoch 2/3 step 375/440 response-token loss=0.0003 elapsed=85s
+Epoch 2/3 step 400/440 response-token loss=0.0003 elapsed=88s
+Epoch 2/3 step 425/440 response-token loss=0.0003 elapsed=91s
+Epoch 2/3 step 440/440 response-token loss=0.0003 elapsed=92s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\wd_0\best.pt
+Epoch 3/3 step 25/440 response-token loss=0.0001 elapsed=97s
+Epoch 3/3 step 50/440 response-token loss=0.0001 elapsed=100s
+Epoch 3/3 step 75/440 response-token loss=0.0000 elapsed=103s
+Epoch 3/3 step 100/440 response-token loss=0.0000 elapsed=105s
+Epoch 3/3 step 125/440 response-token loss=0.0001 elapsed=108s
+Epoch 3/3 step 150/440 response-token loss=0.0003 elapsed=111s
+Epoch 3/3 step 175/440 response-token loss=0.0004 elapsed=113s
+Epoch 3/3 step 200/440 response-token loss=0.0005 elapsed=116s
+Epoch 3/3 step 225/440 response-token loss=0.0007 elapsed=119s
+Epoch 3/3 step 250/440 response-token loss=0.0007 elapsed=121s
+Epoch 3/3 step 275/440 response-token loss=0.0007 elapsed=124s
+Epoch 3/3 step 300/440 response-token loss=0.0006 elapsed=126s
+Epoch 3/3 step 325/440 response-token loss=0.0006 elapsed=129s
+Epoch 3/3 step 350/440 response-token loss=0.0005 elapsed=132s
+Epoch 3/3 step 375/440 response-token loss=0.0005 elapsed=134s
+Epoch 3/3 step 400/440 response-token loss=0.0005 elapsed=137s
+Epoch 3/3 step 425/440 response-token loss=0.0004 elapsed=139s
+Epoch 3/3 step 440/440 response-token loss=0.0004 elapsed=141s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\wd_0\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --mode evaluate --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\wd_0\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\llm_test_v1\llm_test_v1.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full_eval\wd_0
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Evaluating test: 25/528
+Evaluating test: 50/528
+Evaluating test: 75/528
+Evaluating test: 100/528
+Evaluating test: 125/528
+Evaluating test: 150/528
+Evaluating test: 175/528
+Evaluating test: 200/528
+Evaluating test: 225/528
+Evaluating test: 250/528
+Evaluating test: 275/528
+Evaluating test: 300/528
+Evaluating test: 325/528
+Evaluating test: 350/528
+Evaluating test: 375/528
+Evaluating test: 400/528
+Evaluating test: 425/528
+Evaluating test: 450/528
+Evaluating test: 475/528
+Evaluating test: 500/528
+Evaluating test: 525/528
+Evaluating test_compositional: 25/132
+Evaluating test_compositional: 50/132
+Evaluating test_compositional: 75/132
+Evaluating test_compositional: 100/132
+Evaluating test_compositional: 125/132
+Evaluating llm_test_v1: 25/100
+Evaluating llm_test_v1: 50/100
+Evaluating llm_test_v1: 75/100
+Evaluating llm_test_v1: 100/100
+{
+  "mode": "unconstrained_greedy",
+  "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\hp_full\\wd_0\\best.pt",
+  "device": "cuda",
+  "max_new_tokens": 100,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "examples": 528,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.2337360960226292,
+      "median_seconds": 0.23171084999921732,
+      "mean_output_tokens": 23.426136363636363
+    },
+    "test_compositional": {
+      "examples": 132,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.2521978227277666,
+      "median_seconds": 0.23166964999836637,
+      "mean_output_tokens": 23.65909090909091
+    },
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.21800868499849457,
+      "median_seconds": 0.21357889999489998,
+      "mean_output_tokens": 23.0
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.22549425500037615,
+      "median_seconds": 0.2211715999947046,
+      "mean_output_tokens": 23.25
+    },
+    "llm_test_v1": {
+      "examples": 100,
+      "json_validity": 1.0,
+      "object_exact_match": 0.91,
+      "field_accuracy": 0.9775,
+      "mean_seconds": 0.22655486700095934,
+      "median_seconds": 0.22562460000335705,
+      "mean_output_tokens": 23.6
+    }
+  },
+  "evaluation_files": [
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test_compositional.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\human_test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\ai_challenge.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\llm_test_v1\\llm_test_v1.jsonl"
+  ]
+}
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\wd_0.1 --weight-decay 0.1
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Gradient check passed for all trainable GPT-2 language-model parameters.
+Epoch 1/3 step 25/440 response-token loss=15.5305 elapsed=3s
+Epoch 1/3 step 50/440 response-token loss=9.5811 elapsed=6s
+Epoch 1/3 step 75/440 response-token loss=6.6788 elapsed=9s
+Epoch 1/3 step 100/440 response-token loss=5.1033 elapsed=12s
+Epoch 1/3 step 125/440 response-token loss=4.1018 elapsed=14s
+Epoch 1/3 step 150/440 response-token loss=3.4215 elapsed=17s
+Epoch 1/3 step 175/440 response-token loss=2.9354 elapsed=20s
+Epoch 1/3 step 200/440 response-token loss=2.5618 elapsed=23s
+Epoch 1/3 step 225/440 response-token loss=2.2748 elapsed=26s
+Epoch 1/3 step 250/440 response-token loss=2.0459 elapsed=29s
+Epoch 1/3 step 275/440 response-token loss=1.8586 elapsed=31s
+Epoch 1/3 step 300/440 response-token loss=1.7032 elapsed=34s
+Epoch 1/3 step 325/440 response-token loss=1.5723 elapsed=37s
+Epoch 1/3 step 350/440 response-token loss=1.4594 elapsed=40s
+Epoch 1/3 step 375/440 response-token loss=1.3608 elapsed=42s
+Epoch 1/3 step 400/440 response-token loss=1.2751 elapsed=45s
+Epoch 1/3 step 425/440 response-token loss=1.2005 elapsed=48s
+Epoch 1/3 step 440/440 response-token loss=1.1591 elapsed=50s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\wd_0.1\best.pt
+Epoch 2/3 step 25/440 response-token loss=0.0001 elapsed=55s
+Epoch 2/3 step 50/440 response-token loss=0.0001 elapsed=58s
+Epoch 2/3 step 75/440 response-token loss=0.0001 elapsed=61s
+Epoch 2/3 step 100/440 response-token loss=0.0001 elapsed=64s
+Epoch 2/3 step 125/440 response-token loss=0.0001 elapsed=66s
+Epoch 2/3 step 150/440 response-token loss=0.0002 elapsed=69s
+Epoch 2/3 step 175/440 response-token loss=0.0002 elapsed=72s
+Epoch 2/3 step 200/440 response-token loss=0.0002 elapsed=75s
+Epoch 2/3 step 225/440 response-token loss=0.0002 elapsed=78s
+Epoch 2/3 step 250/440 response-token loss=0.0001 elapsed=81s
+Epoch 2/3 step 275/440 response-token loss=0.0001 elapsed=84s
+Epoch 2/3 step 300/440 response-token loss=0.0001 elapsed=88s
+Epoch 2/3 step 325/440 response-token loss=0.0001 elapsed=92s
+Epoch 2/3 step 350/440 response-token loss=0.0001 elapsed=96s
+Epoch 2/3 step 375/440 response-token loss=0.0002 elapsed=99s
+Epoch 2/3 step 400/440 response-token loss=0.0003 elapsed=102s
+Epoch 2/3 step 425/440 response-token loss=0.0003 elapsed=105s
+Epoch 2/3 step 440/440 response-token loss=0.0003 elapsed=107s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\wd_0.1\best.pt
+Epoch 3/3 step 25/440 response-token loss=0.0001 elapsed=113s
+Epoch 3/3 step 50/440 response-token loss=0.0001 elapsed=116s
+Epoch 3/3 step 75/440 response-token loss=0.0001 elapsed=120s
+Epoch 3/3 step 100/440 response-token loss=0.0001 elapsed=123s
+Epoch 3/3 step 125/440 response-token loss=0.0001 elapsed=126s
+Epoch 3/3 step 150/440 response-token loss=0.0002 elapsed=130s
+Epoch 3/3 step 175/440 response-token loss=0.0005 elapsed=133s
+Epoch 3/3 step 200/440 response-token loss=0.0005 elapsed=137s
+Epoch 3/3 step 225/440 response-token loss=0.0005 elapsed=140s
+Epoch 3/3 step 250/440 response-token loss=0.0004 elapsed=144s
+Epoch 3/3 step 275/440 response-token loss=0.0004 elapsed=147s
+Epoch 3/3 step 300/440 response-token loss=0.0004 elapsed=150s
+Epoch 3/3 step 325/440 response-token loss=0.0003 elapsed=154s
+Epoch 3/3 step 350/440 response-token loss=0.0003 elapsed=157s
+Epoch 3/3 step 375/440 response-token loss=0.0003 elapsed=161s
+Epoch 3/3 step 400/440 response-token loss=0.0003 elapsed=164s
+Epoch 3/3 step 425/440 response-token loss=0.0003 elapsed=167s
+Epoch 3/3 step 440/440 response-token loss=0.0003 elapsed=170s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\wd_0.1\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --mode evaluate --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\wd_0.1\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\llm_test_v1\llm_test_v1.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full_eval\wd_0.1
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Evaluating test: 25/528
+Evaluating test: 50/528
+Evaluating test: 75/528
+Evaluating test: 100/528
+Evaluating test: 125/528
+Evaluating test: 150/528
+Evaluating test: 175/528
+Evaluating test: 200/528
+Evaluating test: 225/528
+Evaluating test: 250/528
+Evaluating test: 275/528
+Evaluating test: 300/528
+Evaluating test: 325/528
+Evaluating test: 350/528
+Evaluating test: 375/528
+Evaluating test: 400/528
+Evaluating test: 425/528
+Evaluating test: 450/528
+Evaluating test: 475/528
+Evaluating test: 500/528
+Evaluating test: 525/528
+Evaluating test_compositional: 25/132
+Evaluating test_compositional: 50/132
+Evaluating test_compositional: 75/132
+Evaluating test_compositional: 100/132
+Evaluating test_compositional: 125/132
+Evaluating llm_test_v1: 25/100
+Evaluating llm_test_v1: 50/100
+Evaluating llm_test_v1: 75/100
+Evaluating llm_test_v1: 100/100
+{
+  "mode": "unconstrained_greedy",
+  "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\hp_full\\wd_0.1\\best.pt",
+  "device": "cuda",
+  "max_new_tokens": 100,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "examples": 528,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.38098998787870986,
+      "median_seconds": 0.3967421499910415,
+      "mean_output_tokens": 23.426136363636363
+    },
+    "test_compositional": {
+      "examples": 132,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.4181492477270667,
+      "median_seconds": 0.40950019999581855,
+      "mean_output_tokens": 23.65909090909091
+    },
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.40886435499996876,
+      "median_seconds": 0.4035875000045053,
+      "mean_output_tokens": 23.0
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.3375132900007884,
+      "median_seconds": 0.36142439999821363,
+      "mean_output_tokens": 23.25
+    },
+    "llm_test_v1": {
+      "examples": 100,
+      "json_validity": 1.0,
+      "object_exact_match": 0.88,
+      "field_accuracy": 0.97,
+      "mean_seconds": 0.28028535700184876,
+      "median_seconds": 0.23523849999764934,
+      "mean_output_tokens": 23.6
+    }
+  },
+  "evaluation_files": [
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test_compositional.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\human_test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\ai_challenge.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\llm_test_v1\\llm_test_v1.jsonl"
+  ]
+}
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\linear_warmup --schedule linear --warmup-ratio 0.1
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Gradient check passed for all trainable GPT-2 language-model parameters.
+Epoch 1/3 step 25/440 response-token loss=21.0307 elapsed=4s
+Epoch 1/3 step 50/440 response-token loss=19.7254 elapsed=7s
+Epoch 1/3 step 75/440 response-token loss=16.0649 elapsed=11s
+Epoch 1/3 step 100/440 response-token loss=12.6311 elapsed=14s
+Epoch 1/3 step 125/440 response-token loss=10.2208 elapsed=17s
+Epoch 1/3 step 150/440 response-token loss=8.5571 elapsed=21s
+Epoch 1/3 step 175/440 response-token loss=7.3525 elapsed=24s
+Epoch 1/3 step 200/440 response-token loss=6.4189 elapsed=28s
+Epoch 1/3 step 225/440 response-token loss=5.7003 elapsed=31s
+Epoch 1/3 step 250/440 response-token loss=5.1267 elapsed=34s
+Epoch 1/3 step 275/440 response-token loss=4.6573 elapsed=38s
+Epoch 1/3 step 300/440 response-token loss=4.2675 elapsed=41s
+Epoch 1/3 step 325/440 response-token loss=3.9395 elapsed=45s
+Epoch 1/3 step 350/440 response-token loss=3.6565 elapsed=48s
+Epoch 1/3 step 375/440 response-token loss=3.4095 elapsed=52s
+Epoch 1/3 step 400/440 response-token loss=3.1948 elapsed=55s
+Epoch 1/3 step 425/440 response-token loss=3.0079 elapsed=58s
+Epoch 1/3 step 440/440 response-token loss=2.9041 elapsed=61s
+Dev response-token loss=0.0001; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\linear_warmup\best.pt
+Epoch 2/3 step 25/440 response-token loss=0.0003 elapsed=67s
+Epoch 2/3 step 50/440 response-token loss=0.0002 elapsed=71s
+Epoch 2/3 step 75/440 response-token loss=0.0002 elapsed=74s
+Epoch 2/3 step 100/440 response-token loss=0.0002 elapsed=77s
+Epoch 2/3 step 125/440 response-token loss=0.0002 elapsed=81s
+Epoch 2/3 step 150/440 response-token loss=0.0002 elapsed=84s
+Epoch 2/3 step 175/440 response-token loss=0.0002 elapsed=88s
+Epoch 2/3 step 200/440 response-token loss=0.0002 elapsed=91s
+Epoch 2/3 step 225/440 response-token loss=0.0002 elapsed=94s
+Epoch 2/3 step 250/440 response-token loss=0.0001 elapsed=98s
+Epoch 2/3 step 275/440 response-token loss=0.0001 elapsed=101s
+Epoch 2/3 step 300/440 response-token loss=0.0001 elapsed=105s
+Epoch 2/3 step 325/440 response-token loss=0.0001 elapsed=108s
+Epoch 2/3 step 350/440 response-token loss=0.0001 elapsed=111s
+Epoch 2/3 step 375/440 response-token loss=0.0002 elapsed=115s
+Epoch 2/3 step 400/440 response-token loss=0.0002 elapsed=118s
+Epoch 2/3 step 425/440 response-token loss=0.0002 elapsed=121s
+Epoch 2/3 step 440/440 response-token loss=0.0002 elapsed=122s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\linear_warmup\best.pt
+Epoch 3/3 step 25/440 response-token loss=0.0002 elapsed=129s
+Epoch 3/3 step 50/440 response-token loss=0.0001 elapsed=133s
+Epoch 3/3 step 75/440 response-token loss=0.0001 elapsed=137s
+Epoch 3/3 step 100/440 response-token loss=0.0001 elapsed=141s
+Epoch 3/3 step 125/440 response-token loss=0.0001 elapsed=144s
+Epoch 3/3 step 150/440 response-token loss=0.0001 elapsed=147s
+Epoch 3/3 step 175/440 response-token loss=0.0001 elapsed=150s
+Epoch 3/3 step 200/440 response-token loss=0.0001 elapsed=153s
+Epoch 3/3 step 225/440 response-token loss=0.0001 elapsed=156s
+Epoch 3/3 step 250/440 response-token loss=0.0001 elapsed=160s
+Epoch 3/3 step 275/440 response-token loss=0.0001 elapsed=163s
+Epoch 3/3 step 300/440 response-token loss=0.0001 elapsed=167s
+Epoch 3/3 step 325/440 response-token loss=0.0001 elapsed=170s
+Epoch 3/3 step 350/440 response-token loss=0.0001 elapsed=174s
+Epoch 3/3 step 375/440 response-token loss=0.0001 elapsed=178s
+Epoch 3/3 step 400/440 response-token loss=0.0001 elapsed=181s
+Epoch 3/3 step 425/440 response-token loss=0.0001 elapsed=185s
+Epoch 3/3 step 440/440 response-token loss=0.0001 elapsed=187s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\linear_warmup\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --mode evaluate --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\linear_warmup\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\llm_test_v1\llm_test_v1.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full_eval\linear_warmup
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Evaluating test: 25/528
+Evaluating test: 50/528
+Evaluating test: 75/528
+Evaluating test: 100/528
+Evaluating test: 125/528
+Evaluating test: 150/528
+Evaluating test: 175/528
+Evaluating test: 200/528
+Evaluating test: 225/528
+Evaluating test: 250/528
+Evaluating test: 275/528
+Evaluating test: 300/528
+Evaluating test: 325/528
+Evaluating test: 350/528
+Evaluating test: 375/528
+Evaluating test: 400/528
+Evaluating test: 425/528
+Evaluating test: 450/528
+Evaluating test: 475/528
+Evaluating test: 500/528
+Evaluating test: 525/528
+Evaluating test_compositional: 25/132
+Evaluating test_compositional: 50/132
+Evaluating test_compositional: 75/132
+Evaluating test_compositional: 100/132
+Evaluating test_compositional: 125/132
+Evaluating llm_test_v1: 25/100
+Evaluating llm_test_v1: 50/100
+Evaluating llm_test_v1: 75/100
+Evaluating llm_test_v1: 100/100
+{
+  "mode": "unconstrained_greedy",
+  "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\hp_full\\linear_warmup\\best.pt",
+  "device": "cuda",
+  "max_new_tokens": 100,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "examples": 528,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.435587901893362,
+      "median_seconds": 0.4302688000097987,
+      "mean_output_tokens": 23.426136363636363
+    },
+    "test_compositional": {
+      "examples": 132,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.4402270378779962,
+      "median_seconds": 0.42506789999606553,
+      "mean_output_tokens": 23.65909090909091
+    },
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.4318566200003261,
+      "median_seconds": 0.42007220000232337,
+      "mean_output_tokens": 23.0
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.42514932999838495,
+      "median_seconds": 0.4254289999953471,
+      "mean_output_tokens": 23.25
+    },
+    "llm_test_v1": {
+      "examples": 100,
+      "json_validity": 1.0,
+      "object_exact_match": 0.88,
+      "field_accuracy": 0.97,
+      "mean_seconds": 0.47472747600026194,
+      "median_seconds": 0.46844140000030166,
+      "mean_output_tokens": 23.6
+    }
+  },
+  "evaluation_files": [
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test_compositional.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\human_test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\ai_challenge.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\llm_test_v1\\llm_test_v1.jsonl"
+  ]
+}
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\no_clip --clip-norm 0.0
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Gradient check passed for all trainable GPT-2 language-model parameters.
+Epoch 1/3 step 25/440 response-token loss=11.5125 elapsed=4s
+Epoch 1/3 step 50/440 response-token loss=7.1007 elapsed=7s
+Epoch 1/3 step 75/440 response-token loss=5.0490 elapsed=10s
+Epoch 1/3 step 100/440 response-token loss=3.9155 elapsed=13s
+Epoch 1/3 step 125/440 response-token loss=3.1870 elapsed=17s
+Epoch 1/3 step 150/440 response-token loss=2.6829 elapsed=20s
+Epoch 1/3 step 175/440 response-token loss=2.3138 elapsed=23s
+Epoch 1/3 step 200/440 response-token loss=2.0254 elapsed=26s
+Epoch 1/3 step 225/440 response-token loss=1.8023 elapsed=29s
+Epoch 1/3 step 250/440 response-token loss=1.6229 elapsed=33s
+Epoch 1/3 step 275/440 response-token loss=1.4751 elapsed=36s
+Epoch 1/3 step 300/440 response-token loss=1.3522 elapsed=39s
+Epoch 1/3 step 325/440 response-token loss=1.2486 elapsed=42s
+Epoch 1/3 step 350/440 response-token loss=1.1592 elapsed=46s
+Epoch 1/3 step 375/440 response-token loss=1.0811 elapsed=49s
+Epoch 1/3 step 400/440 response-token loss=1.0133 elapsed=52s
+Epoch 1/3 step 425/440 response-token loss=0.9541 elapsed=56s
+Epoch 1/3 step 440/440 response-token loss=0.9213 elapsed=58s
+Dev response-token loss=0.0004; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\no_clip\best.pt
+Epoch 2/3 step 25/440 response-token loss=0.0025 elapsed=65s
+Epoch 2/3 step 50/440 response-token loss=0.0022 elapsed=68s
+Epoch 2/3 step 75/440 response-token loss=0.0023 elapsed=71s
+Epoch 2/3 step 100/440 response-token loss=0.0020 elapsed=75s
+Epoch 2/3 step 125/440 response-token loss=0.0019 elapsed=78s
+Epoch 2/3 step 150/440 response-token loss=0.0018 elapsed=81s
+Epoch 2/3 step 175/440 response-token loss=0.0017 elapsed=84s
+Epoch 2/3 step 200/440 response-token loss=0.0016 elapsed=88s
+Epoch 2/3 step 225/440 response-token loss=0.0015 elapsed=91s
+Epoch 2/3 step 250/440 response-token loss=0.0014 elapsed=94s
+Epoch 2/3 step 275/440 response-token loss=0.0013 elapsed=97s
+Epoch 2/3 step 300/440 response-token loss=0.0013 elapsed=101s
+Epoch 2/3 step 325/440 response-token loss=0.0012 elapsed=104s
+Epoch 2/3 step 350/440 response-token loss=0.0012 elapsed=107s
+Epoch 2/3 step 375/440 response-token loss=0.0014 elapsed=111s
+Epoch 2/3 step 400/440 response-token loss=0.0014 elapsed=114s
+Epoch 2/3 step 425/440 response-token loss=0.0014 elapsed=117s
+Epoch 2/3 step 440/440 response-token loss=0.0014 elapsed=119s
+Dev response-token loss=0.0001; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\no_clip\best.pt
+Epoch 3/3 step 25/440 response-token loss=0.0012 elapsed=124s
+Epoch 3/3 step 50/440 response-token loss=0.0014 elapsed=127s
+Epoch 3/3 step 75/440 response-token loss=0.0011 elapsed=130s
+Epoch 3/3 step 100/440 response-token loss=0.0009 elapsed=132s
+Epoch 3/3 step 125/440 response-token loss=0.0008 elapsed=135s
+Epoch 3/3 step 150/440 response-token loss=0.0007 elapsed=138s
+Epoch 3/3 step 175/440 response-token loss=0.0007 elapsed=141s
+Epoch 3/3 step 200/440 response-token loss=0.0007 elapsed=143s
+Epoch 3/3 step 225/440 response-token loss=0.0006 elapsed=146s
+Epoch 3/3 step 250/440 response-token loss=0.0006 elapsed=150s
+Epoch 3/3 step 275/440 response-token loss=0.0006 elapsed=155s
+Epoch 3/3 step 300/440 response-token loss=0.0006 elapsed=160s
+Epoch 3/3 step 325/440 response-token loss=0.0006 elapsed=163s
+Epoch 3/3 step 350/440 response-token loss=0.0006 elapsed=166s
+Epoch 3/3 step 375/440 response-token loss=0.0006 elapsed=169s
+Epoch 3/3 step 400/440 response-token loss=0.0006 elapsed=172s
+Epoch 3/3 step 425/440 response-token loss=0.0006 elapsed=175s
+Epoch 3/3 step 440/440 response-token loss=0.0006 elapsed=177s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\no_clip\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --mode evaluate --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\no_clip\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\llm_test_v1\llm_test_v1.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full_eval\no_clip
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Evaluating test: 25/528
+Evaluating test: 50/528
+Evaluating test: 75/528
+Evaluating test: 100/528
+Evaluating test: 125/528
+Evaluating test: 150/528
+Evaluating test: 175/528
+Evaluating test: 200/528
+Evaluating test: 225/528
+Evaluating test: 250/528
+Evaluating test: 275/528
+Evaluating test: 300/528
+Evaluating test: 325/528
+Evaluating test: 350/528
+Evaluating test: 375/528
+Evaluating test: 400/528
+Evaluating test: 425/528
+Evaluating test: 450/528
+Evaluating test: 475/528
+Evaluating test: 500/528
+Evaluating test: 525/528
+Evaluating test_compositional: 25/132
+Evaluating test_compositional: 50/132
+Evaluating test_compositional: 75/132
+Evaluating test_compositional: 100/132
+Evaluating test_compositional: 125/132
+Evaluating llm_test_v1: 25/100
+Evaluating llm_test_v1: 50/100
+Evaluating llm_test_v1: 75/100
+Evaluating llm_test_v1: 100/100
+{
+  "mode": "unconstrained_greedy",
+  "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\hp_full\\no_clip\\best.pt",
+  "device": "cuda",
+  "max_new_tokens": 100,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "examples": 528,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.39736659715929296,
+      "median_seconds": 0.41854145000252174,
+      "mean_output_tokens": 23.426136363636363
+    },
+    "test_compositional": {
+      "examples": 132,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.46264905681737495,
+      "median_seconds": 0.4540016499959165,
+      "mean_output_tokens": 23.65909090909091
+    },
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.43866611499906866,
+      "median_seconds": 0.4444584999946528,
+      "mean_output_tokens": 23.0
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.42559763500030384,
+      "median_seconds": 0.42057999999815365,
+      "mean_output_tokens": 23.25
+    },
+    "llm_test_v1": {
+      "examples": 100,
+      "json_validity": 1.0,
+      "object_exact_match": 0.87,
+      "field_accuracy": 0.9675,
+      "mean_seconds": 0.3982941390003543,
+      "median_seconds": 0.413367550005205,
+      "mean_output_tokens": 23.6
+    }
+  },
+  "evaluation_files": [
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test_compositional.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\human_test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\ai_challenge.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\llm_test_v1\\llm_test_v1.jsonl"
+  ]
+}
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\last_2_blocks --trainable-layers 2
+Device: cuda
+Partial fine-tuning (last 2 blocks): 14,767,872/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Gradient check passed for all trainable GPT-2 language-model parameters.
+Epoch 1/3 step 25/440 response-token loss=20.2166 elapsed=1s
+Epoch 1/3 step 50/440 response-token loss=18.9285 elapsed=2s
+Epoch 1/3 step 75/440 response-token loss=17.6181 elapsed=3s
+Epoch 1/3 step 100/440 response-token loss=16.1883 elapsed=4s
+Epoch 1/3 step 125/440 response-token loss=14.6966 elapsed=4s
+Epoch 1/3 step 150/440 response-token loss=13.3716 elapsed=5s
+Epoch 1/3 step 175/440 response-token loss=12.2456 elapsed=6s
+Epoch 1/3 step 200/440 response-token loss=11.2011 elapsed=7s
+Epoch 1/3 step 225/440 response-token loss=10.2366 elapsed=8s
+Epoch 1/3 step 250/440 response-token loss=9.3800 elapsed=8s
+Epoch 1/3 step 275/440 response-token loss=8.6352 elapsed=9s
+Epoch 1/3 step 300/440 response-token loss=7.9929 elapsed=10s
+Epoch 1/3 step 325/440 response-token loss=7.4350 elapsed=11s
+Epoch 1/3 step 350/440 response-token loss=6.9459 elapsed=12s
+Epoch 1/3 step 375/440 response-token loss=6.5126 elapsed=12s
+Epoch 1/3 step 400/440 response-token loss=6.1313 elapsed=13s
+Epoch 1/3 step 425/440 response-token loss=5.7969 elapsed=14s
+Epoch 1/3 step 440/440 response-token loss=5.6096 elapsed=15s
+Dev response-token loss=0.2457; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\last_2_blocks\best.pt
+Epoch 2/3 step 25/440 response-token loss=0.3584 elapsed=18s
+Epoch 2/3 step 50/440 response-token loss=0.3486 elapsed=19s
+Epoch 2/3 step 75/440 response-token loss=0.3446 elapsed=20s
+Epoch 2/3 step 100/440 response-token loss=0.3367 elapsed=20s
+Epoch 2/3 step 125/440 response-token loss=0.3298 elapsed=21s
+Epoch 2/3 step 150/440 response-token loss=0.3217 elapsed=22s
+Epoch 2/3 step 175/440 response-token loss=0.3109 elapsed=23s
+Epoch 2/3 step 200/440 response-token loss=0.3039 elapsed=24s
+Epoch 2/3 step 225/440 response-token loss=0.2976 elapsed=25s
+Epoch 2/3 step 250/440 response-token loss=0.2914 elapsed=25s
+Epoch 2/3 step 275/440 response-token loss=0.2842 elapsed=26s
+Epoch 2/3 step 300/440 response-token loss=0.2756 elapsed=27s
+Epoch 2/3 step 325/440 response-token loss=0.2700 elapsed=28s
+Epoch 2/3 step 350/440 response-token loss=0.2634 elapsed=29s
+Epoch 2/3 step 375/440 response-token loss=0.2598 elapsed=29s
+Epoch 2/3 step 400/440 response-token loss=0.2543 elapsed=30s
+Epoch 2/3 step 425/440 response-token loss=0.2494 elapsed=31s
+Epoch 2/3 step 440/440 response-token loss=0.2463 elapsed=32s
+Dev response-token loss=0.0989; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\last_2_blocks\best.pt
+Epoch 3/3 step 25/440 response-token loss=0.1560 elapsed=35s
+Epoch 3/3 step 50/440 response-token loss=0.1474 elapsed=36s
+Epoch 3/3 step 75/440 response-token loss=0.1433 elapsed=37s
+Epoch 3/3 step 100/440 response-token loss=0.1393 elapsed=37s
+Epoch 3/3 step 125/440 response-token loss=0.1362 elapsed=38s
+Epoch 3/3 step 150/440 response-token loss=0.1327 elapsed=39s
+Epoch 3/3 step 175/440 response-token loss=0.1317 elapsed=40s
+Epoch 3/3 step 200/440 response-token loss=0.1289 elapsed=41s
+Epoch 3/3 step 225/440 response-token loss=0.1273 elapsed=42s
+Epoch 3/3 step 250/440 response-token loss=0.1264 elapsed=42s
+Epoch 3/3 step 275/440 response-token loss=0.1247 elapsed=43s
+Epoch 3/3 step 300/440 response-token loss=0.1232 elapsed=44s
+Epoch 3/3 step 325/440 response-token loss=0.1220 elapsed=45s
+Epoch 3/3 step 350/440 response-token loss=0.1208 elapsed=46s
+Epoch 3/3 step 375/440 response-token loss=0.1188 elapsed=46s
+Epoch 3/3 step 400/440 response-token loss=0.1171 elapsed=47s
+Epoch 3/3 step 425/440 response-token loss=0.1154 elapsed=48s
+Epoch 3/3 step 440/440 response-token loss=0.1146 elapsed=48s
+Dev response-token loss=0.0513; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\last_2_blocks\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --mode evaluate --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\last_2_blocks\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\llm_test_v1\llm_test_v1.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full_eval\last_2_blocks
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Evaluating test: 25/528
+Evaluating test: 50/528
+Evaluating test: 75/528
+Evaluating test: 100/528
+Evaluating test: 125/528
+Evaluating test: 150/528
+Evaluating test: 175/528
+Evaluating test: 200/528
+Evaluating test: 225/528
+Evaluating test: 250/528
+Evaluating test: 275/528
+Evaluating test: 300/528
+Evaluating test: 325/528
+Evaluating test: 350/528
+Evaluating test: 375/528
+Evaluating test: 400/528
+Evaluating test: 425/528
+Evaluating test: 450/528
+Evaluating test: 475/528
+Evaluating test: 500/528
+Evaluating test: 525/528
+Evaluating test_compositional: 25/132
+Evaluating test_compositional: 50/132
+Evaluating test_compositional: 75/132
+Evaluating test_compositional: 100/132
+Evaluating test_compositional: 125/132
+Evaluating llm_test_v1: 25/100
+Evaluating llm_test_v1: 50/100
+Evaluating llm_test_v1: 75/100
+Evaluating llm_test_v1: 100/100
+{
+  "mode": "unconstrained_greedy",
+  "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\hp_full\\last_2_blocks\\best.pt",
+  "device": "cuda",
+  "max_new_tokens": 100,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "examples": 528,
+      "json_validity": 1.0,
+      "object_exact_match": 0.4375,
+      "field_accuracy": 0.8570075757575758,
+      "mean_seconds": 0.25565815852284385,
+      "median_seconds": 0.2528672500047833,
+      "mean_output_tokens": 23.422348484848484
+    },
+    "test_compositional": {
+      "examples": 132,
+      "json_validity": 1.0,
+      "object_exact_match": 0.26515151515151514,
+      "field_accuracy": 0.8106060606060606,
+      "mean_seconds": 0.25571308712129726,
+      "median_seconds": 0.25173214999813354,
+      "mean_output_tokens": 23.62878787878788
+    },
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 0.4,
+      "field_accuracy": 0.825,
+      "mean_seconds": 0.24153606500040042,
+      "median_seconds": 0.24357639999652747,
+      "mean_output_tokens": 22.55
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 0.55,
+      "field_accuracy": 0.8625,
+      "mean_seconds": 0.25402663000058967,
+      "median_seconds": 0.24841939999896567,
+      "mean_output_tokens": 22.95
+    },
+    "llm_test_v1": {
+      "examples": 100,
+      "json_validity": 0.99,
+      "object_exact_match": 0.43,
+      "field_accuracy": 0.8175,
+      "mean_seconds": 0.2527078420006728,
+      "median_seconds": 0.2518904999960796,
+      "mean_output_tokens": 23.48
+    }
+  },
+  "evaluation_files": [
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test_compositional.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\human_test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\ai_challenge.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\llm_test_v1\\llm_test_v1.jsonl"
+  ]
+}
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\seed_25 --seed 25
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Gradient check passed for all trainable GPT-2 language-model parameters.
+Epoch 1/3 step 25/440 response-token loss=15.5239 elapsed=2s
+Epoch 1/3 step 50/440 response-token loss=9.8295 elapsed=4s
+Epoch 1/3 step 75/440 response-token loss=6.8627 elapsed=6s
+Epoch 1/3 step 100/440 response-token loss=5.2376 elapsed=9s
+Epoch 1/3 step 125/440 response-token loss=4.2308 elapsed=12s
+Epoch 1/3 step 150/440 response-token loss=3.5269 elapsed=15s
+Epoch 1/3 step 175/440 response-token loss=3.0267 elapsed=19s
+Epoch 1/3 step 200/440 response-token loss=2.6520 elapsed=23s
+Epoch 1/3 step 225/440 response-token loss=2.3573 elapsed=26s
+Epoch 1/3 step 250/440 response-token loss=2.1238 elapsed=31s
+Epoch 1/3 step 275/440 response-token loss=1.9306 elapsed=36s
+Epoch 1/3 step 300/440 response-token loss=1.7677 elapsed=40s
+Epoch 1/3 step 325/440 response-token loss=1.6338 elapsed=42s
+Epoch 1/3 step 350/440 response-token loss=1.5174 elapsed=44s
+Epoch 1/3 step 375/440 response-token loss=1.4158 elapsed=46s
+Epoch 1/3 step 400/440 response-token loss=1.3264 elapsed=49s
+Epoch 1/3 step 425/440 response-token loss=1.2481 elapsed=52s
+Epoch 1/3 step 440/440 response-token loss=1.2056 elapsed=53s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\seed_25\best.pt
+Epoch 2/3 step 25/440 response-token loss=0.0006 elapsed=59s
+Epoch 2/3 step 50/440 response-token loss=0.0004 elapsed=61s
+Epoch 2/3 step 75/440 response-token loss=0.0004 elapsed=64s
+Epoch 2/3 step 100/440 response-token loss=0.0004 elapsed=67s
+Epoch 2/3 step 125/440 response-token loss=0.0003 elapsed=70s
+Epoch 2/3 step 150/440 response-token loss=0.0003 elapsed=73s
+Epoch 2/3 step 175/440 response-token loss=0.0002 elapsed=76s
+Epoch 2/3 step 200/440 response-token loss=0.0002 elapsed=78s
+Epoch 2/3 step 225/440 response-token loss=0.0002 elapsed=81s
+Epoch 2/3 step 250/440 response-token loss=0.0002 elapsed=84s
+Epoch 2/3 step 275/440 response-token loss=0.0002 elapsed=88s
+Epoch 2/3 step 300/440 response-token loss=0.0002 elapsed=92s
+Epoch 2/3 step 325/440 response-token loss=0.0002 elapsed=95s
+Epoch 2/3 step 350/440 response-token loss=0.0002 elapsed=99s
+Epoch 2/3 step 375/440 response-token loss=0.0002 elapsed=103s
+Epoch 2/3 step 400/440 response-token loss=0.0002 elapsed=106s
+Epoch 2/3 step 425/440 response-token loss=0.0003 elapsed=110s
+Epoch 2/3 step 440/440 response-token loss=0.0002 elapsed=112s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\seed_25\best.pt
+Epoch 3/3 step 25/440 response-token loss=0.0001 elapsed=118s
+Epoch 3/3 step 50/440 response-token loss=0.0001 elapsed=121s
+Epoch 3/3 step 75/440 response-token loss=0.0002 elapsed=124s
+Epoch 3/3 step 100/440 response-token loss=0.0002 elapsed=128s
+Epoch 3/3 step 125/440 response-token loss=0.0002 elapsed=131s
+Epoch 3/3 step 150/440 response-token loss=0.0001 elapsed=134s
+Epoch 3/3 step 175/440 response-token loss=0.0001 elapsed=138s
+Epoch 3/3 step 200/440 response-token loss=0.0001 elapsed=141s
+Epoch 3/3 step 225/440 response-token loss=0.0001 elapsed=144s
+Epoch 3/3 step 250/440 response-token loss=0.0001 elapsed=148s
+Epoch 3/3 step 275/440 response-token loss=0.0001 elapsed=151s
+Epoch 3/3 step 300/440 response-token loss=0.0001 elapsed=154s
+Epoch 3/3 step 325/440 response-token loss=0.0001 elapsed=157s
+Epoch 3/3 step 350/440 response-token loss=0.0001 elapsed=161s
+Epoch 3/3 step 375/440 response-token loss=0.0001 elapsed=164s
+Epoch 3/3 step 400/440 response-token loss=0.0001 elapsed=168s
+Epoch 3/3 step 425/440 response-token loss=0.0001 elapsed=171s
+Epoch 3/3 step 440/440 response-token loss=0.0001 elapsed=173s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\seed_25\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --mode evaluate --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\seed_25\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\llm_test_v1\llm_test_v1.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full_eval\seed_25
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Evaluating test: 25/528
+Evaluating test: 50/528
+Evaluating test: 75/528
+Evaluating test: 100/528
+Evaluating test: 125/528
+Evaluating test: 150/528
+Evaluating test: 175/528
+Evaluating test: 200/528
+Evaluating test: 225/528
+Evaluating test: 250/528
+Evaluating test: 275/528
+Evaluating test: 300/528
+Evaluating test: 325/528
+Evaluating test: 350/528
+Evaluating test: 375/528
+Evaluating test: 400/528
+Evaluating test: 425/528
+Evaluating test: 450/528
+Evaluating test: 475/528
+Evaluating test: 500/528
+Evaluating test: 525/528
+Evaluating test_compositional: 25/132
+Evaluating test_compositional: 50/132
+Evaluating test_compositional: 75/132
+Evaluating test_compositional: 100/132
+Evaluating test_compositional: 125/132
+Evaluating llm_test_v1: 25/100
+Evaluating llm_test_v1: 50/100
+Evaluating llm_test_v1: 75/100
+Evaluating llm_test_v1: 100/100
+{
+  "mode": "unconstrained_greedy",
+  "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\hp_full\\seed_25\\best.pt",
+  "device": "cuda",
+  "max_new_tokens": 100,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "examples": 528,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.4652376899626192,
+      "median_seconds": 0.43267979999654926,
+      "mean_output_tokens": 23.426136363636363
+    },
+    "test_compositional": {
+      "examples": 132,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.44730857727292017,
+      "median_seconds": 0.4385995000047842,
+      "mean_output_tokens": 23.65909090909091
+    },
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.43796137500103216,
+      "median_seconds": 0.44476145000226097,
+      "mean_output_tokens": 23.0
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 0.95,
+      "field_accuracy": 0.9875,
+      "mean_seconds": 0.2538508249985171,
+      "median_seconds": 0.2341171999942162,
+      "mean_output_tokens": 23.25
+    },
+    "llm_test_v1": {
+      "examples": 100,
+      "json_validity": 1.0,
+      "object_exact_match": 0.84,
+      "field_accuracy": 0.9575,
+      "mean_seconds": 0.4460509200002707,
+      "median_seconds": 0.44475770000281045,
+      "mean_output_tokens": 23.6
+    }
+  },
+  "evaluation_files": [
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test_compositional.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\human_test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\ai_challenge.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\llm_test_v1\\llm_test_v1.jsonl"
+  ]
+}
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\seed_26 --seed 26
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Gradient check passed for all trainable GPT-2 language-model parameters.
+Epoch 1/3 step 25/440 response-token loss=15.3823 elapsed=4s
+Epoch 1/3 step 50/440 response-token loss=9.3866 elapsed=7s
+Epoch 1/3 step 75/440 response-token loss=6.5089 elapsed=10s
+Epoch 1/3 step 100/440 response-token loss=4.9577 elapsed=14s
+Epoch 1/3 step 125/440 response-token loss=3.9884 elapsed=17s
+Epoch 1/3 step 150/440 response-token loss=3.3256 elapsed=20s
+Epoch 1/3 step 175/440 response-token loss=2.8498 elapsed=24s
+Epoch 1/3 step 200/440 response-token loss=2.4936 elapsed=27s
+Epoch 1/3 step 225/440 response-token loss=2.2174 elapsed=31s
+Epoch 1/3 step 250/440 response-token loss=1.9946 elapsed=34s
+Epoch 1/3 step 275/440 response-token loss=1.8142 elapsed=37s
+Epoch 1/3 step 300/440 response-token loss=1.6619 elapsed=41s
+Epoch 1/3 step 325/440 response-token loss=1.5356 elapsed=44s
+Epoch 1/3 step 350/440 response-token loss=1.4273 elapsed=47s
+Epoch 1/3 step 375/440 response-token loss=1.3324 elapsed=51s
+Epoch 1/3 step 400/440 response-token loss=1.2493 elapsed=54s
+Epoch 1/3 step 425/440 response-token loss=1.1759 elapsed=57s
+Epoch 1/3 step 440/440 response-token loss=1.1355 elapsed=59s
+Dev response-token loss=0.0001; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\seed_26\best.pt
+Epoch 2/3 step 25/440 response-token loss=0.0001 elapsed=66s
+Epoch 2/3 step 50/440 response-token loss=0.0001 elapsed=69s
+Epoch 2/3 step 75/440 response-token loss=0.0001 elapsed=72s
+Epoch 2/3 step 100/440 response-token loss=0.0001 elapsed=76s
+Epoch 2/3 step 125/440 response-token loss=0.0001 elapsed=79s
+Epoch 2/3 step 150/440 response-token loss=0.0001 elapsed=82s
+Epoch 2/3 step 175/440 response-token loss=0.0001 elapsed=85s
+Epoch 2/3 step 200/440 response-token loss=0.0001 elapsed=88s
+Epoch 2/3 step 225/440 response-token loss=0.0001 elapsed=90s
+Epoch 2/3 step 250/440 response-token loss=0.0001 elapsed=93s
+Epoch 2/3 step 275/440 response-token loss=0.0001 elapsed=96s
+Epoch 2/3 step 300/440 response-token loss=0.0001 elapsed=99s
+Epoch 2/3 step 325/440 response-token loss=0.0001 elapsed=101s
+Epoch 2/3 step 350/440 response-token loss=0.0001 elapsed=104s
+Epoch 2/3 step 375/440 response-token loss=0.0001 elapsed=107s
+Epoch 2/3 step 400/440 response-token loss=0.0001 elapsed=109s
+Epoch 2/3 step 425/440 response-token loss=0.0001 elapsed=112s
+Epoch 2/3 step 440/440 response-token loss=0.0001 elapsed=114s
+Dev response-token loss=0.0001; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\seed_26\best.pt
+Epoch 3/3 step 25/440 response-token loss=0.0000 elapsed=119s
+Epoch 3/3 step 50/440 response-token loss=0.0000 elapsed=122s
+Epoch 3/3 step 75/440 response-token loss=0.0001 elapsed=125s
+Epoch 3/3 step 100/440 response-token loss=0.0002 elapsed=128s
+Epoch 3/3 step 125/440 response-token loss=0.0002 elapsed=131s
+Epoch 3/3 step 150/440 response-token loss=0.0002 elapsed=134s
+Epoch 3/3 step 175/440 response-token loss=0.0002 elapsed=136s
+Epoch 3/3 step 200/440 response-token loss=0.0001 elapsed=139s
+Epoch 3/3 step 225/440 response-token loss=0.0001 elapsed=142s
+Epoch 3/3 step 250/440 response-token loss=0.0001 elapsed=145s
+Epoch 3/3 step 275/440 response-token loss=0.0001 elapsed=148s
+Epoch 3/3 step 300/440 response-token loss=0.0001 elapsed=150s
+Epoch 3/3 step 325/440 response-token loss=0.0001 elapsed=153s
+Epoch 3/3 step 350/440 response-token loss=0.0001 elapsed=156s
+Epoch 3/3 step 375/440 response-token loss=0.0001 elapsed=159s
+Epoch 3/3 step 400/440 response-token loss=0.0001 elapsed=162s
+Epoch 3/3 step 425/440 response-token loss=0.0001 elapsed=164s
+Epoch 3/3 step 440/440 response-token loss=0.0001 elapsed=166s
+Dev response-token loss=0.0000; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\seed_26\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --mode evaluate --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full\seed_26\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\llm_test_v1\llm_test_v1.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_full_eval\seed_26
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Evaluating test: 25/528
+Evaluating test: 50/528
+Evaluating test: 75/528
+Evaluating test: 100/528
+Evaluating test: 125/528
+Evaluating test: 150/528
+Evaluating test: 175/528
+Evaluating test: 200/528
+Evaluating test: 225/528
+Evaluating test: 250/528
+Evaluating test: 275/528
+Evaluating test: 300/528
+Evaluating test: 325/528
+Evaluating test: 350/528
+Evaluating test: 375/528
+Evaluating test: 400/528
+Evaluating test: 425/528
+Evaluating test: 450/528
+Evaluating test: 475/528
+Evaluating test: 500/528
+Evaluating test: 525/528
+Evaluating test_compositional: 25/132
+Evaluating test_compositional: 50/132
+Evaluating test_compositional: 75/132
+Evaluating test_compositional: 100/132
+Evaluating test_compositional: 125/132
+Evaluating llm_test_v1: 25/100
+Evaluating llm_test_v1: 50/100
+Evaluating llm_test_v1: 75/100
+Evaluating llm_test_v1: 100/100
+{
+  "mode": "unconstrained_greedy",
+  "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\hp_full\\seed_26\\best.pt",
+  "device": "cuda",
+  "max_new_tokens": 100,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "examples": 528,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.4341885742422881,
+      "median_seconds": 0.4291513999996823,
+      "mean_output_tokens": 23.426136363636363
+    },
+    "test_compositional": {
+      "examples": 132,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.3182882272722605,
+      "median_seconds": 0.2619654000009177,
+      "mean_output_tokens": 23.65909090909091
+    },
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.5129493149994232,
+      "median_seconds": 0.4595333999968716,
+      "mean_output_tokens": 23.0
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.4011104049990536,
+      "median_seconds": 0.3938611499979743,
+      "mean_output_tokens": 23.25
+    },
+    "llm_test_v1": {
+      "examples": 100,
+      "json_validity": 1.0,
+      "object_exact_match": 0.91,
+      "field_accuracy": 0.9775,
+      "mean_seconds": 0.23432354999968083,
+      "median_seconds": 0.2302060000001802,
+      "mean_output_tokens": 23.6
+    }
+  },
+  "evaluation_files": [
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test_compositional.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\human_test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\ai_challenge.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\llm_test_v1\\llm_test_v1.jsonl"
+  ]
+}
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --checkpoint C:\Users\thoai\Downloads\model.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_low128\batch_1 --train-size 128 --batch-size 1
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=128, dev=528 examples.
+Gradient check passed for all trainable GPT-2 language-model parameters.
+Epoch 1/3 step 25/128 response-token loss=16.1791 elapsed=3s
+Epoch 1/3 step 50/128 response-token loss=10.2394 elapsed=5s
+Epoch 1/3 step 75/128 response-token loss=7.4019 elapsed=8s
+Epoch 1/3 step 100/128 response-token loss=5.7256 elapsed=11s
+Epoch 1/3 step 125/128 response-token loss=4.6751 elapsed=15s
+Epoch 1/3 step 128/128 response-token loss=4.5856 elapsed=15s
+Dev response-token loss=0.3782; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_low128\batch_1\best.pt
+Epoch 2/3 step 25/128 response-token loss=0.3269 elapsed=29s
+Epoch 2/3 step 50/128 response-token loss=0.2691 elapsed=32s
+Epoch 2/3 step 75/128 response-token loss=0.2133 elapsed=35s
+Epoch 2/3 step 100/128 response-token loss=0.1794 elapsed=38s
+Epoch 2/3 step 125/128 response-token loss=0.1516 elapsed=40s
+Epoch 2/3 step 128/128 response-token loss=0.1497 elapsed=41s
+Dev response-token loss=0.0100; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_low128\batch_1\best.pt
+Epoch 3/3 step 25/128 response-token loss=0.0105 elapsed=56s
+Epoch 3/3 step 50/128 response-token loss=0.0076 elapsed=60s
+Epoch 3/3 step 75/128 response-token loss=0.0075 elapsed=64s
+Epoch 3/3 step 100/128 response-token loss=0.0064 elapsed=68s
+Epoch 3/3 step 125/128 response-token loss=0.0078 elapsed=72s
+Epoch 3/3 step 128/128 response-token loss=0.0076 elapsed=72s
+Dev response-token loss=0.0003; best checkpoint: C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_low128\batch_1\best.pt
+Training finished. Evaluate best.pt in a separate evaluation output directory.
+$ C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\venv\Scripts\python.exe -u C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\train.py --mode evaluate --checkpoint C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_low128\batch_1\best.pt --tokenizer C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\baseline\tokenizer --device cuda --max-new-tokens 100 --evaluation-files C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\data\test_compositional.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\human_test.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\ai_challenge.jsonl C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\review\llm_test_v1\llm_test_v1.jsonl --output C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_low128_eval\batch_1
+Device: cuda
+Full fine-tuning: 125,030,400/125,030,400 parameters unfrozen.
+Checkpoint loaded; encoded train=1760, dev=528 examples.
+Evaluating test: 25/528
+Evaluating test: 50/528
+Evaluating test: 75/528
+Evaluating test: 100/528
+Evaluating test: 125/528
+Evaluating test: 150/528
+Evaluating test: 175/528
+Evaluating test: 200/528
+Evaluating test: 225/528
+Evaluating test: 250/528
+Evaluating test: 275/528
+Evaluating test: 300/528
+Evaluating test: 325/528
+Evaluating test: 350/528
+Evaluating test: 375/528
+Evaluating test: 400/528
+Evaluating test: 425/528
+Evaluating test: 450/528
+Evaluating test: 475/528
+Evaluating test: 500/528
+Evaluating test: 525/528
+Evaluating test_compositional: 25/132
+Evaluating test_compositional: 50/132
+Evaluating test_compositional: 75/132
+Evaluating test_compositional: 100/132
+Evaluating test_compositional: 125/132
+Evaluating llm_test_v1: 25/100
+Evaluating llm_test_v1: 50/100
+Evaluating llm_test_v1: 75/100
+Evaluating llm_test_v1: 100/100
+{
+  "mode": "unconstrained_greedy",
+  "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\hp_low128\\batch_1\\best.pt",
+  "device": "cuda",
+  "max_new_tokens": 100,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "examples": 528,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.4182801505682867,
+      "median_seconds": 0.41551229999458883,
+      "mean_output_tokens": 23.426136363636363
+    },
+    "test_compositional": {
+      "examples": 132,
+      "json_validity": 1.0,
+      "object_exact_match": 1.0,
+      "field_accuracy": 1.0,
+      "mean_seconds": 0.26404466590908915,
+      "median_seconds": 0.23157779999746708,
+      "mean_output_tokens": 23.65909090909091
+    },
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 0.95,
+      "field_accuracy": 0.975,
+      "mean_seconds": 0.2282376250026573,
+      "median_seconds": 0.22458820000611013,
+      "mean_output_tokens": 22.7
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 0.95,
+      "field_accuracy": 0.9875,
+      "mean_seconds": 0.22883866500051225,
+      "median_seconds": 0.21784899999329355,
+      "mean_output_tokens": 23.05
+    },
+    "llm_test_v1": {
+      "examples": 100,
+      "json_validity": 1.0,
+      "object_exact_match": 0.81,
+      "field_accuracy": 0.9475,
+      "mean_seconds": 0.25334005600147064,
+      "median_seconds": 0.2200321000054828,
+      "mean_output_tokens": 23.59
+    }
+  },
+  "evaluation_files": [
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test_compositional.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\human_test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\ai_challenge.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\llm_test_v1\\llm_test_v1.jsonl"
+  ]
+}
+C:\SUTD\Term777777777777777777777\NLP\NLP-Final-Project-Team-24\task3\runs\hp_low128\batch_16 holds an unfinished run; delete it and restart.

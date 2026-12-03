@@ -1,0 +1,10 @@
+[
+  {
+    "epoch": 1,
+    "train_response_token_loss": 13.316709969282842,
+    "dev_response_token_loss": 4.924818563213586,
+    "best_dev_loss": 4.924818563213586,
+    "elapsed_seconds": 7.813138800003799,
+    "peak_gpu_memory_mib": 2226.47314453125
+  }
+]
