@@ -1,0 +1,51 @@
+{
+  "candidates": 130,
+  "passed_verification": 130,
+  "rejected": 0,
+  "selected": 100,
+  "sha256": "1f08d6b6e906f004ace90ba58e2600b68b5774f47f03ee849a1f199781eaf100",
+  "agreement_all_four_fields": 1.0,
+  "flagged_ambiguous": 0,
+  "field_counts": {
+    "metric": {
+      "cost": 20,
+      "revenue": 20,
+      "discount_amount": 20,
+      "units_sold": 20,
+      "profit": 20
+    },
+    "dimension": {
+      "region": 20,
+      "month": 21,
+      "customer_segment": 20,
+      "sales_channel": 20,
+      "category": 19
+    },
+    "aggregation": {
+      "sum": 25,
+      "minimum": 25,
+      "average": 25,
+      "maximum": 25
+    },
+    "chart_type": {
+      "table": 40,
+      "bar": 40,
+      "line": 20
+    }
+  },
+  "style_counts": {
+    "plain_paraphrase": 9,
+    "question_form": 14,
+    "reordered_fields": 15,
+    "synonyms": 13,
+    "business_context": 13,
+    "distractor_or_negation": 12,
+    "operational_definition": 12,
+    "terse": 12
+  },
+  "max_trigram_jaccard_vs_train_selected": {
+    "median": 0.1,
+    "max": 0.286
+  },
+  "sha256_note": "of the file with LF line endings"
+}

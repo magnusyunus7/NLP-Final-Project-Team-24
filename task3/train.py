@@ -33,6 +33,15 @@ def parser():
     p.add_argument("--train-size", type=int, default=0,
                    help="Data-size experiment: train on a seeded random sample of N training rows "
                         "(dev stays complete); 0 uses all rows")
+    # Hyperparameter-study options. Defaults reproduce the original baseline recipe exactly.
+    p.add_argument("--weight-decay", type=float, default=0.01)
+    p.add_argument("--clip-norm", type=float, default=1.0, help="Gradient-norm clipping; 0 disables it")
+    p.add_argument("--schedule", choices=["constant", "linear"], default="constant",
+                   help="constant learning rate, or linear warm-up then linear decay to 0")
+    p.add_argument("--warmup-ratio", type=float, default=0.0, help="Share of all steps used for warm-up (linear schedule)")
+    p.add_argument("--trainable-layers", type=int, default=0,
+                   help="0 = full fine-tuning; K>0 freezes the embeddings (and so the tied output layer) "
+                        "and all but the last K transformer blocks")
     p.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     p.add_argument("--evaluation-files", type=Path, nargs="+", help="Evaluate separate JSONL benchmarks instead of the two default test splits")
     return p
@@ -105,6 +114,10 @@ def main():
         raise SystemExit("epochs/batch-size/lr must be positive and limit must be nonnegative")
     if args.train_size < 0 or (args.train_size and args.limit):
         raise SystemExit("--train-size must be nonnegative and cannot be combined with --limit")
+    if args.weight_decay < 0 or args.clip_norm < 0 or not 0 <= args.warmup_ratio < 1 or not 0 <= args.trainable_layers <= 12:
+        raise SystemExit("weight-decay/clip-norm must be >= 0, warmup-ratio in [0, 1), trainable-layers in 0..12")
+    if args.warmup_ratio and args.schedule != "linear":
+        raise SystemExit("--warmup-ratio needs --schedule linear")
     if args.train_size and args.mode == "evaluate":
         raise SystemExit("--train-size applies to training only")
     if not 1 < args.max_length <= 1024 or args.max_new_tokens < 1:
@@ -134,11 +147,17 @@ def main():
     model.load_state_dict(weights, strict=True)
     del weights
     model.to(device)
+    if args.trainable_layers and args.mode != "evaluate":
+        frozen = ["word_embedding.", "pos_embedding."] + [f"gpt_layers.{i}." for i in range(12 - args.trainable_layers)]
+        for name, param in model.named_parameters():
+            if name.startswith(tuple(frozen)):
+                param.requires_grad_(False)
     parameter_count = sum(p.numel() for p in model.parameters())
     trainable_count = sum(p.numel() for p in model.parameters() if p.requires_grad)
-    if parameter_count != trainable_count:
+    if parameter_count != trainable_count and not args.trainable_layers:
         raise RuntimeError("Full fine-tuning requires every parameter to be unfrozen.")
-    print(f"Full fine-tuning: {trainable_count:,}/{parameter_count:,} parameters unfrozen.", flush=True)
+    kind = "Full fine-tuning" if not args.trainable_layers else f"Partial fine-tuning (last {args.trainable_layers} blocks)"
+    print(f"{kind}: {trainable_count:,}/{parameter_count:,} parameters unfrozen.", flush=True)
     rows = {split: read_rows(split, args.limit) for split in ("train", "dev")}
     train_ids = None
     if args.train_size:
@@ -192,7 +211,18 @@ def main():
                                           for name in ("train", "dev")})
         (args.output / "run_config.json").write_text(json.dumps(run_config, indent=2) + "\n", encoding="utf-8")
         tokenizer.save_pretrained(args.output / "tokenizer")
-        optimizer = ns["AdamW"](model.parameters(), lr=args.lr, weight_decay=0.01)
+        optimizer = ns["AdamW"]([p for p in model.parameters() if p.requires_grad],
+                                lr=args.lr, weight_decay=args.weight_decay)
+        total_steps = args.epochs * math.ceil(len(data["train"]) / args.batch_size)
+        warmup_steps = int(args.warmup_ratio * total_steps)
+        global_step = 0
+
+        def scheduled_lr(step):  # step counts from 1
+            if args.schedule == "constant":
+                return args.lr
+            if step <= warmup_steps:
+                return args.lr * step / warmup_steps
+            return args.lr * max(0.0, (total_steps - step) / max(1, total_steps - warmup_steps))
         best, history = float("inf"), []
         training_start = time.perf_counter()
         for epoch in range(args.epochs):
@@ -207,12 +237,16 @@ def main():
                 (loss / count).backward()
                 if epoch == 0 and step == 1:
                     missing = [name for name, p in model.named_parameters()
-                               if p.grad is None and not name.startswith("pooler_dense.")]
+                               if p.requires_grad and p.grad is None and not name.startswith("pooler_dense.")]
                     if missing:
                         raise RuntimeError(f"GPT-2 parameters missing gradients: {missing}")
                     # The notebook's unused pooler is not part of next-token prediction.
-                    print("Gradient check passed for all GPT-2 language-model parameters.", flush=True)
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
+                    print("Gradient check passed for all trainable GPT-2 language-model parameters.", flush=True)
+                if args.clip_norm:
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), args.clip_norm, error_if_nonfinite=True)
+                global_step += 1
+                for group in optimizer.param_groups:
+                    group["lr"] = scheduled_lr(global_step)
                 optimizer.step()
                 total_loss += loss.item()
                 total_tokens += count

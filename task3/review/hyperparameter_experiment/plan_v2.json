@@ -1,0 +1,79 @@
+{
+  "experiment": "varied one-factor hyperparameter study (professor feedback 3 Dec: look beyond learning rate)",
+  "planned_before_running": true,
+  "planned_on": "2026-12-03",
+  "baseline_recipe": {
+    "epochs": 3,
+    "batch_size": 4,
+    "lr": 5e-05,
+    "weight_decay": 0.01,
+    "clip_norm": 1.0,
+    "schedule": "constant",
+    "trainable_layers": "all",
+    "seed": 24
+  },
+  "one_factor_changes": {
+    "batch_1": {
+      "batch_size": 1
+    },
+    "batch_16": {
+      "batch_size": 16
+    },
+    "wd_0": {
+      "weight_decay": 0.0
+    },
+    "wd_0.1": {
+      "weight_decay": 0.1
+    },
+    "linear_warmup": {
+      "schedule": "linear",
+      "warmup_ratio": 0.1
+    },
+    "no_clip": {
+      "clip_norm": 0.0
+    },
+    "last_2_blocks": {
+      "trainable_layers": 2,
+      "note": "embeddings (and the tied output layer) and the first 10 blocks frozen"
+    },
+    "seed_25": {
+      "seed": 25
+    },
+    "seed_26": {
+      "seed": 26
+    }
+  },
+  "already_run_settings_reused": {
+    "lr_2e-5": "review/learning_rate_experiment",
+    "lr_1e-4": "review/hyperparameter_experiment/lr_1e4",
+    "epochs_1": "review/hyperparameter_experiment/epochs_1"
+  },
+  "regimes": {
+    "full": "all 1,760 training examples (accuracy is near 100%, so differences show mainly in dev loss and the harder test sets)",
+    "low_data_128": "the same seeded 128-example sample as the data-size study (train.py --train-size 128); accuracy there is about 10%, so effects are visible. lr_2e-5, lr_1e-4 and epochs_1 are also run in this regime; its baseline is data_size n128_s24"
+  },
+  "seed_note": "seeds 25/26 change initial data order (and, at 128 examples, the training sample); they measure run-to-run variation, against which the other differences are judged",
+  "code_regression_check": "retrain the baseline with default options (task3/runs/hp_full/default_check) and confirm its per-epoch dev losses equal task3/runs/baseline/history.json; not evaluated",
+  "checkpoint_selection": "minimum development response-token loss within each run (unchanged)",
+  "evaluation": "train.py --mode evaluate (greedy, unconstrained, 100-token budget) on test, test_compositional, human_test, ai_challenge and the new frozen llm_test_v1 set, then score_predictions.py",
+  "reporting": "every planned run is reported in both regimes; none dropped",
+  "test_policy": "no test set is used for training or selection",
+  "low_data_extra_runs": [
+    "lr_2e-5",
+    "lr_1e-4",
+    "epochs_1"
+  ],
+  "also_planned": {
+    "existing_full_models_on_llm_test": [
+      "baseline",
+      "lr_2e-5",
+      "lr_1e-4",
+      "epochs_1"
+    ],
+    "both_decoders_on_llm_test": [
+      "baseline",
+      "data_size n128_s24"
+    ]
+  },
+  "runner": "task3/run_hyperparameter_study.py (50 steps)"
+}

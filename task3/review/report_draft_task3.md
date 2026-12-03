@@ -1,6 +1,8 @@
 # Task 3 report draft (text-to-JSON with constrained decoding)
 
-Draft text for the final report. All planned runs are complete (3 December 2026). Every number here comes from files in `task3/review/`; check before submitting.
+Draft text for the final report. Every number here comes from files in `task3/review/`; check before submitting.
+
+**Status (3 Dec, after the professor consult).** Sections marked PENDING wait for the varied hyperparameter study (`review/hyperparameter_experiment/plan_v2.json`), which needs about 2 hours of GPU time. Following the professors' advice, the report is framed around what we tried and learned, not the size of the extension.
 
 ## 3.1 Task and rubric
 
@@ -13,11 +15,13 @@ JSON: {"metric":"revenue","dimension":"region","aggregation":"sum","chart_type":
 
 The JSON has four required fields, each from a closed set: 5 metrics, 5 dimensions, 4 aggregations and 3 chart types. One rule links them: a line chart requires `dimension = month`. This leaves 220 valid answers (`task3/schema.json`). The format is our own simplified specification inspired by Tableau dashboards, not an official Tableau format.
 
+The professors allowed us to shift the rubric weights. We moved one mark from fine-tuning to constrained decoding, because most of what we learned came from the decoding and data-size analysis (team to confirm):
+
 | Component | Deliverables | Marks |
 |---|---|---:|
-| Dataset & task formulation | Schema; reproducible synthetic dataset with disjoint templates and a held-out-combination split; human-written and AI-written supplementary test sets; data distribution analysis | 3 |
-| Fine-tuning & baseline | Full fine-tuning of our Task 2 GPT-2; one-factor hyperparameter study (learning rate 2e-5 / 5e-5 / 1e-4, epochs 1 / 3); unconstrained greedy evaluation | 4 |
-| Constrained decoding & evaluation | Schema-constrained decoder; comparison with unconstrained decoding on validity, schema compliance, field accuracy, exact match, precision/recall/F1 and latency; training-data-size study; NLI forgetting check | 3 |
+| Dataset & task formulation | Schema; reproducible synthetic dataset with disjoint templates and a held-out-combination split; human-written, AI-challenge and a 100-request blind-verified LLM-written test set; data distribution analysis | 3 |
+| Fine-tuning & hyperparameter study | Full fine-tuning of our Task 2 GPT-2; one-factor study of learning rate, epochs, batch size, weight decay, learning-rate schedule, gradient clipping, partial fine-tuning and seed, at full data and at 128 examples; unconstrained greedy evaluation | 3 |
+| Constrained decoding & analysis | Schema-constrained decoder; comparison with unconstrained decoding on validity, schema compliance, field accuracy, exact match, precision/recall/F1 and latency; training-data-size study; NLI forgetting check | 4 |
 
 ## 3.2 Dataset
 
@@ -25,6 +29,13 @@ The data is generated from sentence templates with a fixed seed (24) by `task3/b
 
 - **Splits.** Of the 220 valid answers, 44 (20%) are held out completely for a *compositional* test. The remaining 176 appear with 10 training templates, 3 dev templates and 3 test templates. Template families are disjoint across splits, and no request appears in two splits.
 - **Supplementary sets.** 20 requests written by a team member (declared human-written, frozen before evaluation) and 20 AI-written challenge requests with new sentence structures. Neither was used for training or tuning.
+- **LLM-written test set (100 requests).** The professors noted that 20 hand-written requests are too few: one example moves exact match by 5 points. We therefore built a larger non-template set (`review/llm_test_v1/`, `task3/build_llm_test.py`):
+  1. We drew 130 target answers with a fixed seed, balancing every field value.
+  2. An LLM wrote one request per target in one of eight styles: plain paraphrase, question, unusual field order, synonyms, business context, a rejected alternative ("not a pie chart"), an operational definition ("add up all the…") and terse notes. It had no access to our templates or data.
+  3. A second, independent LLM session labelled every request *without* seeing the targets and flagged anything unclear.
+  4. A request was kept only if the blind label matched its target on all four fields and it was not flagged. All 130 passed; we selected 100 with a seeded rule that keeps values balanced (each metric 20, each aggregation 25; bar 40, table 40, line 20) and froze the file (SHA-256 `1f08d6b6…`).
+
+  The wording is far from our templates: the median trigram overlap with the closest training request is 0.10 (maximum 0.29). Because both checks were done by LLMs, agreement may be optimistic; a team member also checked a random sample of 20 (`human_spot_check.csv`, PENDING).
 
 [Insert table: split design, from `review/data_analysis/summary.md`]
 
@@ -58,6 +69,10 @@ At inference the model receives `Request: <request>\nJSON:` and decodes greedily
 (Exact match; all outputs in every setting are parsable JSON.)
 
 All settings learn the task almost perfectly, so the differences are 1–3 examples out of 700 from single-seed runs. Two findings stand out. First, **the lowest dev loss did not give the best test accuracy**: lr 1e-4 has the lowest dev loss but makes the only structural errors of any fully trained model. On three test requests containing "net profit … sum aggregation", it copied "net" into the aggregation field (`"aggregation":" net"`). Second, **one epoch is almost enough**: the 1-epoch model makes a single semantic error. Because training is deterministic, its dev loss matches the baseline's first epoch exactly. Lower learning rates converge more slowly (dev loss after epoch 1: 1.2e-4 at 2e-5 vs 7.9e-6 at 5e-5). We keep the baseline as the selected model.
+
+**Varied hyperparameter study (PENDING GPU run).** The professors asked us to look beyond the learning rate. We fixed in advance (`review/hyperparameter_experiment/plan_v2.json`) one-factor changes to batch size (1, 16), weight decay (0, 0.1), schedule (linear warm-up for 10% of steps, then linear decay), gradient clipping (off), partial fine-tuning (only the last 2 of 12 blocks trained; embeddings frozen) and seed (25, 26). Each runs twice: on all 1,760 examples, where accuracy is near 100%, and on the same 128-example sample as the data-size study, where the baseline reaches only about 10% exact match, so differences become visible. The two extra seeds give the run-to-run variation that other differences are judged against. A rerun with the new options at their defaults must reproduce the original baseline's dev losses exactly.
+
+[PENDING: results table, both regimes, all five test sets]
 
 ## 3.4 Constrained decoding
 
@@ -108,8 +123,27 @@ The Task 2 score reproduces the notebook's recorded test accuracy exactly (75.23
 ## 3.6 Limitations
 
 - The training data and main test sets are synthetic and share a small vocabulary. Results do not establish performance on real user requests or on requests outside the schema (filters, date ranges, several metrics).
-- The human-written and AI-written sets have only 20 requests each, so a single example moves exact match by 5 percentage points.
+- The human-written and AI-challenge sets have only 20 requests each, so a single example moves exact match by 5 percentage points. The 100-request LLM-written set reduces this to 1 point, but it was written and verified by LLMs, so it may be easier or more regular than real user requests.
 - The data-size study used one seed per size, and no sizes between 32 and 128 were planned, so where the model switches to JSON is not resolved.
 - Each setting was trained once with one seed. Small differences between settings, such as the one AI-challenge example that 2e-5 gets right and 5e-5 does not, are observations, not evidence of a reliable advantage.
 - The constraint guarantees structure, not meaning, and depends on the schema being small and closed.
 - The supplied CPU timings and the local GPU timings were measured on different hardware and are not directly comparable.
+
+## 3.7 What we learned
+
+[PENDING final wording after the hyperparameter study; current points:]
+
+- **A perfect score can hide whether a component works.** Our fully trained model was always valid, so constrained decoding looked useless (100% vs 100%). Only weaker models showed what it does: it fixes structure, not meaning.
+- **Choose metrics carefully.** "Parses as JSON" rated digit strings from an untrained model as about 100% valid; schema compliance showed 0%.
+- **Lowest dev loss is not best test accuracy.** lr 1e-4 had the lowest dev loss but made the only format errors.
+- **Prompt formats can keep tasks apart.** Fine-tuning on JSON did not make the model forget NLI.
+- **Test sets need size and independent checking.** We grew the non-template test set from 20 to 100 requests, with a blind second labeller.
+
+## AI disclosure statement (draft; the team must check it matches what each member actually did)
+
+We used AI tools during this project, as declared below. All design decisions, experiment plans and reported results were reviewed by team members, and every number in this report can be reproduced from the scripts and saved outputs in our repository.
+
+- **Coding and experiments.** Claude (Anthropic), via Claude Code, helped write and debug Task 3 scripts (training options, constrained decoding, experiment runners, analysis and plotting), ran experiments on a team member's GPU at the team's request, and checked reproducibility.
+- **Test data.** The 20-request AI challenge set and the 100-request LLM-written test set were generated by an LLM and labelled blind by a second LLM session, as described in §3.2. They are marked as AI-generated in the data files. The 20-request human test set was written by a team member (declared human-written; author to confirm no AI help).
+- **Writing.** An LLM helped draft and edit parts of this report and convert it to LaTeX. [Team: add any other uses, e.g. for Tasks 1–2 or the presentation.]
+
