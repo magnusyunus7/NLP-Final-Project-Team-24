@@ -63,7 +63,7 @@ These runs started from the repository before the "Finalize Task 3 notebook" com
 
 ## What's still open
 
-- The professors' answers from the consult (3 Dec) may change the plan.
+- The professors answered on 3 Dec. What changed because of it is in [`CONSULT_FOLLOWUP_2026-12-03.md`](CONSULT_FOLLOWUP_2026-12-03.md).
 - Not run yet (optional): extra random seeds for the small training sizes.
 - The XNLI-1.0 data used for W5 is on Thoai's laptop in the repository root (ignored by git, as before). Re-download it from https://dl.fbaipublicfiles.com/XNLI/XNLI-1.0.zip if needed.
 - Someone should review `report_draft_task3.md` before it goes into the final report.
