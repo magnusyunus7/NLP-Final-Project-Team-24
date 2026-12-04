@@ -48,6 +48,8 @@ def model_size_to_params(model_size):
     return {'d': 1024, 'l': 24, 'num_heads': 16}
   elif model_size == 'gpt2-large':
     return {'d': 1280, 'l': 36, 'num_heads': 20}
+  elif model_size == 'gpt2-xl':
+    return {'d': 1600, 'l': 48, 'num_heads': 25}
   else:
     raise Exception(f'{model_size} is not supported.')
 

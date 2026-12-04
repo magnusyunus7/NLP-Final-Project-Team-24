@@ -29,6 +29,9 @@ LR = float(os.environ.get("LR", 5e-5))
 # Speed settings. AMP=bf16 runs the forward/backward in bfloat16 on the GPU's tensor cores
 # (weights and optimizer stay fp32). WORKERS prepares batches in background processes.
 AMP = os.environ.get("AMP", "bf16")            # "bf16" or "off"
+# AMP_CACHE=0: don't keep a bf16 copy of every weight during the forward pass (saves ~2 bytes per
+# parameter of GPU memory, e.g. ~3 GB for gpt2-xl, at a small speed cost).
+AMP_CACHE = os.environ.get("AMP_CACHE", "1") == "1"
 WORKERS = int(os.environ.get("WORKERS", 0 if os.name == "nt" else 4))
 # GRAD_CKPT=1: recompute each transformer layer's activations in the backward pass instead of
 # storing them (gradient checkpointing). Much less GPU memory, ~25-35% slower. Same maths.
@@ -43,6 +46,20 @@ EVALS_PER_EPOCH = int(os.environ.get("EVALS_PER_EPOCH", 1))
 # "words" = " entailment" / " contradiction" / " neutral" (meaningful words GPT-2 already knows).
 LABELS = os.environ.get("LABELS", "digits")
 LABEL_WORDS = {"entailment": " entailment", "contradictory": " contradiction", "neutral": " neutral"}
+# Partial fine-tuning (needed for gpt2-xl, whose full fine-tune does not fit in 24 GB):
+# FREEZE_LAYERS=N keeps the token/position embeddings and the bottom N transformer layers fixed,
+# and only trains the layers above them (plus the final LayerNorm).
+FREEZE_LAYERS = int(os.environ.get("FREEZE_LAYERS", 0))
+# DEBIAS=poe: product-of-experts debiasing (Clark et al. 2019; He et al. 2019). A tiny "bias model"
+# (logistic regression on shallow word-overlap / negation / length features) is fitted on the training
+# set; during training the main model's 3-way label scores are combined with the bias model's log-probs,
+# so examples the shortcut already gets right teach the main model little. Prediction uses the main
+# model only. Requires LABELS=words. BIAS_SCALE scales the bias log-probs (1.0 = standard PoE).
+DEBIAS = os.environ.get("DEBIAS", "none")
+BIAS_SCALE = float(os.environ.get("BIAS_SCALE", 1.0))
+# PROBE=1: run ONE training step on the longest training examples (worst case for memory), print
+# the peak GPU memory, and exit without saving anything. Used by run_xl.sh to pick safe settings.
+PROBE = os.environ.get("PROBE", "0") == "1"
 # Optional run name, so a new run of the same size gets its own folders, e.g. RUN=sched.
 RUN = os.environ.get("RUN", "")
 WEIGHT_DECAY = 0.01
@@ -70,6 +87,47 @@ def load_notebook_code():
     for name in ["GPT2Model", "AdamW", "generate_gpt2", "XNLIDataset", "evaluate_gpt2_xnli"]:
         assert name in g, f"{name} not found in notebook cells {CELLS}: notebook layout changed?"
     return g
+
+
+NEGATIONS = {"not", "no", "never", "nobody", "nothing", "none", "nowhere", "neither", "nor", "cannot"}
+
+
+def shallow_features(premise, hypo):
+    """Features a word-overlap shortcut would use. No meaning, just surface clues."""
+    import re, math
+    P = re.findall(r"[a-z0-9']+", premise.lower()); H = re.findall(r"[a-z0-9']+", hypo.lower())
+    sp, sh = set(P), set(H)
+    neg = lambda ws: any(w in NEGATIONS or w.endswith("n't") for w in ws)
+    hp, nh, npre = len(H), neg(H), neg(P)
+    sub = 1.0 if hp and any(P[i:i + hp] == H for i in range(len(P) - hp + 1)) else 0.0
+    return [
+        len(sh & sp) / max(1, len(sh)),          # share of hypothesis words found in premise
+        1.0 if sh and sh <= sp else 0.0,         # all hypothesis words in premise
+        sub,                                     # hypothesis is a contiguous chunk of the premise
+        1.0 if nh else 0.0, 1.0 if npre else 0.0, 1.0 if nh and not npre else 0.0,
+        math.log1p(len(H)), math.log1p(len(P)), len(H) / max(1, len(P)),
+        len(sh & sp) / max(1, len(sp)),          # share of premise words found in hypothesis
+    ]
+
+
+def fit_bias_model(df, torch):
+    """Fit a multinomial logistic regression on shallow features; return its log-probs per example."""
+    import time
+    t0 = time.time()
+    X = torch.tensor([shallow_features(p, h) for p, h in zip(df["premise"], df["hypo"])], dtype=torch.float32)
+    y = torch.tensor(df["label"].map({"entailment": 0, "contradictory": 1, "neutral": 2}).values)
+    X = (X - X.mean(0)) / (X.std(0) + 1e-6)
+    W = torch.zeros(X.shape[1], 3, requires_grad=True); b = torch.zeros(3, requires_grad=True)
+    opt = torch.optim.LBFGS([W, b], max_iter=200, line_search_fn="strong_wolfe")
+    def closure():
+        opt.zero_grad(); l = torch.nn.functional.cross_entropy(X @ W + b, y) + 1e-4 * (W ** 2).sum(); l.backward(); return l
+    opt.step(closure)
+    with torch.no_grad():
+        logp = torch.log_softmax(X @ W + b, dim=-1)
+    acc = (logp.argmax(1) == y).float().mean().item()
+    print(f"Bias model (shallow features only): train accuracy {acc*100:.1f}% "
+          f"(chance 33%) | fitted on {len(y)} examples in {time.time()-t0:.0f}s", flush=True)
+    return logp, y
 
 
 def main():
@@ -101,13 +159,37 @@ def main():
                 return tok
         XNLIDataset = WordLabelXNLI
     train_ds = XNLIDataset(split="train", lang="en", tokenizer=tokenizer, subset=TRAIN_SUBSET)
+    if DEBIAS == "poe":
+        assert LABELS == "words", "DEBIAS=poe needs LABELS=words"
+        bias_logp, gold = fit_bias_model(train_ds.data, torch)
+        class WithBias(type(train_ds)):
+            """Training set only: each item also carries the bias model's log-probs and the gold class."""
+            def __getitem__(self, idx):
+                item = super().__getitem__(idx)
+                item["bias_logp"] = self.bias_logp[idx]
+                item["gold"] = int(self.gold[idx])
+                return item
+        train_ds.__class__ = WithBias          # dev/test keep the plain class
+        train_ds.bias_logp, train_ds.gold = bias_logp, gold
+    elif DEBIAS != "none":
+        sys.exit(f"Unknown DEBIAS={DEBIAS} (use none or poe)")
     dev_ds = XNLIDataset(split="dev", lang="en", tokenizer=tokenizer, subset=EVAL_SUBSET)
     test_ds = XNLIDataset(split="test", lang="en", tokenizer=tokenizer, subset=EVAL_SUBSET)
 
     size_params = nb["model_size_to_params"](MODEL_SIZE)   # d / l / num_heads, from utils.py
     print(f"Model: {MODEL_SIZE} {size_params} | checkpoints: {CKPT} | best model: {SAVE_DIR}/", flush=True)
     model = GPT2Model.from_pretrained(MODEL_SIZE, **size_params).to(DEVICE)
-    optimizer = AdamW(model.parameters(), lr=LR, weight_decay=WEIGHT_DECAY, correct_bias=CORRECT_BIAS)
+    if FREEZE_LAYERS > 0:
+        model.word_embedding.weight.requires_grad_(False)     # also the (tied) output projection
+        model.pos_embedding.weight.requires_grad_(False)
+        for layer in model.gpt_layers[:FREEZE_LAYERS]:
+            for p in layer.parameters():
+                p.requires_grad_(False)
+    trainable = [p for p in model.parameters() if p.requires_grad]
+    n_all = sum(p.numel() for p in model.parameters()); n_tr = sum(p.numel() for p in trainable)
+    print(f"Trainable parameters: {n_tr/1e6:.0f}M of {n_all/1e6:.0f}M"
+          + (f" (embeddings + bottom {FREEZE_LAYERS} layers frozen)" if FREEZE_LAYERS else ""), flush=True)
+    optimizer = AdamW(trainable, lr=LR, weight_decay=WEIGHT_DECAY, correct_bias=CORRECT_BIAS)
     if GRAD_CKPT:
         from torch.utils.checkpoint import checkpoint
         for layer in model.gpt_layers:
@@ -127,14 +209,17 @@ def main():
         # Load on CPU first: loading straight to the GPU briefly holds a second full copy
         # of the model + optimizer state there, which can run the GPU out of memory.
         ck = torch.load(CKPT, map_location="cpu")
-        model.load_state_dict(ck["model"]); optimizer.load_state_dict(ck["optimizer"])
-        start_epoch, start_step = ck["epoch"], ck["step"]
-        total_loss, total_steps, best_dev = ck["total_loss"], ck["total_steps"], ck["best_dev"]
+        if ck.get("freeze_layers", 0) != FREEZE_LAYERS:
+            sys.exit(f"Checkpoint {CKPT} was made with FREEZE_LAYERS={ck.get('freeze_layers', 0)}, "
+                     f"but this run uses FREEZE_LAYERS={FREEZE_LAYERS}. Use the same setting to resume.")
         ck_bs = ck.get("batch_size", 4)
         if ck_bs != BATCH_SIZE:
             sys.exit(f"Checkpoint {CKPT} was made with BATCH_SIZE={ck_bs}, but this run uses "
                      f"BATCH_SIZE={BATCH_SIZE}. Resume with BATCH_SIZE={ck_bs}, or move {os.path.dirname(CKPT)}/ "
                      f"away to start fresh.")
+        model.load_state_dict(ck["model"]); optimizer.load_state_dict(ck["optimizer"])
+        start_epoch, start_step = ck["epoch"], ck["step"]
+        total_loss, total_steps, best_dev = ck["total_loss"], ck["total_steps"], ck["best_dev"]
         del ck
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
@@ -145,15 +230,43 @@ def main():
         torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
                     "epoch": epoch, "step": step, "total_loss": total_loss,
                     "total_steps": total_steps, "best_dev": best_dev,
-                    "batch_size": BATCH_SIZE}, CKPT + ".tmp")
+                    "batch_size": BATCH_SIZE, "freeze_layers": FREEZE_LAYERS}, CKPT + ".tmp")
         os.replace(CKPT + ".tmp", CKPT)   # atomic: never leaves a half-written checkpoint
 
     criterion = nn.CrossEntropyLoss(ignore_index=-100)
     os.makedirs(SAVE_DIR, exist_ok=True)
     use_amp = AMP == "bf16" and DEVICE.type == "cuda" and torch.cuda.is_bf16_supported()
+
+    if PROBE:
+        # Pick the BATCH_SIZE longest training examples (by characters, then by tokens).
+        lens = (train_ds.data["premise"].str.len() + train_ds.data["hypo"].str.len()).values
+        cand = sorted(range(len(lens)), key=lambda i: -lens[i])[:max(64, 4 * BATCH_SIZE)]
+        items = sorted((train_ds[i] for i in cand), key=lambda x: -len(x["input_ids"]))[:BATCH_SIZE]
+        batch = XNLIDataset.collate_fn(items)
+        if DEVICE.type == "cuda":
+            torch.cuda.synchronize(); torch.cuda.reset_peak_memory_stats()
+        model.train()
+        ids, am, lab = (batch[k].to(DEVICE) for k in ("input_ids", "attention_mask", "labels"))
+        sl = lab[:, 1:]; keep = sl != -100
+        with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=use_amp, cache_enabled=AMP_CACHE):
+            h = model(input_ids=ids, attention_mask=am)["last_hidden_state"]
+            logits = model.hidden_state_to_token(h[:, :-1, :][keep])
+        loss = criterion(logits.float(), sl[keep]); loss.backward(); optimizer.step(); optimizer.zero_grad()
+        if DEVICE.type == "cuda":
+            torch.cuda.synchronize()
+            peak = torch.cuda.max_memory_reserved() / 1e9
+            free, total = torch.cuda.mem_get_info()
+            print(f"PROBE_RESULT peak_gb={peak:.2f} total_gb={total/1e9:.2f} "
+                  f"longest_seq={ids.shape[1]} batch={BATCH_SIZE} freeze={FREEZE_LAYERS} loss={loss.item():.3f}", flush=True)
+        else:
+            print(f"PROBE_RESULT peak_gb=0 total_gb=0 longest_seq={ids.shape[1]} batch={BATCH_SIZE} "
+                  f"freeze={FREEZE_LAYERS} loss={loss.item():.3f}", flush=True)
+        return
     print(f"Batch size {BATCH_SIZE} | lr {LR} | epochs {EPOCHS} | bf16 {'on' if use_amp else 'off'} "
-          f"| data workers {WORKERS} | grad checkpointing {'on' if GRAD_CKPT else 'off'}", flush=True)
-    print(f"Label format: {LABELS}", flush=True)
+          f"| data workers {WORKERS} | grad checkpointing {'on' if GRAD_CKPT else 'off'}"
+          f" | bf16 weight cache {'on' if AMP_CACHE else 'off'}", flush=True)
+    print(f"Label format: {LABELS} | debiasing: {DEBIAS}"
+          + (f" (bias scale {BIAS_SCALE})" if DEBIAS == "poe" else ""), flush=True)
     print(f"LR schedule {SCHEDULE}" + (f" (warmup {WARMUP:.0%}, linear decay to 0)" if SCHEDULE == "linear" else "")
           + f" | dev evals per epoch {EVALS_PER_EPOCH}", flush=True)
 
@@ -173,6 +286,13 @@ def main():
 
     word_first_ids = [tokenizer(LABEL_WORDS[k]).input_ids[0] for k in ["entailment", "contradictory", "neutral"]]
     assert len(set(word_first_ids)) == 3, "label words must start with different tokens"
+
+    def collate_with_bias(batch):
+        out = XNLIDataset.collate_fn(batch)
+        if "bias_logp" in batch[0]:
+            out["bias_logp"] = torch.stack([b["bias_logp"] for b in batch])
+            out["gold"] = torch.tensor([b["gold"] for b in batch])
+        return out
 
     @torch.no_grad()
     def evaluate_words(ds):
@@ -219,7 +339,7 @@ def main():
         # Same fixed order as before; the loader just tokenizes upcoming batches in parallel.
         remaining = nb["torch"].utils.data.Subset(train_ds, order[first * BATCH_SIZE:])
         loader = DataLoader(remaining, batch_size=BATCH_SIZE, shuffle=False, num_workers=WORKERS,
-                            collate_fn=XNLIDataset.collate_fn, pin_memory=DEVICE.type == "cuda")
+                            collate_fn=collate_with_bias, pin_memory=DEVICE.type == "cuda")
         for step, batch in enumerate(loader, start=first):
             input_ids = batch["input_ids"].to(DEVICE)
             attention_mask = batch["attention_mask"].to(DEVICE)
@@ -230,13 +350,25 @@ def main():
             optimizer.zero_grad()
             shift_labels = labels[:, 1:]
             keep = shift_labels != -100          # only the label-token positions count in the loss
-            with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=use_amp):
+            with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=use_amp,
+                                cache_enabled=AMP_CACHE):
                 hidden = model(input_ids=input_ids, attention_mask=attention_mask)["last_hidden_state"]
                 # Same loss as TODO-9 in the notebook (shift by one, ignore label=-100), but the
                 # vocabulary projection is applied only at the kept positions instead of every
                 # position: identical loss value, a fraction of the GPU memory.
-                logits = model.hidden_state_to_token(hidden[:, :-1, :][keep])   # [n_kept, vocab]
-            loss = criterion(logits.float(), shift_labels[keep])
+                if DEBIAS == "poe":
+                    # 3-way scores at the position that predicts the FIRST token of the label word
+                    first_pos = keep.float().argmax(dim=1)                             # [B]
+                    h_first = hidden[:, :-1, :][torch.arange(hidden.shape[0], device=DEVICE), first_pos]
+                    logits = model.hidden_state_to_token(h_first)[:, word_first_ids]   # [B, 3]
+                else:
+                    logits = model.hidden_state_to_token(hidden[:, :-1, :][keep])   # [n_kept, vocab]
+            if DEBIAS == "poe":
+                main_logp = torch.log_softmax(logits.float(), dim=-1)
+                combined = main_logp + BIAS_SCALE * batch["bias_logp"].to(DEVICE)
+                loss = nn.functional.cross_entropy(combined, batch["gold"].to(DEVICE))   # renormalises
+            else:
+                loss = criterion(logits.float(), shift_labels[keep])
             loss.backward()
             optimizer.step()
 
