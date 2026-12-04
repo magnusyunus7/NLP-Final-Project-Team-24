@@ -1,0 +1,61 @@
+{
+  "mode": "unconstrained_greedy",
+  "checkpoint": "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\runs\\hp_low128\\lr_2e-5\\best.pt",
+  "device": "cuda",
+  "max_new_tokens": 100,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "examples": 528,
+      "json_validity": 0.8977272727272727,
+      "object_exact_match": 0.0,
+      "field_accuracy": 0.14867424242424243,
+      "mean_seconds": 0.27866681534074317,
+      "median_seconds": 0.260397500002,
+      "mean_output_tokens": 22.40340909090909
+    },
+    "test_compositional": {
+      "examples": 132,
+      "json_validity": 0.9166666666666666,
+      "object_exact_match": 0.0,
+      "field_accuracy": 0.11931818181818182,
+      "mean_seconds": 0.2367505484853058,
+      "median_seconds": 0.239579249995586,
+      "mean_output_tokens": 24.356060606060606
+    },
+    "human_test": {
+      "examples": 20,
+      "json_validity": 1.0,
+      "object_exact_match": 0.0,
+      "field_accuracy": 0.1,
+      "mean_seconds": 0.22175659000276937,
+      "median_seconds": 0.22226030000456376,
+      "mean_output_tokens": 23.15
+    },
+    "ai_challenge": {
+      "examples": 20,
+      "json_validity": 0.9,
+      "object_exact_match": 0.0,
+      "field_accuracy": 0.05,
+      "mean_seconds": 0.5381109000016295,
+      "median_seconds": 0.2591194499982521,
+      "mean_output_tokens": 55.0
+    },
+    "llm_test_v1": {
+      "examples": 100,
+      "json_validity": 0.84,
+      "object_exact_match": 0.0,
+      "field_accuracy": 0.065,
+      "mean_seconds": 0.41888893300158087,
+      "median_seconds": 0.2362859000058961,
+      "mean_output_tokens": 42.92
+    }
+  },
+  "evaluation_files": [
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\data\\test_compositional.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\human_test.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\ai_challenge.jsonl",
+    "C:\\SUTD\\Term777777777777777777777\\NLP\\NLP-Final-Project-Team-24\\task3\\review\\llm_test_v1\\llm_test_v1.jsonl"
+  ]
+}

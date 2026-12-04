@@ -48,5 +48,115 @@
     "sha256": "8a306ac49cf437f8cca536dbd27617e97b19f1671f7eff8cd59a85e7615ac63c",
     "bytes": 500190026,
     "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --epochs 3 --batch-size 4 --lr 5e-05 --seed 24 --train-size 128 --output task3/runs/data_size/n128_s24"
+  },
+  "task3/runs/hp_full/batch_1/best.pt": {
+    "sha256": "fa0840f26a048900a41a65939a641f3db45b62a89a77eb791820a42e4be1dbc0",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_full/batch_1 --batch-size 1"
+  },
+  "task3/runs/hp_full/batch_16/best.pt": {
+    "sha256": "2f69d08b632739edd7a3f9d8dbc09638b9de8a43bbf4b1d57eb289c411ac0e67",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_full/batch_16 --batch-size 16"
+  },
+  "task3/runs/hp_full/default_check/best.pt": {
+    "sha256": "bad1486305fecf2f4c89a2f7a677c9b179b02f19072942c1be8426af8d7be939",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_full/default_check"
+  },
+  "task3/runs/hp_full/last_2_blocks/best.pt": {
+    "sha256": "b98a90704c391ac6146f7cab166209e0bce12542910b20e24f9f30f18afff645",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_full/last_2_blocks --trainable-layers 2"
+  },
+  "task3/runs/hp_full/linear_warmup/best.pt": {
+    "sha256": "69c1286fbc2933443b9225b88868cafac7b586bf09a1ac885560e64667b46b36",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_full/linear_warmup --schedule linear --warmup-ratio 0.1"
+  },
+  "task3/runs/hp_full/no_clip/best.pt": {
+    "sha256": "b919709394bf96ca05acaf8e55bf252ac035fac004aa795e6441af92d6ddbdef",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_full/no_clip --clip-norm 0.0"
+  },
+  "task3/runs/hp_full/seed_25/best.pt": {
+    "sha256": "015316ffa3a0f528d0f70273e185c496844b0b4f0d931932ecdf9bf5a528a41a",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_full/seed_25 --seed 25"
+  },
+  "task3/runs/hp_full/seed_26/best.pt": {
+    "sha256": "a8b038addf61f37b1ec3ce07dfdc22c15221676f224d8cf3562163bf1a7a87cb",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_full/seed_26 --seed 26"
+  },
+  "task3/runs/hp_full/wd_0/best.pt": {
+    "sha256": "476c93d8903c4247eb9275bc2557bc21944691b241aed9624b233f6cab1eab3b",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_full/wd_0 --weight-decay 0.0"
+  },
+  "task3/runs/hp_full/wd_0.1/best.pt": {
+    "sha256": "332b4775f7859ce23c542227e69ccbf9a81e423fba85133d5f49765a2e4e3047",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_full/wd_0.1 --weight-decay 0.1"
+  },
+  "task3/runs/hp_low128/batch_1/best.pt": {
+    "sha256": "1a010a78fda77f6f147b7910f3901e57ee391b6f248b8bb76ed0c4f3fa44b0be",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_low128/batch_1 --train-size 128 --batch-size 1"
+  },
+  "task3/runs/hp_low128/batch_16/best.pt": {
+    "sha256": "1f48eb47907e05ff251a740e7c06f07ec008a968d6dec25fc1b6f0d7f384b7da",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_low128/batch_16 --train-size 128 --batch-size 16"
+  },
+  "task3/runs/hp_low128/epochs_1/best.pt": {
+    "sha256": "440298d9612e3c901803ad51e80c83682fe738886fa6b967ad71e5884c5ea444",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_low128/epochs_1 --train-size 128 --epochs 1"
+  },
+  "task3/runs/hp_low128/last_2_blocks/best.pt": {
+    "sha256": "717d52e5f18d45f34b51e9f3d588b0cf3db9ae6551c7a601edcd3a0f2fcdfd7e",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_low128/last_2_blocks --train-size 128 --trainable-layers 2"
+  },
+  "task3/runs/hp_low128/linear_warmup/best.pt": {
+    "sha256": "33da47892439a9b149b5d793bf3230cb0c9001435f028b80c36ba83984744b9d",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_low128/linear_warmup --train-size 128 --schedule linear --warmup-ratio 0.1"
+  },
+  "task3/runs/hp_low128/lr_1e-4/best.pt": {
+    "sha256": "fb306938c87bd355e9fdb03470459b9f7a8e04a131d18f603584f8a4c634af82",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_low128/lr_1e-4 --train-size 128 --lr 0.0001"
+  },
+  "task3/runs/hp_low128/lr_2e-5/best.pt": {
+    "sha256": "7cf790099142383304fd1dc33c48bbfdb51f90001e64ad25c3854e44d47acb1f",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_low128/lr_2e-5 --train-size 128 --lr 2e-05"
+  },
+  "task3/runs/hp_low128/no_clip/best.pt": {
+    "sha256": "825cdeda498a12eeb5a2a32c083ed94714b8278da3acb8c9a2ab7173d541a85e",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_low128/no_clip --train-size 128 --clip-norm 0.0"
+  },
+  "task3/runs/hp_low128/seed_25/best.pt": {
+    "sha256": "21548b264f8a3a5a8415a3d224cde1da579e269e1ecaaddda0a5cf75d517167e",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_low128/seed_25 --train-size 128 --seed 25"
+  },
+  "task3/runs/hp_low128/seed_26/best.pt": {
+    "sha256": "c61a46f4f8472ca7956632f50b448eea861f51b4bfc44270e9652014fd3a0f4e",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_low128/seed_26 --train-size 128 --seed 26"
+  },
+  "task3/runs/hp_low128/wd_0/best.pt": {
+    "sha256": "31ab5e9fd1df3a2b89185b59f311731318226fd9f79f451e3a1c836971da183f",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_low128/wd_0 --train-size 128 --weight-decay 0.0"
+  },
+  "task3/runs/hp_low128/wd_0.1/best.pt": {
+    "sha256": "29381cc2ded59d21abae7eea82d3dfd80733842974c6bfe9f7d0460e0d8c766a",
+    "bytes": 500190026,
+    "how_to_rebuild": "python task3/train.py --checkpoint <task2 model.pt> --tokenizer task3/runs/baseline/tokenizer --device cuda --output task3/runs/hp_low128/wd_0.1 --train-size 128 --weight-decay 0.1"
   }
 }

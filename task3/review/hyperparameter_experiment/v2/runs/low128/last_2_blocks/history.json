@@ -1,0 +1,26 @@
+[
+  {
+    "epoch": 1,
+    "train_response_token_loss": 19.869188846906745,
+    "dev_response_token_loss": 18.298840704006384,
+    "best_dev_loss": 18.298840704006384,
+    "elapsed_seconds": 6.044326200004434,
+    "peak_gpu_memory_mib": 703.205078125
+  },
+  {
+    "epoch": 2,
+    "train_response_token_loss": 16.556218516015498,
+    "dev_response_token_loss": 14.836631645349936,
+    "best_dev_loss": 14.836631645349936,
+    "elapsed_seconds": 11.749731999996584,
+    "peak_gpu_memory_mib": 703.345703125
+  },
+  {
+    "epoch": 3,
+    "train_response_token_loss": 12.86932500982546,
+    "dev_response_token_loss": 10.624916930286295,
+    "best_dev_loss": 10.624916930286295,
+    "elapsed_seconds": 17.437154200000805,
+    "peak_gpu_memory_mib": 703.345703125
+  }
+]

@@ -1,6 +1,6 @@
 # Task 3 dataset: dashboard request to JSON
 
-> **New (3 December 2026):** weaker-model experiment, extra hyperparameter runs, dataset analysis and a full report draft. Start with [`review/WHAT_WE_DID_2026-12-03.md`](review/WHAT_WE_DID_2026-12-03.md).
+> **New (3 December 2026):** weaker-model experiment, extra hyperparameter runs, dataset analysis and a full report draft. Start with [`review/WHAT_WE_DID_2026-12-03.md`](review/WHAT_WE_DID_2026-12-03.md), then [`review/CONSULT_FOLLOWUP_2026-12-03.md`](review/CONSULT_FOLLOWUP_2026-12-03.md) for the changes after the professor consult.
 
 This is a reproducible **synthetic starter dataset**, created from explicit sentence templates and deterministic labels. It implements the team's proposed text-to-JSON direction. The schema and vocabulary are provisional assumptions for team review. These examples have not been independently human-reviewed; do not describe this as a human-curated or real-user benchmark in the report.
 

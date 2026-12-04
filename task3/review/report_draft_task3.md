@@ -2,7 +2,7 @@
 
 Draft text for the final report. Every number here comes from files in `task3/review/`; check before submitting.
 
-**Status (3 Dec, after the professor consult).** Sections marked PENDING wait for the varied hyperparameter study (`review/hyperparameter_experiment/plan_v2.json`), which needs about 2 hours of GPU time. Following the professors' advice, the report is framed around what we tried and learned, not the size of the extension.
+**Status (3 Dec, after the professor consult).** All planned runs, including the varied hyperparameter study, are complete. Only the human spot check of the LLM test set is PENDING. Following the professors' advice, the report is framed around what we tried and learned, not the size of the extension.
 
 ## 3.1 Task and rubric
 
@@ -70,9 +70,28 @@ At inference the model receives `Request: <request>\nJSON:` and decodes greedily
 
 All settings learn the task almost perfectly, so the differences are 1–3 examples out of 700 from single-seed runs. Two findings stand out. First, **the lowest dev loss did not give the best test accuracy**: lr 1e-4 has the lowest dev loss but makes the only structural errors of any fully trained model. On three test requests containing "net profit … sum aggregation", it copied "net" into the aggregation field (`"aggregation":" net"`). Second, **one epoch is almost enough**: the 1-epoch model makes a single semantic error. Because training is deterministic, its dev loss matches the baseline's first epoch exactly. Lower learning rates converge more slowly (dev loss after epoch 1: 1.2e-4 at 2e-5 vs 7.9e-6 at 5e-5). We keep the baseline as the selected model.
 
-**Varied hyperparameter study (PENDING GPU run).** The professors asked us to look beyond the learning rate. We fixed in advance (`review/hyperparameter_experiment/plan_v2.json`) one-factor changes to batch size (1, 16), weight decay (0, 0.1), schedule (linear warm-up for 10% of steps, then linear decay), gradient clipping (off), partial fine-tuning (only the last 2 of 12 blocks trained; embeddings frozen) and seed (25, 26). Each runs twice: on all 1,760 examples, where accuracy is near 100%, and on the same 128-example sample as the data-size study, where the baseline reaches only about 10% exact match, so differences become visible. The two extra seeds give the run-to-run variation that other differences are judged against. A rerun with the new options at their defaults must reproduce the original baseline's dev losses exactly.
+**Varied hyperparameter study.** The professors asked us to look beyond the learning rate. We fixed in advance (`review/hyperparameter_experiment/plan_v2.json`) one-factor changes to batch size (1, 16), weight decay (0, 0.1), schedule (linear warm-up for 10% of steps, then linear decay), gradient clipping (off), partial fine-tuning (only the last 2 of 12 blocks trained; embeddings frozen) and seed (25, 26). Each runs twice: on all 1,760 examples, where accuracy is near 100%, and on the same 128-example sample as the data-size study, where the baseline reaches only about 10% exact match, so differences become visible. Learning rate 2e-5 / 1e-4 and 1 epoch were also rerun at 128 examples. The two extra seeds give the run-to-run variation that other differences are judged against. A rerun with the new options at their defaults reproduced the original baseline's dev losses exactly, so the code change did not alter training.
 
-[PENDING: results table, both regimes, all five test sets]
+Exact match over all 800 test requests (the five sets pooled; full tables per set in `review/hyperparameter_experiment/v2/results.md`):
+
+| Setting (one change from baseline) | 1,760 examples | 128 examples |
+|---|---:|---:|
+| Baseline (batch 4, lr 5e-5, wd 0.01, clip 1.0, constant lr, all layers, 3 epochs, seed 24) | 98.8% | 9.9% |
+| Seed 25 / seed 26 | 97.9% / 98.9% | 21.0% / 10.4% |
+| Learning rate 2e-5 / 1e-4 | 98.4% / 97.8% | 0.0% / 60.5% |
+| 1 epoch | 98.2% | 0.0% |
+| Batch size 1 / 16 | 98.4% / 98.8% | **97.4%** / 0.0% |
+| Weight decay 0 / 0.1 | 98.9% / 98.5% | 9.9% / 9.9% |
+| Linear warm-up (10%) then decay | 98.5% | 0.0% |
+| No gradient clipping | 98.4% | 2.4% |
+| Train only the last 2 of 12 blocks | **41.0%** | 0.0% |
+
+What the study shows:
+
+- **With all the data, every full fine-tuning setting is equivalent.** The settings range from 97.8% to 98.9%, and the three seeds alone span 97.9–98.9% (84–91 of 100 on the LLM test). No setting beats the baseline by more than chance. Dev loss again failed to pick the best model: batch size 1 had by far the lowest dev loss (2.4e-8) but no better accuracy.
+- **With little data, the number and size of updates decide everything.** 128 examples at batch size 4 give only 96 updates over 3 epochs. Every change that makes training take fewer or smaller steps left the model answering like the NLI model (0%): batch 16 (24 updates), 1 epoch (32), lr 2e-5, and warm-up with decay (lower average lr). Every change that makes more or larger steps helped: lr 1e-4 reached 60.5%, and batch size 1 (384 updates) reached **97.4%, almost as good as training on all 1,760 examples**. Removing gradient clipping hurt (2.4%). Weight decay made no difference at this scale.
+- **This changes how to read our data-size study (§3.4).** It held the recipe fixed, so smaller training sets also meant fewer updates. Its 128-example result (about 10%) shows that 96 updates are too few, not that 128 examples are too few.
+- **Partial fine-tuning is not enough for this task.** Training only the last 2 blocks, with the embeddings (and therefore the tied output layer) frozen, keeps the output format (99.5% schema-compliant) but gets only 41% of requests fully right. This suggests that mapping request words to field values needs changes in the lower layers or embeddings too; our experiment does not separate these.
 
 ## 3.4 Constrained decoding
 
@@ -87,7 +106,7 @@ At each greedy step:
 
 The constraint cannot make a wrong but allowed value correct; for example, it accepts `maximum` where `sum` was meant.
 
-**Result on the baseline checkpoint.** On all 700 test requests, the model's top token was never illegal (0 interventions over 17,117 steps). Constrained decoding changed no output, so accuracy was identical. The constraint check costs about 0.16 ms per step, under 1% of decoding time on the GPU.
+**Result on the baseline checkpoint.** On the 100-request LLM test set the constraint again never acted (91/100 with both decoders). On all 700 test requests, the model's top token was never illegal (0 interventions over 17,117 steps). Constrained decoding changed no output, so accuracy was identical. The constraint check costs about 0.16 ms per step, under 1% of decoding time on the GPU.
 
 **Training-data-size study.** Because the baseline is already 100% valid, it cannot show what the constraint adds. We therefore trained weaker models on 0, 4, 8, 16, 32 and 128 randomly sampled examples, alongside the full 1,760, and evaluated both decoders on every model over all 700 test requests (`review/data_size_experiment/plan.json`, fixed before any run). The 1,760 model reproduced the original baseline outputs exactly (700/700).
 
@@ -104,6 +123,10 @@ Three regimes appear:
 - **Up to 32 examples, the model still behaves like the Task 2 NLI model.** It answers every request with label digits (`2222…`) until the 100-token budget. These digit strings parse as JSON numbers, so plain JSON validity is about 100% while schema compliance is 0%. JSON validity alone is therefore a misleading metric. With the constraint, every output is a valid object, but the model ignores the request and returns one fixed object for nearly all 700 requests. That earns only the roughly 27% field accuracy of a constant answer.
 - **At 128 examples, the constraint helps measurably.** 18% of unconstrained outputs break the schema, mostly by copying the dimension into the metric field (for example `"metric":"customer_segment"`). The constraint repairs exactly those 126 outputs and changes no others. It adds 14 exact matches (9.4% → 11.4%), but most repaired outputs still have other wrong fields.
 - **At 1,760 examples, the constraint never acts.**
+
+The 128-example model behaves the same on the new LLM-written set: the constraint repairs all 18 invalid outputs (schema compliance 82% → 100%), but exact match stays at 13/100.
+
+Note that this study kept the training recipe fixed, so fewer examples also meant fewer parameter updates. The hyperparameter study (§3.3) shows that the same 128 examples reach 97.4% with batch size 1, so the weak models here are weak mainly because of too few updates, not too few examples. They remain valid test cases for the decoder, which only needs models that make format errors.
 
 The constraint costs nothing measurable here: mean latency is equal for both decoders at 128 and 1,760 examples (about 0.175 s). For weak models it is faster, because it stops at a complete answer instead of running to the budget. **Conclusion:** constrained decoding guarantees schema-valid output at negligible cost, and the guarantee matters most for under-trained models. It cannot supply meaning the model has not learned, so accuracy still depends on training.
 
@@ -124,18 +147,20 @@ The Task 2 score reproduces the notebook's recorded test accuracy exactly (75.23
 
 - The training data and main test sets are synthetic and share a small vocabulary. Results do not establish performance on real user requests or on requests outside the schema (filters, date ranges, several metrics).
 - The human-written and AI-challenge sets have only 20 requests each, so a single example moves exact match by 5 percentage points. The 100-request LLM-written set reduces this to 1 point, but it was written and verified by LLMs, so it may be easier or more regular than real user requests.
-- The data-size study used one seed per size, and no sizes between 32 and 128 were planned, so where the model switches to JSON is not resolved.
-- Each setting was trained once with one seed. Small differences between settings, such as the one AI-challenge example that 2e-5 gets right and 5e-5 does not, are observations, not evidence of a reliable advantage.
+- The data-size study used one seed per size and a fixed recipe, so example count and number of updates are confounded (see §3.3). No sizes between 32 and 128 were planned.
+- **The model relies on keywords it saw in training.** The full model's 9 errors on the LLM test set fall into two patterns. Six requests say "column chart", a word never used in training, and the model answers `table`. Three describe an average as "add up … and divide by the number of records", and the model answers `sum`. Requests using unseen synonyms are a weakness that template data cannot reveal.
+- Apart from the three seeds of the baseline, each setting was trained once. At full data the seed-to-seed spread (about 1 point overall, 7 points on the LLM test) is as large as any difference between settings. At 128 examples the seeds give 9.9–21.0%, so only large effects (0% vs 60–97%) can be trusted there.
 - The constraint guarantees structure, not meaning, and depends on the schema being small and closed.
 - The supplied CPU timings and the local GPU timings were measured on different hardware and are not directly comparable.
 
 ## 3.7 What we learned
 
-[PENDING final wording after the hyperparameter study; current points:]
-
 - **A perfect score can hide whether a component works.** Our fully trained model was always valid, so constrained decoding looked useless (100% vs 100%). Only weaker models showed what it does: it fixes structure, not meaning.
 - **Choose metrics carefully.** "Parses as JSON" rated digit strings from an untrained model as about 100% valid; schema compliance showed 0%.
-- **Lowest dev loss is not best test accuracy.** lr 1e-4 had the lowest dev loss but made the only format errors.
+- **Lowest dev loss is not best test accuracy.** lr 1e-4 had a very low dev loss but made format errors, and batch size 1 had the lowest dev loss of all with no better accuracy.
+- **Check run-to-run variation before comparing settings.** At full data, three seeds differed as much as any two settings did.
+- **In low-data fine-tuning, the number of updates matters more than the number of examples.** 128 examples went from about 10% to 97% exact match just by using batch size 1 instead of 4.
+- **A model can look perfect on template tests and still rely on keywords.** It scored 100% on the synthetic tests but misread "column chart" and "add up … and divide" on the LLM-written set.
 - **Prompt formats can keep tasks apart.** Fine-tuning on JSON did not make the model forget NLI.
 - **Test sets need size and independent checking.** We grew the non-template test set from 20 to 100 requests, with a blind second labeller.
 
