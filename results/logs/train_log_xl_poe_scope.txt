@@ -1,0 +1,574 @@
+cuda
+Dataset initialized: split='train', lang='en', total=392702, subset=1.0, subset_count=392702
+Bias model (12 shallow features): train accuracy 54.3% (chance 33%) | fitted on 392702 examples in 9s
+Scope weighting: 162276 of 392702 examples flagged (41.3%), weight 3.0 before rescaling | flagged labels: {'contradictory': 59325, 'neutral': 57741, 'entailment': 45210}
+Dataset initialized: split='dev', lang='en', total=2490, subset=1.0, subset_count=2490
+Dataset initialized: split='test', lang='en', total=5010, subset=1.0, subset_count=5010
+Model: gpt2-xl {'d': 1600, 'l': 48, 'num_heads': 25} | checkpoints: checkpoint_xl_poe2_xl/last.pt | best model: best_model_xl_poe2_xl/
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|                                                                                                         | 0/580 [00:00<?, ?it/s]Loading weights:   7%|██████▌                                                                                        | 40/580 [00:00<00:02, 246.85it/s]Loading weights:  12%|███████████▎                                                                                   | 69/580 [00:00<00:01, 260.76it/s]Loading weights:  17%|████████████████▏                                                                              | 99/580 [00:00<00:02, 217.20it/s]Loading weights:  24%|██████████████████████▎                                                                       | 138/580 [00:00<00:01, 263.81it/s]Loading weights:  29%|██████████████████████████▉                                                                   | 166/580 [00:00<00:01, 250.14it/s]Loading weights:  34%|███████████████████████████████▉                                                              | 197/580 [00:00<00:01, 245.08it/s]Loading weights:  38%|████████████████████████████████████▏                                                         | 223/580 [00:00<00:01, 233.03it/s]Loading weights:  43%|████████████████████████████████████████                                                      | 247/580 [00:01<00:01, 203.92it/s]Loading weights:  47%|████████████████████████████████████████████▏                                                 | 273/580 [00:01<00:01, 197.65it/s]Loading weights:  51%|███████████████████████████████████████████████▋                                              | 294/580 [00:01<00:01, 180.46it/s]Loading weights:  54%|██████████████████████████████████████████████████▉                                           | 314/580 [00:01<00:01, 179.34it/s]Loading weights:  61%|█████████████████████████████████████████████████████████▏                                    | 353/580 [00:01<00:01, 225.24it/s]Loading weights:  65%|█████████████████████████████████████████████████████████████                                 | 377/580 [00:01<00:00, 219.21it/s]Loading weights:  69%|█████████████████████████████████████████████████████████████████▎                            | 403/580 [00:01<00:00, 223.43it/s]Loading weights:  73%|█████████████████████████████████████████████████████████████████████                         | 426/580 [00:01<00:00, 213.45it/s]Loading weights:  78%|█████████████████████████████████████████████████████████████████████████▋                    | 455/580 [00:02<00:00, 209.37it/s]Loading weights:  84%|██████████████████████████████████████████████████████████████████████████████▉               | 487/580 [00:02<00:00, 230.94it/s]Loading weights:  88%|██████████████████████████████████████████████████████████████████████████████████▊           | 511/580 [00:02<00:00, 229.54it/s]Loading weights:  93%|███████████████████████████████████████████████████████████████████████████████████████▊      | 542/580 [00:02<00:00, 232.26it/s]Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████| 580/580 [00:02<00:00, 229.32it/s]
+Trainable parameters: 986M of 1560M (embeddings + bottom 16 layers frozen)
+Batch size 16 | lr 3e-05 | epochs 2 | bf16 on | data workers 4 | grad checkpointing on | bf16 weight cache off
+Label format: words | debiasing: poe (bias scale 0.7, scope weight 3.0, label smoothing 0.1) | detok on | no decay on norms/biases on
+LR schedule linear (warmup 6%, linear decay to 0) | dev evals per epoch 3
+epoch 1/2 step 100/24544 | avg loss 1.2989 | lr 1.02e-06 | 1.91 it/s | ETA 3.55 h
+epoch 1/2 step 200/24544 | avg loss 1.1742 | lr 2.04e-06 | 1.95 it/s | ETA 3.48 h
+epoch 1/2 step 300/24544 | avg loss 1.1258 | lr 3.06e-06 | 1.92 it/s | ETA 3.50 h
+epoch 1/2 step 400/24544 | avg loss 1.0925 | lr 4.07e-06 | 1.94 it/s | ETA 3.46 h
+epoch 1/2 step 500/24544 | avg loss 1.0633 | lr 5.09e-06 | 1.93 it/s | ETA 3.47 h
+epoch 1/2 step 600/24544 | avg loss 1.0351 | lr 6.11e-06 | 1.92 it/s | ETA 3.46 h
+epoch 1/2 step 700/24544 | avg loss 1.0081 | lr 7.13e-06 | 1.93 it/s | ETA 3.43 h
+epoch 1/2 step 800/24544 | avg loss 0.9819 | lr 8.15e-06 | 1.93 it/s | ETA 3.41 h
+epoch 1/2 step 900/24544 | avg loss 0.9617 | lr 9.17e-06 | 1.93 it/s | ETA 3.40 h
+epoch 1/2 step 1000/24544 | avg loss 0.9416 | lr 1.02e-05 | 1.94 it/s | ETA 3.37 h
+epoch 1/2 step 1100/24544 | avg loss 0.9234 | lr 1.12e-05 | 1.95 it/s | ETA 3.35 h
+epoch 1/2 step 1200/24544 | avg loss 0.9074 | lr 1.22e-05 | 1.95 it/s | ETA 3.32 h
+epoch 1/2 step 1300/24544 | avg loss 0.8928 | lr 1.32e-05 | 1.96 it/s | ETA 3.30 h
+epoch 1/2 step 1400/24544 | avg loss 0.8799 | lr 1.43e-05 | 1.96 it/s | ETA 3.28 h
+epoch 1/2 step 1500/24544 | avg loss 0.8672 | lr 1.53e-05 | 1.96 it/s | ETA 3.27 h
+epoch 1/2 step 1600/24544 | avg loss 0.8586 | lr 1.63e-05 | 1.96 it/s | ETA 3.25 h
+epoch 1/2 step 1700/24544 | avg loss 0.8504 | lr 1.73e-05 | 1.96 it/s | ETA 3.24 h
+epoch 1/2 step 1800/24544 | avg loss 0.8435 | lr 1.83e-05 | 1.96 it/s | ETA 3.23 h
+epoch 1/2 step 1900/24544 | avg loss 0.8372 | lr 1.94e-05 | 1.95 it/s | ETA 3.22 h
+epoch 1/2 step 2000/24544 | avg loss 0.8299 | lr 2.04e-05 | 1.96 it/s | ETA 3.20 h
+epoch 1/2 step 2100/24544 | avg loss 0.8225 | lr 2.14e-05 | 1.75 it/s | ETA 3.56 h
+epoch 1/2 step 2200/24544 | avg loss 0.8164 | lr 2.24e-05 | 1.76 it/s | ETA 3.52 h
+epoch 1/2 step 2300/24544 | avg loss 0.8104 | lr 2.34e-05 | 1.77 it/s | ETA 3.49 h
+epoch 1/2 step 2400/24544 | avg loss 0.8049 | lr 2.44e-05 | 1.78 it/s | ETA 3.46 h
+epoch 1/2 step 2500/24544 | avg loss 0.8000 | lr 2.55e-05 | 1.78 it/s | ETA 3.43 h
+epoch 1/2 step 2600/24544 | avg loss 0.7949 | lr 2.65e-05 | 1.79 it/s | ETA 3.40 h
+epoch 1/2 step 2700/24544 | avg loss 0.7912 | lr 2.75e-05 | 1.80 it/s | ETA 3.37 h
+epoch 1/2 step 2800/24544 | avg loss 0.7871 | lr 2.85e-05 | 1.80 it/s | ETA 3.35 h
+epoch 1/2 step 2900/24544 | avg loss 0.7830 | lr 2.95e-05 | 1.81 it/s | ETA 3.33 h
+epoch 1/2 step 3000/24544 | avg loss 0.7789 | lr 3.00e-05 | 1.81 it/s | ETA 3.30 h
+epoch 1/2 step 3100/24544 | avg loss 0.7759 | lr 2.99e-05 | 1.82 it/s | ETA 3.28 h
+epoch 1/2 step 3200/24544 | avg loss 0.7721 | lr 2.98e-05 | 1.82 it/s | ETA 3.26 h
+epoch 1/2 step 3300/24544 | avg loss 0.7695 | lr 2.98e-05 | 1.82 it/s | ETA 3.24 h
+epoch 1/2 step 3400/24544 | avg loss 0.7663 | lr 2.97e-05 | 1.83 it/s | ETA 3.22 h
+epoch 1/2 step 3500/24544 | avg loss 0.7642 | lr 2.96e-05 | 1.83 it/s | ETA 3.19 h
+epoch 1/2 step 3600/24544 | avg loss 0.7621 | lr 2.96e-05 | 1.83 it/s | ETA 3.17 h
+epoch 1/2 step 3700/24544 | avg loss 0.7590 | lr 2.95e-05 | 1.84 it/s | ETA 3.15 h
+epoch 1/2 step 3800/24544 | avg loss 0.7558 | lr 2.94e-05 | 1.84 it/s | ETA 3.13 h
+epoch 1/2 step 3900/24544 | avg loss 0.7539 | lr 2.94e-05 | 1.84 it/s | ETA 3.11 h
+epoch 1/2 step 4000/24544 | avg loss 0.7512 | lr 2.93e-05 | 1.85 it/s | ETA 3.09 h
+epoch 1/2 step 4100/24544 | avg loss 0.7482 | lr 2.92e-05 | 1.75 it/s | ETA 3.24 h
+epoch 1/2 step 4200/24544 | avg loss 0.7466 | lr 2.92e-05 | 1.75 it/s | ETA 3.22 h
+epoch 1/2 step 4300/24544 | avg loss 0.7447 | lr 2.91e-05 | 1.76 it/s | ETA 3.20 h
+epoch 1/2 step 4400/24544 | avg loss 0.7420 | lr 2.91e-05 | 1.76 it/s | ETA 3.17 h
+epoch 1/2 step 4500/24544 | avg loss 0.7396 | lr 2.90e-05 | 1.77 it/s | ETA 3.15 h
+epoch 1/2 step 4600/24544 | avg loss 0.7377 | lr 2.89e-05 | 1.77 it/s | ETA 3.13 h
+epoch 1/2 step 4700/24544 | avg loss 0.7358 | lr 2.89e-05 | 1.78 it/s | ETA 3.10 h
+epoch 1/2 step 4800/24544 | avg loss 0.7342 | lr 2.88e-05 | 1.78 it/s | ETA 3.08 h
+epoch 1/2 step 4900/24544 | avg loss 0.7318 | lr 2.87e-05 | 1.78 it/s | ETA 3.06 h
+epoch 1/2 step 5000/24544 | avg loss 0.7307 | lr 2.87e-05 | 1.79 it/s | ETA 3.04 h
+epoch 1/2 step 5100/24544 | avg loss 0.7288 | lr 2.86e-05 | 1.79 it/s | ETA 3.02 h
+epoch 1/2 step 5200/24544 | avg loss 0.7275 | lr 2.85e-05 | 1.79 it/s | ETA 3.00 h
+epoch 1/2 step 5300/24544 | avg loss 0.7264 | lr 2.85e-05 | 1.79 it/s | ETA 2.98 h
+epoch 1/2 step 5400/24544 | avg loss 0.7249 | lr 2.84e-05 | 1.80 it/s | ETA 2.96 h
+epoch 1/2 step 5500/24544 | avg loss 0.7235 | lr 2.83e-05 | 1.80 it/s | ETA 2.94 h
+epoch 1/2 step 5600/24544 | avg loss 0.7223 | lr 2.83e-05 | 1.80 it/s | ETA 2.92 h
+epoch 1/2 step 5700/24544 | avg loss 0.7204 | lr 2.82e-05 | 1.81 it/s | ETA 2.90 h
+epoch 1/2 step 5800/24544 | avg loss 0.7190 | lr 2.81e-05 | 1.81 it/s | ETA 2.88 h
+epoch 1/2 step 5900/24544 | avg loss 0.7175 | lr 2.81e-05 | 1.81 it/s | ETA 2.86 h
+epoch 1/2 step 6000/24544 | avg loss 0.7162 | lr 2.80e-05 | 1.81 it/s | ETA 2.84 h
+epoch 1/2 step 6100/24544 | avg loss 0.7148 | lr 2.79e-05 | 1.75 it/s | ETA 2.93 h
+epoch 1/2 step 6200/24544 | avg loss 0.7137 | lr 2.79e-05 | 1.75 it/s | ETA 2.91 h
+epoch 1/2 step 6300/24544 | avg loss 0.7123 | lr 2.78e-05 | 1.75 it/s | ETA 2.89 h
+epoch 1/2 step 6400/24544 | avg loss 0.7108 | lr 2.78e-05 | 1.76 it/s | ETA 2.87 h
+epoch 1/2 step 6500/24544 | avg loss 0.7098 | lr 2.77e-05 | 1.76 it/s | ETA 2.85 h
+epoch 1/2 step 6600/24544 | avg loss 0.7087 | lr 2.76e-05 | 1.76 it/s | ETA 2.83 h
+epoch 1/2 step 6700/24544 | avg loss 0.7076 | lr 2.76e-05 | 1.77 it/s | ETA 2.81 h
+epoch 1/2 step 6800/24544 | avg loss 0.7070 | lr 2.75e-05 | 1.77 it/s | ETA 2.79 h
+epoch 1/2 step 6900/24544 | avg loss 0.7056 | lr 2.74e-05 | 1.77 it/s | ETA 2.77 h
+epoch 1/2 step 7000/24544 | avg loss 0.7043 | lr 2.74e-05 | 1.77 it/s | ETA 2.75 h
+epoch 1/2 step 7100/24544 | avg loss 0.7030 | lr 2.73e-05 | 1.78 it/s | ETA 2.72 h
+epoch 1/2 step 7200/24544 | avg loss 0.7020 | lr 2.72e-05 | 1.78 it/s | ETA 2.70 h
+epoch 1/2 step 7300/24544 | avg loss 0.7013 | lr 2.72e-05 | 1.78 it/s | ETA 2.68 h
+epoch 1/2 step 7400/24544 | avg loss 0.7005 | lr 2.71e-05 | 1.79 it/s | ETA 2.67 h
+epoch 1/2 step 7500/24544 | avg loss 0.6986 | lr 2.70e-05 | 1.79 it/s | ETA 2.65 h
+epoch 1/2 step 7600/24544 | avg loss 0.6976 | lr 2.70e-05 | 1.79 it/s | ETA 2.63 h
+epoch 1/2 step 7700/24544 | avg loss 0.6969 | lr 2.69e-05 | 1.79 it/s | ETA 2.61 h
+epoch 1/2 step 7800/24544 | avg loss 0.6963 | lr 2.68e-05 | 1.79 it/s | ETA 2.59 h
+epoch 1/2 step 7900/24544 | avg loss 0.6951 | lr 2.68e-05 | 1.80 it/s | ETA 2.57 h
+epoch 1/2 step 8000/24544 | avg loss 0.6941 | lr 2.67e-05 | 1.80 it/s | ETA 2.56 h
+epoch 1/2 step 8100/24544 | avg loss 0.6928 | lr 2.66e-05 | 1.75 it/s | ETA 2.61 h
+Evaluation accuracy: 85.22%
+[dev] epoch 1 step 8181/24544: 85.22% (best so far 85.22%)
+New best model saved to best_model_xl_poe2_xl/model.pt (dev acc 85.22%)
+epoch 1/2 step 8200/24544 | avg loss 0.6917 | lr 2.66e-05 | 1.66 it/s | ETA 2.73 h
+epoch 1/2 step 8300/24544 | avg loss 0.6907 | lr 2.65e-05 | 1.67 it/s | ETA 2.71 h
+epoch 1/2 step 8400/24544 | avg loss 0.6898 | lr 2.65e-05 | 1.67 it/s | ETA 2.69 h
+epoch 1/2 step 8500/24544 | avg loss 0.6888 | lr 2.64e-05 | 1.67 it/s | ETA 2.66 h
+epoch 1/2 step 8600/24544 | avg loss 0.6880 | lr 2.63e-05 | 1.68 it/s | ETA 2.64 h
+epoch 1/2 step 8700/24544 | avg loss 0.6871 | lr 2.63e-05 | 1.68 it/s | ETA 2.62 h
+epoch 1/2 step 8800/24544 | avg loss 0.6859 | lr 2.62e-05 | 1.68 it/s | ETA 2.60 h
+epoch 1/2 step 8900/24544 | avg loss 0.6852 | lr 2.61e-05 | 1.69 it/s | ETA 2.58 h
+epoch 1/2 step 9000/24544 | avg loss 0.6845 | lr 2.61e-05 | 1.69 it/s | ETA 2.56 h
+epoch 1/2 step 9100/24544 | avg loss 0.6839 | lr 2.60e-05 | 1.69 it/s | ETA 2.54 h
+epoch 1/2 step 9200/24544 | avg loss 0.6830 | lr 2.59e-05 | 1.69 it/s | ETA 2.52 h
+epoch 1/2 step 9300/24544 | avg loss 0.6820 | lr 2.59e-05 | 1.70 it/s | ETA 2.50 h
+epoch 1/2 step 9400/24544 | avg loss 0.6812 | lr 2.58e-05 | 1.70 it/s | ETA 2.48 h
+epoch 1/2 step 9500/24544 | avg loss 0.6809 | lr 2.57e-05 | 1.70 it/s | ETA 2.46 h
+epoch 1/2 step 9600/24544 | avg loss 0.6798 | lr 2.57e-05 | 1.70 it/s | ETA 2.44 h
+epoch 1/2 step 9700/24544 | avg loss 0.6789 | lr 2.56e-05 | 1.71 it/s | ETA 2.42 h
+epoch 1/2 step 9800/24544 | avg loss 0.6782 | lr 2.55e-05 | 1.71 it/s | ETA 2.40 h
+epoch 1/2 step 9900/24544 | avg loss 0.6776 | lr 2.55e-05 | 1.71 it/s | ETA 2.38 h
+epoch 1/2 step 10000/24544 | avg loss 0.6767 | lr 2.54e-05 | 1.71 it/s | ETA 2.36 h
+epoch 1/2 step 10100/24544 | avg loss 0.6760 | lr 2.53e-05 | 1.68 it/s | ETA 2.39 h
+epoch 1/2 step 10200/24544 | avg loss 0.6756 | lr 2.53e-05 | 1.68 it/s | ETA 2.37 h
+epoch 1/2 step 10300/24544 | avg loss 0.6750 | lr 2.52e-05 | 1.68 it/s | ETA 2.35 h
+epoch 1/2 step 10400/24544 | avg loss 0.6745 | lr 2.52e-05 | 1.68 it/s | ETA 2.33 h
+epoch 1/2 step 10500/24544 | avg loss 0.6739 | lr 2.51e-05 | 1.69 it/s | ETA 2.31 h
+epoch 1/2 step 10600/24544 | avg loss 0.6733 | lr 2.50e-05 | 1.69 it/s | ETA 2.29 h
+epoch 1/2 step 10700/24544 | avg loss 0.6728 | lr 2.50e-05 | 1.69 it/s | ETA 2.28 h
+epoch 1/2 step 10800/24544 | avg loss 0.6722 | lr 2.49e-05 | 1.69 it/s | ETA 2.25 h
+epoch 1/2 step 10900/24544 | avg loss 0.6717 | lr 2.48e-05 | 1.69 it/s | ETA 2.24 h
+epoch 1/2 step 11000/24544 | avg loss 0.6712 | lr 2.48e-05 | 1.70 it/s | ETA 2.22 h
+epoch 1/2 step 11100/24544 | avg loss 0.6707 | lr 2.47e-05 | 1.70 it/s | ETA 2.20 h
+epoch 1/2 step 11200/24544 | avg loss 0.6700 | lr 2.46e-05 | 1.70 it/s | ETA 2.18 h
+epoch 1/2 step 11300/24544 | avg loss 0.6694 | lr 2.46e-05 | 1.70 it/s | ETA 2.16 h
+epoch 1/2 step 11400/24544 | avg loss 0.6689 | lr 2.45e-05 | 1.71 it/s | ETA 2.14 h
+epoch 1/2 step 11500/24544 | avg loss 0.6686 | lr 2.44e-05 | 1.71 it/s | ETA 2.12 h
+epoch 1/2 step 11600/24544 | avg loss 0.6680 | lr 2.44e-05 | 1.71 it/s | ETA 2.10 h
+epoch 1/2 step 11700/24544 | avg loss 0.6674 | lr 2.43e-05 | 1.71 it/s | ETA 2.08 h
+epoch 1/2 step 11800/24544 | avg loss 0.6672 | lr 2.42e-05 | 1.71 it/s | ETA 2.07 h
+epoch 1/2 step 11900/24544 | avg loss 0.6666 | lr 2.42e-05 | 1.72 it/s | ETA 2.05 h
+epoch 1/2 step 12000/24544 | avg loss 0.6660 | lr 2.41e-05 | 1.72 it/s | ETA 2.03 h
+epoch 1/2 step 12100/24544 | avg loss 0.6656 | lr 2.40e-05 | 1.69 it/s | ETA 2.04 h
+epoch 1/2 step 12200/24544 | avg loss 0.6649 | lr 2.40e-05 | 1.70 it/s | ETA 2.02 h
+epoch 1/2 step 12300/24544 | avg loss 0.6644 | lr 2.39e-05 | 1.70 it/s | ETA 2.00 h
+epoch 1/2 step 12400/24544 | avg loss 0.6639 | lr 2.39e-05 | 1.70 it/s | ETA 1.98 h
+epoch 1/2 step 12500/24544 | avg loss 0.6635 | lr 2.38e-05 | 1.70 it/s | ETA 1.97 h
+epoch 1/2 step 12600/24544 | avg loss 0.6629 | lr 2.37e-05 | 1.70 it/s | ETA 1.95 h
+epoch 1/2 step 12700/24544 | avg loss 0.6624 | lr 2.37e-05 | 1.70 it/s | ETA 1.93 h
+epoch 1/2 step 12800/24544 | avg loss 0.6621 | lr 2.36e-05 | 1.71 it/s | ETA 1.91 h
+epoch 1/2 step 12900/24544 | avg loss 0.6614 | lr 2.35e-05 | 1.71 it/s | ETA 1.89 h
+epoch 1/2 step 13000/24544 | avg loss 0.6608 | lr 2.35e-05 | 1.71 it/s | ETA 1.87 h
+epoch 1/2 step 13100/24544 | avg loss 0.6602 | lr 2.34e-05 | 1.71 it/s | ETA 1.86 h
+epoch 1/2 step 13200/24544 | avg loss 0.6595 | lr 2.33e-05 | 1.71 it/s | ETA 1.84 h
+epoch 1/2 step 13300/24544 | avg loss 0.6592 | lr 2.33e-05 | 1.72 it/s | ETA 1.82 h
+epoch 1/2 step 13400/24544 | avg loss 0.6586 | lr 2.32e-05 | 1.72 it/s | ETA 1.80 h
+epoch 1/2 step 13500/24544 | avg loss 0.6579 | lr 2.31e-05 | 1.72 it/s | ETA 1.78 h
+epoch 1/2 step 13600/24544 | avg loss 0.6575 | lr 2.31e-05 | 1.72 it/s | ETA 1.77 h
+epoch 1/2 step 13700/24544 | avg loss 0.6569 | lr 2.30e-05 | 1.72 it/s | ETA 1.75 h
+epoch 1/2 step 13800/24544 | avg loss 0.6566 | lr 2.29e-05 | 1.72 it/s | ETA 1.73 h
+epoch 1/2 step 13900/24544 | avg loss 0.6562 | lr 2.29e-05 | 1.73 it/s | ETA 1.71 h
+epoch 1/2 step 14000/24544 | avg loss 0.6556 | lr 2.28e-05 | 1.73 it/s | ETA 1.70 h
+epoch 1/2 step 14100/24544 | avg loss 0.6551 | lr 2.27e-05 | 1.70 it/s | ETA 1.70 h
+epoch 1/2 step 14200/24544 | avg loss 0.6546 | lr 2.27e-05 | 1.70 it/s | ETA 1.69 h
+epoch 1/2 step 14300/24544 | avg loss 0.6541 | lr 2.26e-05 | 1.71 it/s | ETA 1.67 h
+epoch 1/2 step 14400/24544 | avg loss 0.6536 | lr 2.26e-05 | 1.71 it/s | ETA 1.65 h
+epoch 1/2 step 14500/24544 | avg loss 0.6532 | lr 2.25e-05 | 1.71 it/s | ETA 1.63 h
+epoch 1/2 step 14600/24544 | avg loss 0.6528 | lr 2.24e-05 | 1.71 it/s | ETA 1.62 h
+epoch 1/2 step 14700/24544 | avg loss 0.6522 | lr 2.24e-05 | 1.71 it/s | ETA 1.60 h
+epoch 1/2 step 14800/24544 | avg loss 0.6518 | lr 2.23e-05 | 1.71 it/s | ETA 1.58 h
+epoch 1/2 step 14900/24544 | avg loss 0.6514 | lr 2.22e-05 | 1.71 it/s | ETA 1.56 h
+epoch 1/2 step 15000/24544 | avg loss 0.6512 | lr 2.22e-05 | 1.72 it/s | ETA 1.54 h
+epoch 1/2 step 15100/24544 | avg loss 0.6506 | lr 2.21e-05 | 1.72 it/s | ETA 1.53 h
+epoch 1/2 step 15200/24544 | avg loss 0.6503 | lr 2.20e-05 | 1.72 it/s | ETA 1.51 h
+epoch 1/2 step 15300/24544 | avg loss 0.6499 | lr 2.20e-05 | 1.72 it/s | ETA 1.49 h
+epoch 1/2 step 15400/24544 | avg loss 0.6494 | lr 2.19e-05 | 1.72 it/s | ETA 1.47 h
+epoch 1/2 step 15500/24544 | avg loss 0.6491 | lr 2.18e-05 | 1.72 it/s | ETA 1.46 h
+epoch 1/2 step 15600/24544 | avg loss 0.6488 | lr 2.18e-05 | 1.73 it/s | ETA 1.44 h
+epoch 1/2 step 15700/24544 | avg loss 0.6484 | lr 2.17e-05 | 1.73 it/s | ETA 1.42 h
+epoch 1/2 step 15800/24544 | avg loss 0.6482 | lr 2.16e-05 | 1.73 it/s | ETA 1.41 h
+epoch 1/2 step 15900/24544 | avg loss 0.6479 | lr 2.16e-05 | 1.73 it/s | ETA 1.39 h
+epoch 1/2 step 16000/24544 | avg loss 0.6474 | lr 2.15e-05 | 1.73 it/s | ETA 1.37 h
+epoch 1/2 step 16100/24544 | avg loss 0.6470 | lr 2.14e-05 | 1.71 it/s | ETA 1.37 h
+epoch 1/2 step 16200/24544 | avg loss 0.6466 | lr 2.14e-05 | 1.71 it/s | ETA 1.36 h
+epoch 1/2 step 16300/24544 | avg loss 0.6463 | lr 2.13e-05 | 1.71 it/s | ETA 1.34 h
+Evaluation accuracy: 83.41%
+[dev] epoch 1 step 16363/24544: 83.41% (best so far 85.22%)
+epoch 1/2 step 16400/24544 | avg loss 0.6460 | lr 2.13e-05 | 1.68 it/s | ETA 1.35 h
+epoch 1/2 step 16500/24544 | avg loss 0.6455 | lr 2.12e-05 | 1.68 it/s | ETA 1.33 h
+epoch 1/2 step 16600/24544 | avg loss 0.6453 | lr 2.11e-05 | 1.68 it/s | ETA 1.31 h
+epoch 1/2 step 16700/24544 | avg loss 0.6451 | lr 2.11e-05 | 1.68 it/s | ETA 1.30 h
+epoch 1/2 step 16800/24544 | avg loss 0.6447 | lr 2.10e-05 | 1.68 it/s | ETA 1.28 h
+epoch 1/2 step 16900/24544 | avg loss 0.6444 | lr 2.09e-05 | 1.69 it/s | ETA 1.26 h
+epoch 1/2 step 17000/24544 | avg loss 0.6441 | lr 2.09e-05 | 1.69 it/s | ETA 1.24 h
+epoch 1/2 step 17100/24544 | avg loss 0.6436 | lr 2.08e-05 | 1.69 it/s | ETA 1.22 h
+epoch 1/2 step 17200/24544 | avg loss 0.6432 | lr 2.07e-05 | 1.69 it/s | ETA 1.21 h
+epoch 1/2 step 17300/24544 | avg loss 0.6428 | lr 2.07e-05 | 1.69 it/s | ETA 1.19 h
+epoch 1/2 step 17400/24544 | avg loss 0.6426 | lr 2.06e-05 | 1.69 it/s | ETA 1.17 h
+epoch 1/2 step 17500/24544 | avg loss 0.6422 | lr 2.05e-05 | 1.69 it/s | ETA 1.15 h
+epoch 1/2 step 17600/24544 | avg loss 0.6419 | lr 2.05e-05 | 1.70 it/s | ETA 1.14 h
+epoch 1/2 step 17700/24544 | avg loss 0.6416 | lr 2.04e-05 | 1.70 it/s | ETA 1.12 h
+epoch 1/2 step 17800/24544 | avg loss 0.6414 | lr 2.03e-05 | 1.70 it/s | ETA 1.10 h
+epoch 1/2 step 17900/24544 | avg loss 0.6411 | lr 2.03e-05 | 1.70 it/s | ETA 1.09 h
+epoch 1/2 step 18000/24544 | avg loss 0.6407 | lr 2.02e-05 | 1.70 it/s | ETA 1.07 h
+epoch 1/2 step 18100/24544 | avg loss 0.6404 | lr 2.01e-05 | 1.68 it/s | ETA 1.06 h
+epoch 1/2 step 18200/24544 | avg loss 0.6399 | lr 2.01e-05 | 1.68 it/s | ETA 1.05 h
+epoch 1/2 step 18300/24544 | avg loss 0.6395 | lr 2.00e-05 | 1.68 it/s | ETA 1.03 h
+epoch 1/2 step 18400/24544 | avg loss 0.6391 | lr 2.00e-05 | 1.69 it/s | ETA 1.01 h
+epoch 1/2 step 18500/24544 | avg loss 0.6388 | lr 1.99e-05 | 1.69 it/s | ETA 0.99 h
+epoch 1/2 step 18600/24544 | avg loss 0.6385 | lr 1.98e-05 | 1.69 it/s | ETA 0.98 h
+epoch 1/2 step 18700/24544 | avg loss 0.6383 | lr 1.98e-05 | 1.69 it/s | ETA 0.96 h
+epoch 1/2 step 18800/24544 | avg loss 0.6381 | lr 1.97e-05 | 1.69 it/s | ETA 0.94 h
+epoch 1/2 step 18900/24544 | avg loss 0.6375 | lr 1.96e-05 | 1.69 it/s | ETA 0.93 h
+epoch 1/2 step 19000/24544 | avg loss 0.6372 | lr 1.96e-05 | 1.69 it/s | ETA 0.91 h
+epoch 1/2 step 19100/24544 | avg loss 0.6369 | lr 1.95e-05 | 1.70 it/s | ETA 0.89 h
+epoch 1/2 step 19200/24544 | avg loss 0.6369 | lr 1.94e-05 | 1.70 it/s | ETA 0.88 h
+epoch 1/2 step 19300/24544 | avg loss 0.6364 | lr 1.94e-05 | 1.70 it/s | ETA 0.86 h
+epoch 1/2 step 19400/24544 | avg loss 0.6360 | lr 1.93e-05 | 1.70 it/s | ETA 0.84 h
+epoch 1/2 step 19500/24544 | avg loss 0.6359 | lr 1.92e-05 | 1.70 it/s | ETA 0.82 h
+epoch 1/2 step 19600/24544 | avg loss 0.6355 | lr 1.92e-05 | 1.70 it/s | ETA 0.81 h
+epoch 1/2 step 19700/24544 | avg loss 0.6352 | lr 1.91e-05 | 1.70 it/s | ETA 0.79 h
+epoch 1/2 step 19800/24544 | avg loss 0.6350 | lr 1.90e-05 | 1.70 it/s | ETA 0.77 h
+epoch 1/2 step 19900/24544 | avg loss 0.6346 | lr 1.90e-05 | 1.71 it/s | ETA 0.76 h
+epoch 1/2 step 20000/24544 | avg loss 0.6344 | lr 1.89e-05 | 1.71 it/s | ETA 0.74 h
+epoch 1/2 step 20100/24544 | avg loss 0.6342 | lr 1.88e-05 | 1.69 it/s | ETA 0.73 h
+epoch 1/2 step 20200/24544 | avg loss 0.6341 | lr 1.88e-05 | 1.69 it/s | ETA 0.71 h
+epoch 1/2 step 20300/24544 | avg loss 0.6337 | lr 1.87e-05 | 1.69 it/s | ETA 0.70 h
+epoch 1/2 step 20400/24544 | avg loss 0.6335 | lr 1.87e-05 | 1.69 it/s | ETA 0.68 h
+epoch 1/2 step 20500/24544 | avg loss 0.6331 | lr 1.86e-05 | 1.70 it/s | ETA 0.66 h
+epoch 1/2 step 20600/24544 | avg loss 0.6329 | lr 1.85e-05 | 1.70 it/s | ETA 0.65 h
+epoch 1/2 step 20700/24544 | avg loss 0.6326 | lr 1.85e-05 | 1.70 it/s | ETA 0.63 h
+epoch 1/2 step 20800/24544 | avg loss 0.6325 | lr 1.84e-05 | 1.70 it/s | ETA 0.61 h
+epoch 1/2 step 20900/24544 | avg loss 0.6320 | lr 1.83e-05 | 1.70 it/s | ETA 0.59 h
+epoch 1/2 step 21000/24544 | avg loss 0.6317 | lr 1.83e-05 | 1.70 it/s | ETA 0.58 h
+epoch 1/2 step 21100/24544 | avg loss 0.6314 | lr 1.82e-05 | 1.70 it/s | ETA 0.56 h
+epoch 1/2 step 21200/24544 | avg loss 0.6312 | lr 1.81e-05 | 1.70 it/s | ETA 0.54 h
+epoch 1/2 step 21300/24544 | avg loss 0.6309 | lr 1.81e-05 | 1.71 it/s | ETA 0.53 h
+epoch 1/2 step 21400/24544 | avg loss 0.6306 | lr 1.80e-05 | 1.71 it/s | ETA 0.51 h
+epoch 1/2 step 21500/24544 | avg loss 0.6303 | lr 1.79e-05 | 1.71 it/s | ETA 0.50 h
+epoch 1/2 step 21600/24544 | avg loss 0.6301 | lr 1.79e-05 | 1.71 it/s | ETA 0.48 h
+epoch 1/2 step 21700/24544 | avg loss 0.6298 | lr 1.78e-05 | 1.71 it/s | ETA 0.46 h
+epoch 1/2 step 21800/24544 | avg loss 0.6295 | lr 1.77e-05 | 1.71 it/s | ETA 0.45 h
+epoch 1/2 step 21900/24544 | avg loss 0.6294 | lr 1.77e-05 | 1.71 it/s | ETA 0.43 h
+epoch 1/2 step 22000/24544 | avg loss 0.6291 | lr 1.76e-05 | 1.71 it/s | ETA 0.41 h
+epoch 1/2 step 22100/24544 | avg loss 0.6289 | lr 1.75e-05 | 1.70 it/s | ETA 0.40 h
+epoch 1/2 step 22200/24544 | avg loss 0.6287 | lr 1.75e-05 | 1.70 it/s | ETA 0.38 h
+epoch 1/2 step 22300/24544 | avg loss 0.6285 | lr 1.74e-05 | 1.70 it/s | ETA 0.37 h
+epoch 1/2 step 22400/24544 | avg loss 0.6282 | lr 1.74e-05 | 1.70 it/s | ETA 0.35 h
+epoch 1/2 step 22500/24544 | avg loss 0.6278 | lr 1.73e-05 | 1.70 it/s | ETA 0.33 h
+epoch 1/2 step 22600/24544 | avg loss 0.6276 | lr 1.72e-05 | 1.70 it/s | ETA 0.32 h
+epoch 1/2 step 22700/24544 | avg loss 0.6274 | lr 1.72e-05 | 1.71 it/s | ETA 0.30 h
+epoch 1/2 step 22800/24544 | avg loss 0.6272 | lr 1.71e-05 | 1.71 it/s | ETA 0.28 h
+epoch 1/2 step 22900/24544 | avg loss 0.6271 | lr 1.70e-05 | 1.71 it/s | ETA 0.27 h
+epoch 1/2 step 23000/24544 | avg loss 0.6269 | lr 1.70e-05 | 1.71 it/s | ETA 0.25 h
+epoch 1/2 step 23100/24544 | avg loss 0.6266 | lr 1.69e-05 | 1.71 it/s | ETA 0.23 h
+epoch 1/2 step 23200/24544 | avg loss 0.6263 | lr 1.68e-05 | 1.71 it/s | ETA 0.22 h
+epoch 1/2 step 23300/24544 | avg loss 0.6261 | lr 1.68e-05 | 1.71 it/s | ETA 0.20 h
+epoch 1/2 step 23400/24544 | avg loss 0.6258 | lr 1.67e-05 | 1.71 it/s | ETA 0.19 h
+epoch 1/2 step 23500/24544 | avg loss 0.6255 | lr 1.66e-05 | 1.71 it/s | ETA 0.17 h
+epoch 1/2 step 23600/24544 | avg loss 0.6253 | lr 1.66e-05 | 1.71 it/s | ETA 0.15 h
+epoch 1/2 step 23700/24544 | avg loss 0.6251 | lr 1.65e-05 | 1.72 it/s | ETA 0.14 h
+epoch 1/2 step 23800/24544 | avg loss 0.6248 | lr 1.64e-05 | 1.72 it/s | ETA 0.12 h
+epoch 1/2 step 23900/24544 | avg loss 0.6247 | lr 1.64e-05 | 1.72 it/s | ETA 0.10 h
+epoch 1/2 step 24000/24544 | avg loss 0.6244 | lr 1.63e-05 | 1.72 it/s | ETA 0.09 h
+epoch 1/2 step 24100/24544 | avg loss 0.6241 | lr 1.62e-05 | 1.71 it/s | ETA 0.07 h
+epoch 1/2 step 24200/24544 | avg loss 0.6238 | lr 1.62e-05 | 1.71 it/s | ETA 0.06 h
+epoch 1/2 step 24300/24544 | avg loss 0.6236 | lr 1.61e-05 | 1.71 it/s | ETA 0.04 h
+epoch 1/2 step 24400/24544 | avg loss 0.6235 | lr 1.61e-05 | 1.71 it/s | ETA 0.02 h
+epoch 1/2 step 24500/24544 | avg loss 0.6232 | lr 1.60e-05 | 1.71 it/s | ETA 0.01 h
+epoch 1/2 step 24544/24544 | avg loss 0.6229 | lr 1.60e-05 | 1.71 it/s | ETA 0.00 h
+Epoch 1 finished | avg loss 0.6229
+Evaluation on dev after epoch 1:
+Evaluation accuracy: 86.71%
+[dev] epoch 1 end of epoch: 86.71% (best so far 86.71%)
+New best model saved to best_model_xl_poe2_xl/model.pt (dev acc 86.71%)
+epoch 2/2 step 100/24544 | avg loss 0.6222 | lr 1.59e-05 | 1.94 it/s | ETA 3.49 h
+epoch 2/2 step 200/24544 | avg loss 0.6217 | lr 1.58e-05 | 1.98 it/s | ETA 3.42 h
+epoch 2/2 step 300/24544 | avg loss 0.6210 | lr 1.58e-05 | 1.98 it/s | ETA 3.41 h
+epoch 2/2 step 400/24544 | avg loss 0.6203 | lr 1.57e-05 | 2.00 it/s | ETA 3.35 h
+epoch 2/2 step 500/24544 | avg loss 0.6197 | lr 1.56e-05 | 1.99 it/s | ETA 3.36 h
+epoch 2/2 step 600/24544 | avg loss 0.6191 | lr 1.56e-05 | 1.99 it/s | ETA 3.35 h
+epoch 2/2 step 700/24544 | avg loss 0.6184 | lr 1.55e-05 | 1.98 it/s | ETA 3.34 h
+epoch 2/2 step 800/24544 | avg loss 0.6178 | lr 1.54e-05 | 1.97 it/s | ETA 3.34 h
+epoch 2/2 step 900/24544 | avg loss 0.6171 | lr 1.54e-05 | 1.97 it/s | ETA 3.33 h
+epoch 2/2 step 1000/24544 | avg loss 0.6165 | lr 1.53e-05 | 1.98 it/s | ETA 3.31 h
+epoch 2/2 step 1100/24544 | avg loss 0.6160 | lr 1.52e-05 | 1.98 it/s | ETA 3.29 h
+epoch 2/2 step 1200/24544 | avg loss 0.6153 | lr 1.52e-05 | 1.98 it/s | ETA 3.28 h
+epoch 2/2 step 1300/24544 | avg loss 0.6147 | lr 1.51e-05 | 1.98 it/s | ETA 3.27 h
+epoch 2/2 step 1400/24544 | avg loss 0.6141 | lr 1.50e-05 | 1.98 it/s | ETA 3.25 h
+epoch 2/2 step 1500/24544 | avg loss 0.6134 | lr 1.50e-05 | 1.97 it/s | ETA 3.24 h
+epoch 2/2 step 1600/24544 | avg loss 0.6129 | lr 1.49e-05 | 1.97 it/s | ETA 3.23 h
+epoch 2/2 step 1700/24544 | avg loss 0.6123 | lr 1.49e-05 | 1.98 it/s | ETA 3.21 h
+epoch 2/2 step 1800/24544 | avg loss 0.6117 | lr 1.48e-05 | 1.97 it/s | ETA 3.20 h
+epoch 2/2 step 1900/24544 | avg loss 0.6111 | lr 1.47e-05 | 1.97 it/s | ETA 3.19 h
+epoch 2/2 step 2000/24544 | avg loss 0.6105 | lr 1.47e-05 | 1.97 it/s | ETA 3.17 h
+epoch 2/2 step 2100/24544 | avg loss 0.6099 | lr 1.46e-05 | 1.77 it/s | ETA 3.53 h
+epoch 2/2 step 2200/24544 | avg loss 0.6093 | lr 1.45e-05 | 1.77 it/s | ETA 3.50 h
+epoch 2/2 step 2300/24544 | avg loss 0.6087 | lr 1.45e-05 | 1.78 it/s | ETA 3.47 h
+epoch 2/2 step 2400/24544 | avg loss 0.6081 | lr 1.44e-05 | 1.79 it/s | ETA 3.43 h
+epoch 2/2 step 2500/24544 | avg loss 0.6077 | lr 1.43e-05 | 1.80 it/s | ETA 3.40 h
+epoch 2/2 step 2600/24544 | avg loss 0.6071 | lr 1.43e-05 | 1.81 it/s | ETA 3.38 h
+epoch 2/2 step 2700/24544 | avg loss 0.6064 | lr 1.42e-05 | 1.81 it/s | ETA 3.35 h
+epoch 2/2 step 2800/24544 | avg loss 0.6058 | lr 1.41e-05 | 1.82 it/s | ETA 3.32 h
+epoch 2/2 step 2900/24544 | avg loss 0.6054 | lr 1.41e-05 | 1.82 it/s | ETA 3.30 h
+epoch 2/2 step 3000/24544 | avg loss 0.6049 | lr 1.40e-05 | 1.83 it/s | ETA 3.28 h
+epoch 2/2 step 3100/24544 | avg loss 0.6044 | lr 1.39e-05 | 1.83 it/s | ETA 3.25 h
+epoch 2/2 step 3200/24544 | avg loss 0.6038 | lr 1.39e-05 | 1.84 it/s | ETA 3.23 h
+epoch 2/2 step 3300/24544 | avg loss 0.6033 | lr 1.38e-05 | 1.84 it/s | ETA 3.21 h
+epoch 2/2 step 3400/24544 | avg loss 0.6027 | lr 1.37e-05 | 1.85 it/s | ETA 3.18 h
+epoch 2/2 step 3500/24544 | avg loss 0.6022 | lr 1.37e-05 | 1.85 it/s | ETA 3.16 h
+epoch 2/2 step 3600/24544 | avg loss 0.6017 | lr 1.36e-05 | 1.85 it/s | ETA 3.15 h
+epoch 2/2 step 3700/24544 | avg loss 0.6012 | lr 1.36e-05 | 1.85 it/s | ETA 3.13 h
+epoch 2/2 step 3800/24544 | avg loss 0.6007 | lr 1.35e-05 | 1.86 it/s | ETA 3.10 h
+epoch 2/2 step 3900/24544 | avg loss 0.6002 | lr 1.34e-05 | 1.86 it/s | ETA 3.08 h
+epoch 2/2 step 4000/24544 | avg loss 0.5996 | lr 1.34e-05 | 1.86 it/s | ETA 3.06 h
+epoch 2/2 step 4100/24544 | avg loss 0.5991 | lr 1.33e-05 | 1.77 it/s | ETA 3.21 h
+epoch 2/2 step 4200/24544 | avg loss 0.5986 | lr 1.32e-05 | 1.77 it/s | ETA 3.19 h
+epoch 2/2 step 4300/24544 | avg loss 0.5982 | lr 1.32e-05 | 1.78 it/s | ETA 3.16 h
+epoch 2/2 step 4400/24544 | avg loss 0.5977 | lr 1.31e-05 | 1.78 it/s | ETA 3.14 h
+epoch 2/2 step 4500/24544 | avg loss 0.5972 | lr 1.30e-05 | 1.78 it/s | ETA 3.12 h
+epoch 2/2 step 4600/24544 | avg loss 0.5967 | lr 1.30e-05 | 1.79 it/s | ETA 3.10 h
+epoch 2/2 step 4700/24544 | avg loss 0.5961 | lr 1.29e-05 | 1.79 it/s | ETA 3.08 h
+epoch 2/2 step 4800/24544 | avg loss 0.5956 | lr 1.28e-05 | 1.79 it/s | ETA 3.06 h
+epoch 2/2 step 4900/24544 | avg loss 0.5952 | lr 1.28e-05 | 1.80 it/s | ETA 3.04 h
+epoch 2/2 step 5000/24544 | avg loss 0.5946 | lr 1.27e-05 | 1.80 it/s | ETA 3.01 h
+epoch 2/2 step 5100/24544 | avg loss 0.5942 | lr 1.26e-05 | 1.80 it/s | ETA 2.99 h
+epoch 2/2 step 5200/24544 | avg loss 0.5937 | lr 1.26e-05 | 1.81 it/s | ETA 2.97 h
+epoch 2/2 step 5300/24544 | avg loss 0.5932 | lr 1.25e-05 | 1.81 it/s | ETA 2.95 h
+epoch 2/2 step 5400/24544 | avg loss 0.5928 | lr 1.24e-05 | 1.81 it/s | ETA 2.94 h
+epoch 2/2 step 5500/24544 | avg loss 0.5922 | lr 1.24e-05 | 1.81 it/s | ETA 2.91 h
+epoch 2/2 step 5600/24544 | avg loss 0.5918 | lr 1.23e-05 | 1.82 it/s | ETA 2.90 h
+epoch 2/2 step 5700/24544 | avg loss 0.5913 | lr 1.23e-05 | 1.82 it/s | ETA 2.87 h
+epoch 2/2 step 5800/24544 | avg loss 0.5909 | lr 1.22e-05 | 1.82 it/s | ETA 2.86 h
+epoch 2/2 step 5900/24544 | avg loss 0.5905 | lr 1.21e-05 | 1.83 it/s | ETA 2.84 h
+epoch 2/2 step 6000/24544 | avg loss 0.5900 | lr 1.21e-05 | 1.83 it/s | ETA 2.82 h
+epoch 2/2 step 6100/24544 | avg loss 0.5895 | lr 1.20e-05 | 1.76 it/s | ETA 2.91 h
+epoch 2/2 step 6200/24544 | avg loss 0.5890 | lr 1.19e-05 | 1.76 it/s | ETA 2.89 h
+epoch 2/2 step 6300/24544 | avg loss 0.5884 | lr 1.19e-05 | 1.77 it/s | ETA 2.87 h
+epoch 2/2 step 6400/24544 | avg loss 0.5880 | lr 1.18e-05 | 1.77 it/s | ETA 2.85 h
+epoch 2/2 step 6500/24544 | avg loss 0.5876 | lr 1.17e-05 | 1.77 it/s | ETA 2.83 h
+epoch 2/2 step 6600/24544 | avg loss 0.5871 | lr 1.17e-05 | 1.77 it/s | ETA 2.81 h
+epoch 2/2 step 6700/24544 | avg loss 0.5867 | lr 1.16e-05 | 1.78 it/s | ETA 2.79 h
+epoch 2/2 step 6800/24544 | avg loss 0.5862 | lr 1.15e-05 | 1.78 it/s | ETA 2.77 h
+epoch 2/2 step 6900/24544 | avg loss 0.5858 | lr 1.15e-05 | 1.78 it/s | ETA 2.75 h
+epoch 2/2 step 7000/24544 | avg loss 0.5854 | lr 1.14e-05 | 1.78 it/s | ETA 2.73 h
+epoch 2/2 step 7100/24544 | avg loss 0.5850 | lr 1.13e-05 | 1.79 it/s | ETA 2.71 h
+epoch 2/2 step 7200/24544 | avg loss 0.5845 | lr 1.13e-05 | 1.79 it/s | ETA 2.69 h
+epoch 2/2 step 7300/24544 | avg loss 0.5841 | lr 1.12e-05 | 1.79 it/s | ETA 2.67 h
+epoch 2/2 step 7400/24544 | avg loss 0.5837 | lr 1.11e-05 | 1.80 it/s | ETA 2.65 h
+epoch 2/2 step 7500/24544 | avg loss 0.5832 | lr 1.11e-05 | 1.80 it/s | ETA 2.63 h
+epoch 2/2 step 7600/24544 | avg loss 0.5828 | lr 1.10e-05 | 1.80 it/s | ETA 2.61 h
+epoch 2/2 step 7700/24544 | avg loss 0.5824 | lr 1.10e-05 | 1.80 it/s | ETA 2.60 h
+epoch 2/2 step 7800/24544 | avg loss 0.5820 | lr 1.09e-05 | 1.81 it/s | ETA 2.58 h
+epoch 2/2 step 7900/24544 | avg loss 0.5816 | lr 1.08e-05 | 1.81 it/s | ETA 2.56 h
+epoch 2/2 step 8000/24544 | avg loss 0.5812 | lr 1.08e-05 | 1.81 it/s | ETA 2.54 h
+epoch 2/2 step 8100/24544 | avg loss 0.5808 | lr 1.07e-05 | 1.76 it/s | ETA 2.59 h
+Evaluation accuracy: 86.27%
+[dev] epoch 2 step 8181/24544: 86.27% (best so far 86.71%)
+epoch 2/2 step 8200/24544 | avg loss 0.5804 | lr 1.06e-05 | 1.69 it/s | ETA 2.68 h
+epoch 2/2 step 8300/24544 | avg loss 0.5801 | lr 1.06e-05 | 1.70 it/s | ETA 2.66 h
+epoch 2/2 step 8400/24544 | avg loss 0.5797 | lr 1.05e-05 | 1.70 it/s | ETA 2.64 h
+epoch 2/2 step 8500/24544 | avg loss 0.5794 | lr 1.04e-05 | 1.70 it/s | ETA 2.62 h
+epoch 2/2 step 8600/24544 | avg loss 0.5790 | lr 1.04e-05 | 1.71 it/s | ETA 2.60 h
+epoch 2/2 step 8700/24544 | avg loss 0.5786 | lr 1.03e-05 | 1.71 it/s | ETA 2.58 h
+epoch 2/2 step 8800/24544 | avg loss 0.5782 | lr 1.02e-05 | 1.71 it/s | ETA 2.56 h
+epoch 2/2 step 8900/24544 | avg loss 0.5777 | lr 1.02e-05 | 1.71 it/s | ETA 2.54 h
+epoch 2/2 step 9000/24544 | avg loss 0.5774 | lr 1.01e-05 | 1.72 it/s | ETA 2.52 h
+epoch 2/2 step 9100/24544 | avg loss 0.5770 | lr 1.00e-05 | 1.72 it/s | ETA 2.49 h
+epoch 2/2 step 9200/24544 | avg loss 0.5767 | lr 9.98e-06 | 1.72 it/s | ETA 2.47 h
+epoch 2/2 step 9300/24544 | avg loss 0.5764 | lr 9.91e-06 | 1.72 it/s | ETA 2.46 h
+epoch 2/2 step 9400/24544 | avg loss 0.5760 | lr 9.85e-06 | 1.73 it/s | ETA 2.44 h
+epoch 2/2 step 9500/24544 | avg loss 0.5756 | lr 9.78e-06 | 1.73 it/s | ETA 2.42 h
+epoch 2/2 step 9600/24544 | avg loss 0.5753 | lr 9.72e-06 | 1.73 it/s | ETA 2.40 h
+epoch 2/2 step 9700/24544 | avg loss 0.5749 | lr 9.65e-06 | 1.73 it/s | ETA 2.38 h
+epoch 2/2 step 9800/24544 | avg loss 0.5745 | lr 9.59e-06 | 1.74 it/s | ETA 2.36 h
+epoch 2/2 step 9900/24544 | avg loss 0.5742 | lr 9.52e-06 | 1.74 it/s | ETA 2.34 h
+epoch 2/2 step 10000/24544 | avg loss 0.5738 | lr 9.46e-06 | 1.74 it/s | ETA 2.32 h
+epoch 2/2 step 10100/24544 | avg loss 0.5734 | lr 9.39e-06 | 1.70 it/s | ETA 2.35 h
+epoch 2/2 step 10200/24544 | avg loss 0.5730 | lr 9.33e-06 | 1.71 it/s | ETA 2.33 h
+epoch 2/2 step 10300/24544 | avg loss 0.5727 | lr 9.26e-06 | 1.71 it/s | ETA 2.32 h
+epoch 2/2 step 10400/24544 | avg loss 0.5723 | lr 9.20e-06 | 1.71 it/s | ETA 2.30 h
+epoch 2/2 step 10500/24544 | avg loss 0.5720 | lr 9.13e-06 | 1.71 it/s | ETA 2.28 h
+epoch 2/2 step 10600/24544 | avg loss 0.5717 | lr 9.07e-06 | 1.71 it/s | ETA 2.26 h
+epoch 2/2 step 10700/24544 | avg loss 0.5713 | lr 9.00e-06 | 1.72 it/s | ETA 2.24 h
+epoch 2/2 step 10800/24544 | avg loss 0.5709 | lr 8.94e-06 | 1.72 it/s | ETA 2.22 h
+epoch 2/2 step 10900/24544 | avg loss 0.5706 | lr 8.87e-06 | 1.72 it/s | ETA 2.20 h
+epoch 2/2 step 11000/24544 | avg loss 0.5703 | lr 8.81e-06 | 1.72 it/s | ETA 2.18 h
+epoch 2/2 step 11100/24544 | avg loss 0.5699 | lr 8.74e-06 | 1.73 it/s | ETA 2.16 h
+epoch 2/2 step 11200/24544 | avg loss 0.5696 | lr 8.68e-06 | 1.73 it/s | ETA 2.15 h
+epoch 2/2 step 11300/24544 | avg loss 0.5693 | lr 8.61e-06 | 1.73 it/s | ETA 2.13 h
+epoch 2/2 step 11400/24544 | avg loss 0.5690 | lr 8.55e-06 | 1.73 it/s | ETA 2.11 h
+epoch 2/2 step 11500/24544 | avg loss 0.5686 | lr 8.48e-06 | 1.73 it/s | ETA 2.09 h
+epoch 2/2 step 11600/24544 | avg loss 0.5683 | lr 8.42e-06 | 1.73 it/s | ETA 2.07 h
+epoch 2/2 step 11700/24544 | avg loss 0.5680 | lr 8.35e-06 | 1.74 it/s | ETA 2.05 h
+epoch 2/2 step 11800/24544 | avg loss 0.5677 | lr 8.29e-06 | 1.74 it/s | ETA 2.04 h
+epoch 2/2 step 11900/24544 | avg loss 0.5674 | lr 8.22e-06 | 1.74 it/s | ETA 2.02 h
+epoch 2/2 step 12000/24544 | avg loss 0.5671 | lr 8.16e-06 | 1.74 it/s | ETA 2.00 h
+epoch 2/2 step 12100/24544 | avg loss 0.5668 | lr 8.09e-06 | 1.71 it/s | ETA 2.02 h
+epoch 2/2 step 12200/24544 | avg loss 0.5665 | lr 8.03e-06 | 1.71 it/s | ETA 2.00 h
+epoch 2/2 step 12300/24544 | avg loss 0.5662 | lr 7.96e-06 | 1.72 it/s | ETA 1.98 h
+epoch 2/2 step 12400/24544 | avg loss 0.5658 | lr 7.90e-06 | 1.72 it/s | ETA 1.96 h
+epoch 2/2 step 12500/24544 | avg loss 0.5655 | lr 7.83e-06 | 1.72 it/s | ETA 1.95 h
+epoch 2/2 step 12600/24544 | avg loss 0.5652 | lr 7.77e-06 | 1.72 it/s | ETA 1.93 h
+epoch 2/2 step 12700/24544 | avg loss 0.5648 | lr 7.70e-06 | 1.72 it/s | ETA 1.91 h
+epoch 2/2 step 12800/24544 | avg loss 0.5645 | lr 7.64e-06 | 1.72 it/s | ETA 1.89 h
+epoch 2/2 step 12900/24544 | avg loss 0.5642 | lr 7.57e-06 | 1.73 it/s | ETA 1.87 h
+epoch 2/2 step 13000/24544 | avg loss 0.5640 | lr 7.51e-06 | 1.73 it/s | ETA 1.86 h
+epoch 2/2 step 13100/24544 | avg loss 0.5637 | lr 7.44e-06 | 1.73 it/s | ETA 1.84 h
+epoch 2/2 step 13200/24544 | avg loss 0.5634 | lr 7.38e-06 | 1.73 it/s | ETA 1.82 h
+epoch 2/2 step 13300/24544 | avg loss 0.5630 | lr 7.31e-06 | 1.73 it/s | ETA 1.80 h
+epoch 2/2 step 13400/24544 | avg loss 0.5628 | lr 7.25e-06 | 1.73 it/s | ETA 1.78 h
+epoch 2/2 step 13500/24544 | avg loss 0.5625 | lr 7.18e-06 | 1.74 it/s | ETA 1.77 h
+epoch 2/2 step 13600/24544 | avg loss 0.5622 | lr 7.12e-06 | 1.74 it/s | ETA 1.75 h
+epoch 2/2 step 13700/24544 | avg loss 0.5619 | lr 7.05e-06 | 1.74 it/s | ETA 1.73 h
+epoch 2/2 step 13800/24544 | avg loss 0.5616 | lr 6.99e-06 | 1.74 it/s | ETA 1.71 h
+epoch 2/2 step 13900/24544 | avg loss 0.5613 | lr 6.92e-06 | 1.74 it/s | ETA 1.70 h
+epoch 2/2 step 14000/24544 | avg loss 0.5610 | lr 6.86e-06 | 1.74 it/s | ETA 1.68 h
+epoch 2/2 step 14100/24544 | avg loss 0.5607 | lr 6.79e-06 | 1.72 it/s | ETA 1.69 h
+epoch 2/2 step 14200/24544 | avg loss 0.5605 | lr 6.73e-06 | 1.72 it/s | ETA 1.67 h
+epoch 2/2 step 14300/24544 | avg loss 0.5602 | lr 6.66e-06 | 1.72 it/s | ETA 1.65 h
+epoch 2/2 step 14400/24544 | avg loss 0.5599 | lr 6.60e-06 | 1.72 it/s | ETA 1.63 h
+epoch 2/2 step 14500/24544 | avg loss 0.5596 | lr 6.53e-06 | 1.73 it/s | ETA 1.62 h
+epoch 2/2 step 14600/24544 | avg loss 0.5594 | lr 6.47e-06 | 1.73 it/s | ETA 1.60 h
+epoch 2/2 step 14700/24544 | avg loss 0.5591 | lr 6.40e-06 | 1.73 it/s | ETA 1.58 h
+epoch 2/2 step 14800/24544 | avg loss 0.5588 | lr 6.34e-06 | 1.73 it/s | ETA 1.56 h
+epoch 2/2 step 14900/24544 | avg loss 0.5585 | lr 6.27e-06 | 1.73 it/s | ETA 1.55 h
+epoch 2/2 step 15000/24544 | avg loss 0.5582 | lr 6.21e-06 | 1.73 it/s | ETA 1.53 h
+epoch 2/2 step 15100/24544 | avg loss 0.5579 | lr 6.14e-06 | 1.73 it/s | ETA 1.51 h
+epoch 2/2 step 15200/24544 | avg loss 0.5577 | lr 6.08e-06 | 1.74 it/s | ETA 1.50 h
+epoch 2/2 step 15300/24544 | avg loss 0.5573 | lr 6.01e-06 | 1.74 it/s | ETA 1.48 h
+epoch 2/2 step 15400/24544 | avg loss 0.5571 | lr 5.95e-06 | 1.74 it/s | ETA 1.46 h
+epoch 2/2 step 15500/24544 | avg loss 0.5568 | lr 5.88e-06 | 1.74 it/s | ETA 1.44 h
+epoch 2/2 step 15600/24544 | avg loss 0.5565 | lr 5.82e-06 | 1.74 it/s | ETA 1.43 h
+epoch 2/2 step 15700/24544 | avg loss 0.5562 | lr 5.75e-06 | 1.74 it/s | ETA 1.41 h
+epoch 2/2 step 15800/24544 | avg loss 0.5559 | lr 5.69e-06 | 1.74 it/s | ETA 1.39 h
+epoch 2/2 step 15900/24544 | avg loss 0.5557 | lr 5.62e-06 | 1.75 it/s | ETA 1.38 h
+epoch 2/2 step 16000/24544 | avg loss 0.5554 | lr 5.56e-06 | 1.75 it/s | ETA 1.36 h
+epoch 2/2 step 16100/24544 | avg loss 0.5551 | lr 5.49e-06 | 1.72 it/s | ETA 1.36 h
+epoch 2/2 step 16200/24544 | avg loss 0.5548 | lr 5.43e-06 | 1.73 it/s | ETA 1.34 h
+epoch 2/2 step 16300/24544 | avg loss 0.5546 | lr 5.36e-06 | 1.73 it/s | ETA 1.33 h
+Evaluation accuracy: 87.19%
+[dev] epoch 2 step 16363/24544: 87.19% (best so far 87.19%)
+New best model saved to best_model_xl_poe2_xl/model.pt (dev acc 87.19%)
+epoch 2/2 step 16400/24544 | avg loss 0.5543 | lr 5.30e-06 | 1.68 it/s | ETA 1.34 h
+epoch 2/2 step 16500/24544 | avg loss 0.5540 | lr 5.23e-06 | 1.69 it/s | ETA 1.33 h
+epoch 2/2 step 16600/24544 | avg loss 0.5538 | lr 5.17e-06 | 1.69 it/s | ETA 1.31 h
+epoch 2/2 step 16700/24544 | avg loss 0.5535 | lr 5.10e-06 | 1.69 it/s | ETA 1.29 h
+epoch 2/2 step 16800/24544 | avg loss 0.5532 | lr 5.04e-06 | 1.69 it/s | ETA 1.27 h
+epoch 2/2 step 16900/24544 | avg loss 0.5530 | lr 4.97e-06 | 1.69 it/s | ETA 1.25 h
+epoch 2/2 step 17000/24544 | avg loss 0.5527 | lr 4.91e-06 | 1.69 it/s | ETA 1.24 h
+epoch 2/2 step 17100/24544 | avg loss 0.5524 | lr 4.84e-06 | 1.69 it/s | ETA 1.22 h
+epoch 2/2 step 17200/24544 | avg loss 0.5522 | lr 4.78e-06 | 1.70 it/s | ETA 1.20 h
+epoch 2/2 step 17300/24544 | avg loss 0.5519 | lr 4.71e-06 | 1.70 it/s | ETA 1.19 h
+epoch 2/2 step 17400/24544 | avg loss 0.5516 | lr 4.65e-06 | 1.70 it/s | ETA 1.17 h
+epoch 2/2 step 17500/24544 | avg loss 0.5513 | lr 4.58e-06 | 1.70 it/s | ETA 1.15 h
+epoch 2/2 step 17600/24544 | avg loss 0.5511 | lr 4.52e-06 | 1.70 it/s | ETA 1.13 h
+epoch 2/2 step 17700/24544 | avg loss 0.5508 | lr 4.45e-06 | 1.70 it/s | ETA 1.12 h
+epoch 2/2 step 17800/24544 | avg loss 0.5505 | lr 4.39e-06 | 1.70 it/s | ETA 1.10 h
+epoch 2/2 step 17900/24544 | avg loss 0.5503 | lr 4.32e-06 | 1.71 it/s | ETA 1.08 h
+epoch 2/2 step 18000/24544 | avg loss 0.5500 | lr 4.26e-06 | 1.71 it/s | ETA 1.06 h
+epoch 2/2 step 18100/24544 | avg loss 0.5497 | lr 4.19e-06 | 1.69 it/s | ETA 1.06 h
+epoch 2/2 step 18200/24544 | avg loss 0.5495 | lr 4.13e-06 | 1.69 it/s | ETA 1.04 h
+epoch 2/2 step 18300/24544 | avg loss 0.5492 | lr 4.06e-06 | 1.69 it/s | ETA 1.03 h
+epoch 2/2 step 18400/24544 | avg loss 0.5489 | lr 4.00e-06 | 1.69 it/s | ETA 1.01 h
+epoch 2/2 step 18500/24544 | avg loss 0.5487 | lr 3.93e-06 | 1.69 it/s | ETA 0.99 h
+epoch 2/2 step 18600/24544 | avg loss 0.5484 | lr 3.87e-06 | 1.69 it/s | ETA 0.97 h
+epoch 2/2 step 18700/24544 | avg loss 0.5482 | lr 3.80e-06 | 1.70 it/s | ETA 0.96 h
+epoch 2/2 step 18800/24544 | avg loss 0.5479 | lr 3.74e-06 | 1.70 it/s | ETA 0.94 h
+epoch 2/2 step 18900/24544 | avg loss 0.5477 | lr 3.67e-06 | 1.70 it/s | ETA 0.92 h
+epoch 2/2 step 19000/24544 | avg loss 0.5475 | lr 3.61e-06 | 1.70 it/s | ETA 0.91 h
+epoch 2/2 step 19100/24544 | avg loss 0.5472 | lr 3.54e-06 | 1.70 it/s | ETA 0.89 h
+epoch 2/2 step 19200/24544 | avg loss 0.5470 | lr 3.48e-06 | 1.70 it/s | ETA 0.87 h
+epoch 2/2 step 19300/24544 | avg loss 0.5467 | lr 3.41e-06 | 1.70 it/s | ETA 0.86 h
+epoch 2/2 step 19400/24544 | avg loss 0.5465 | lr 3.35e-06 | 1.70 it/s | ETA 0.84 h
+epoch 2/2 step 19500/24544 | avg loss 0.5462 | lr 3.28e-06 | 1.71 it/s | ETA 0.82 h
+epoch 2/2 step 19600/24544 | avg loss 0.5460 | lr 3.22e-06 | 1.71 it/s | ETA 0.80 h
+epoch 2/2 step 19700/24544 | avg loss 0.5457 | lr 3.15e-06 | 1.71 it/s | ETA 0.79 h
+epoch 2/2 step 19800/24544 | avg loss 0.5455 | lr 3.08e-06 | 1.71 it/s | ETA 0.77 h
+epoch 2/2 step 19900/24544 | avg loss 0.5453 | lr 3.02e-06 | 1.71 it/s | ETA 0.75 h
+epoch 2/2 step 20000/24544 | avg loss 0.5451 | lr 2.95e-06 | 1.71 it/s | ETA 0.74 h
+epoch 2/2 step 20100/24544 | avg loss 0.5448 | lr 2.89e-06 | 1.69 it/s | ETA 0.73 h
+epoch 2/2 step 20200/24544 | avg loss 0.5446 | lr 2.82e-06 | 1.70 it/s | ETA 0.71 h
+epoch 2/2 step 20300/24544 | avg loss 0.5444 | lr 2.76e-06 | 1.70 it/s | ETA 0.69 h
+epoch 2/2 step 20400/24544 | avg loss 0.5441 | lr 2.69e-06 | 1.70 it/s | ETA 0.68 h
+epoch 2/2 step 20500/24544 | avg loss 0.5439 | lr 2.63e-06 | 1.70 it/s | ETA 0.66 h
+epoch 2/2 step 20600/24544 | avg loss 0.5436 | lr 2.56e-06 | 1.70 it/s | ETA 0.64 h
+epoch 2/2 step 20700/24544 | avg loss 0.5434 | lr 2.50e-06 | 1.70 it/s | ETA 0.63 h
+epoch 2/2 step 20800/24544 | avg loss 0.5432 | lr 2.43e-06 | 1.70 it/s | ETA 0.61 h
+epoch 2/2 step 20900/24544 | avg loss 0.5429 | lr 2.37e-06 | 1.70 it/s | ETA 0.59 h
+epoch 2/2 step 21000/24544 | avg loss 0.5426 | lr 2.30e-06 | 1.71 it/s | ETA 0.58 h
+epoch 2/2 step 21100/24544 | avg loss 0.5424 | lr 2.24e-06 | 1.71 it/s | ETA 0.56 h
+epoch 2/2 step 21200/24544 | avg loss 0.5421 | lr 2.17e-06 | 1.71 it/s | ETA 0.54 h
+epoch 2/2 step 21300/24544 | avg loss 0.5419 | lr 2.11e-06 | 1.71 it/s | ETA 0.53 h
+epoch 2/2 step 21400/24544 | avg loss 0.5417 | lr 2.04e-06 | 1.71 it/s | ETA 0.51 h
+epoch 2/2 step 21500/24544 | avg loss 0.5415 | lr 1.98e-06 | 1.71 it/s | ETA 0.49 h
+epoch 2/2 step 21600/24544 | avg loss 0.5413 | lr 1.91e-06 | 1.71 it/s | ETA 0.48 h
+epoch 2/2 step 21700/24544 | avg loss 0.5410 | lr 1.85e-06 | 1.71 it/s | ETA 0.46 h
+epoch 2/2 step 21800/24544 | avg loss 0.5408 | lr 1.78e-06 | 1.71 it/s | ETA 0.44 h
+epoch 2/2 step 21900/24544 | avg loss 0.5406 | lr 1.72e-06 | 1.72 it/s | ETA 0.43 h
+epoch 2/2 step 22000/24544 | avg loss 0.5403 | lr 1.65e-06 | 1.72 it/s | ETA 0.41 h
+epoch 2/2 step 22100/24544 | avg loss 0.5401 | lr 1.59e-06 | 1.70 it/s | ETA 0.40 h
+epoch 2/2 step 22200/24544 | avg loss 0.5399 | lr 1.52e-06 | 1.70 it/s | ETA 0.38 h
+epoch 2/2 step 22300/24544 | avg loss 0.5397 | lr 1.46e-06 | 1.70 it/s | ETA 0.37 h
+epoch 2/2 step 22400/24544 | avg loss 0.5394 | lr 1.39e-06 | 1.70 it/s | ETA 0.35 h
+epoch 2/2 step 22500/24544 | avg loss 0.5392 | lr 1.33e-06 | 1.70 it/s | ETA 0.33 h
+epoch 2/2 step 22600/24544 | avg loss 0.5390 | lr 1.26e-06 | 1.70 it/s | ETA 0.32 h
+epoch 2/2 step 22700/24544 | avg loss 0.5388 | lr 1.20e-06 | 1.71 it/s | ETA 0.30 h
+epoch 2/2 step 22800/24544 | avg loss 0.5386 | lr 1.13e-06 | 1.71 it/s | ETA 0.28 h
+epoch 2/2 step 22900/24544 | avg loss 0.5384 | lr 1.07e-06 | 1.71 it/s | ETA 0.27 h
+epoch 2/2 step 23000/24544 | avg loss 0.5382 | lr 1.00e-06 | 1.71 it/s | ETA 0.25 h
+epoch 2/2 step 23100/24544 | avg loss 0.5379 | lr 9.39e-07 | 1.71 it/s | ETA 0.23 h
+epoch 2/2 step 23200/24544 | avg loss 0.5377 | lr 8.74e-07 | 1.71 it/s | ETA 0.22 h
+epoch 2/2 step 23300/24544 | avg loss 0.5374 | lr 8.09e-07 | 1.71 it/s | ETA 0.20 h
+epoch 2/2 step 23400/24544 | avg loss 0.5373 | lr 7.44e-07 | 1.71 it/s | ETA 0.19 h
+epoch 2/2 step 23500/24544 | avg loss 0.5370 | lr 6.79e-07 | 1.71 it/s | ETA 0.17 h
+epoch 2/2 step 23600/24544 | avg loss 0.5368 | lr 6.14e-07 | 1.72 it/s | ETA 0.15 h
+epoch 2/2 step 23700/24544 | avg loss 0.5366 | lr 5.49e-07 | 1.72 it/s | ETA 0.14 h
+epoch 2/2 step 23800/24544 | avg loss 0.5364 | lr 4.84e-07 | 1.72 it/s | ETA 0.12 h
+epoch 2/2 step 23900/24544 | avg loss 0.5363 | lr 4.19e-07 | 1.72 it/s | ETA 0.10 h
+epoch 2/2 step 24000/24544 | avg loss 0.5360 | lr 3.54e-07 | 1.72 it/s | ETA 0.09 h
+epoch 2/2 step 24100/24544 | avg loss 0.5358 | lr 2.89e-07 | 1.70 it/s | ETA 0.07 h
+epoch 2/2 step 24200/24544 | avg loss 0.5356 | lr 2.24e-07 | 1.70 it/s | ETA 0.06 h
+epoch 2/2 step 24300/24544 | avg loss 0.5354 | lr 1.59e-07 | 1.71 it/s | ETA 0.04 h
+epoch 2/2 step 24400/24544 | avg loss 0.5352 | lr 9.43e-08 | 1.71 it/s | ETA 0.02 h
+epoch 2/2 step 24500/24544 | avg loss 0.5350 | lr 2.93e-08 | 1.71 it/s | ETA 0.01 h
+epoch 2/2 step 24544/24544 | avg loss 0.5349 | lr 6.50e-10 | 1.71 it/s | ETA 0.00 h
+Epoch 2 finished | avg loss 0.5349
+Evaluation on dev after epoch 2:
+Evaluation accuracy: 87.07%
+[dev] epoch 2 end of epoch: 87.07% (best so far 87.19%)
+Traceback (most recent call last):
+  File "/home/jovyan/sandbox/task2_train_poe2.py", line 481, in <module>
+    main()
+  File "/home/jovyan/sandbox/task2_train_poe2.py", line 474, in main
+    model.load_state_dict(torch.load(f"{SAVE_DIR}/model.pt", map_location=DEVICE))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/serialization.py", line 1570, in load
+    return _load(
+           ^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/serialization.py", line 2190, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/_weights_only_unpickler.py", line 541, in load
+    self.append(self.persistent_load(pid))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/serialization.py", line 2154, in persistent_load
+    typed_storage = load_tensor(
+                    ^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/serialization.py", line 2116, in load_tensor
+    wrap_storage = restore_location(storage, location)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/serialization.py", line 1920, in restore_location
+    return default_restore_location(storage, str(map_location))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/serialization.py", line 734, in default_restore_location
+    result = fn(storage, location)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/serialization.py", line 668, in _deserialize
+    return obj.to(device=device)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/storage.py", line 289, in to
+    return _to(self, device, non_blocking)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/_utils.py", line 106, in _to
+    untyped_storage = torch.UntypedStorage(self.size(), device=device)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: NVML_SUCCESS == r INTERNAL ASSERT FAILED at "/pytorch/c10/cuda/CUDACachingAllocator.cpp":1165, please report a bug to PyTorch. 
+cuda
+Dataset initialized: split='train', lang='en', total=392702, subset=1.0, subset_count=392702
+Bias model (12 shallow features): train accuracy 54.3% (chance 33%) | fitted on 392702 examples in 9s
+Scope weighting: 162276 of 392702 examples flagged (41.3%), weight 3.0 before rescaling | flagged labels: {'contradictory': 59325, 'neutral': 57741, 'entailment': 45210}
+Dataset initialized: split='dev', lang='en', total=2490, subset=1.0, subset_count=2490
+Dataset initialized: split='test', lang='en', total=5010, subset=1.0, subset_count=5010
+Model: gpt2-xl {'d': 1600, 'l': 48, 'num_heads': 25} | checkpoints: checkpoint_xl_poe2_xl/last.pt | best model: best_model_xl_poe2_xl/
+Loading weights:   0%|                                                                              | 0/580 [00:00<?, ?it/s]Loading weights:   1%|▉                                                                     | 8/580 [00:00<00:07, 73.85it/s]Loading weights:   3%|█▉                                                                   | 16/580 [00:00<00:10, 54.50it/s]Loading weights:   4%|███                                                                  | 26/580 [00:00<00:09, 56.52it/s]Loading weights:   7%|████▌                                                                | 38/580 [00:00<00:09, 57.47it/s]Loading weights:  10%|██████▉                                                              | 58/580 [00:00<00:05, 91.66it/s]Loading weights:  12%|████████▎                                                            | 70/580 [00:00<00:06, 82.51it/s]Loading weights:  14%|█████████▌                                                           | 80/580 [00:01<00:06, 76.80it/s]Loading weights:  16%|██████████▉                                                          | 92/580 [00:01<00:06, 79.05it/s]Loading weights:  18%|████████████▏                                                       | 104/580 [00:01<00:06, 74.58it/s]Loading weights:  20%|█████████████▌                                                      | 116/580 [00:01<00:06, 68.14it/s]Loading weights:  21%|██████████████▌                                                     | 124/580 [00:01<00:06, 69.06it/s]Loading weights:  23%|███████████████▍                                                    | 132/580 [00:01<00:07, 56.38it/s]Loading weights:  24%|████████████████▋                                                   | 142/580 [00:02<00:06, 64.16it/s]Loading weights:  26%|█████████████████▌                                                  | 150/580 [00:02<00:06, 61.83it/s]Loading weights:  28%|██████████████████▉                                                 | 161/580 [00:02<00:05, 71.46it/s]Loading weights:  29%|███████████████████▊                                                | 169/580 [00:02<00:06, 60.00it/s]Loading weights:  30%|████████████████████▋                                               | 176/580 [00:02<00:08, 47.38it/s]Loading weights:  33%|██████████████████████▏                                             | 189/580 [00:02<00:06, 56.83it/s]Loading weights:  35%|███████████████████████▌                                            | 201/580 [00:03<00:05, 69.27it/s]Loading weights:  37%|████████████████████████▊                                           | 212/580 [00:03<00:04, 74.51it/s]Loading weights:  38%|█████████████████████████▉                                          | 221/580 [00:03<00:05, 61.08it/s]Loading weights:  41%|███████████████████████████▊                                        | 237/580 [00:03<00:05, 67.98it/s]Loading weights:  42%|████████████████████████████▊                                       | 246/580 [00:03<00:04, 69.52it/s]Loading weights:  44%|█████████████████████████████▉                                      | 255/580 [00:03<00:04, 65.80it/s]Loading weights:  45%|██████████████████████████████▋                                     | 262/580 [00:03<00:04, 65.93it/s]Loading weights:  47%|███████████████████████████████▉                                    | 272/580 [00:04<00:04, 66.91it/s]Loading weights:  48%|████████████████████████████████▉                                   | 281/580 [00:04<00:04, 67.69it/s]Loading weights:  51%|██████████████████████████████████▊                                 | 297/580 [00:04<00:03, 80.91it/s]Loading weights:  53%|███████████████████████████████████▉                                | 306/580 [00:04<00:03, 82.39it/s]Loading weights:  54%|████████████████████████████████████▉                               | 315/580 [00:04<00:03, 75.64it/s]Loading weights:  56%|█████████████████████████████████████▉                              | 324/580 [00:04<00:03, 74.45it/s]Loading weights:  57%|██████████████████████████████████████▉                             | 332/580 [00:04<00:03, 69.79it/s]Loading weights:  60%|████████████████████████████████████████▌                           | 346/580 [00:05<00:03, 75.52it/s]Loading weights:  62%|█████████████████████████████████████████▊                          | 357/580 [00:05<00:02, 74.63it/s]Loading weights:  64%|███████████████████████████████████████████▎                        | 369/580 [00:05<00:02, 74.68it/s]Loading weights:  65%|████████████████████████████████████████████▏                       | 377/580 [00:05<00:03, 55.88it/s]Loading weights:  66%|█████████████████████████████████████████████▏                      | 385/580 [00:05<00:03, 60.29it/s]Loading weights:  69%|██████████████████████████████████████████████▊                     | 399/580 [00:05<00:02, 68.28it/s]Loading weights:  71%|████████████████████████████████████████████████▍                   | 413/580 [00:06<00:02, 62.13it/s]Loading weights:  74%|██████████████████████████████████████████████████▍                 | 430/580 [00:06<00:02, 74.17it/s]Loading weights:  76%|███████████████████████████████████████████████████▌                | 440/580 [00:06<00:01, 71.91it/s]Loading weights:  78%|████████████████████████████████████████████████████▉               | 451/580 [00:06<00:01, 73.91it/s]Loading weights:  79%|█████████████████████████████████████████████████████▉              | 460/580 [00:06<00:01, 66.17it/s]Loading weights:  81%|██████████████████████████████████████████████████████▊             | 468/580 [00:06<00:01, 66.28it/s]Loading weights:  83%|████████████████████████████████████████████████████████▋           | 483/580 [00:07<00:01, 77.52it/s]Loading weights:  85%|█████████████████████████████████████████████████████████▌          | 491/580 [00:07<00:01, 71.42it/s]Loading weights:  87%|██████████████████████████████████████████████████████████▊         | 502/580 [00:07<00:01, 73.11it/s]Loading weights:  88%|███████████████████████████████████████████████████████████▊        | 510/580 [00:07<00:01, 66.96it/s]Loading weights:  89%|████████████████████████████████████████████████████████████▊       | 519/580 [00:07<00:00, 61.99it/s]Loading weights:  91%|█████████████████████████████████████████████████████████████▋      | 526/580 [00:07<00:00, 63.37it/s]Loading weights:  93%|███████████████████████████████████████████████████████████████     | 538/580 [00:07<00:00, 68.09it/s]Loading weights:  94%|███████████████████████████████████████████████████████████████▉    | 545/580 [00:08<00:00, 52.85it/s]Loading weights:  95%|████████████████████████████████████████████████████████████████▌   | 551/580 [00:08<00:00, 51.44it/s]Loading weights:  97%|█████████████████████████████████████████████████████████████████▉  | 562/580 [00:08<00:00, 52.04it/s]Loading weights:  98%|██████████████████████████████████████████████████████████████████▉ | 571/580 [00:08<00:00, 57.83it/s]Loading weights: 100%|████████████████████████████████████████████████████████████████████| 580/580 [00:08<00:00, 67.79it/s]
+Trainable parameters: 986M of 1560M (embeddings + bottom 16 layers frozen)
+Resumed from checkpoint_xl_poe2_xl/last.pt: epoch 3, step 0
+Batch size 16 | lr 3e-05 | epochs 2 | bf16 on | data workers 4 | grad checkpointing on | bf16 weight cache off
+Label format: words | debiasing: poe (bias scale 0.7, scope weight 3.0, label smoothing 0.1) | detok on | no decay on norms/biases on
+LR schedule linear (warmup 6%, linear decay to 0) | dev evals per epoch 3

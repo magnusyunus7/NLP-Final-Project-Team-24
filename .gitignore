@@ -9,3 +9,10 @@ task3/runs/
 # Reference PDFs (project handout and proposal)
 50040_nlp_default_project_2026Fall*.pdf
 NLP Default Project Proposal*.pdf
+
+# local-only files (not part of the submission)
+heuristics_evaluation_set.txt
+xl_run_config*.env
+task2_final.ipynb
+README_XL.txt
+checkpoint*/
