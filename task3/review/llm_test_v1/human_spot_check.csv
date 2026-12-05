@@ -1,21 +1,21 @@
 candidate_id,request,metric,dimension,aggregation,chart_type,reviewer_agrees (yes/no),reviewer_note,reviewer
-c068,Tabulate the highest single profit figure for each region.,profit,region,maximum,table,,,
-c063,Add up every discount amount within each month and draw those monthly totals as a line.,discount_amount,month,sum,line,,,
-c034,Could you draw a line chart of the maximum profit in each month?,profit,month,maximum,line,,,
-c095,Present a table where each product category's revenue values are added together into one figure.,revenue,category,sum,table,,,
-c031,"In a table, list for every product category the smallest quantity sold appearing on any single record.",units_sold,category,minimum,table,,,
-c039,"Within each sales channel, pick out the smallest single cost on record and show those values as bars.",cost,sales_channel,minimum,bar,,,
-c042,"For each region, what's the maximum units sold on any single record? Could you plot that as a bar chart?",units_sold,region,maximum,bar,,,
-c023,"For each month, identify the single smallest discount amount on record and draw those as a line chart.",discount_amount,month,minimum,line,,,
-c128,Avg profit / sales channel / bar chart.,profit,sales_channel,average,bar,,,
-c013,The merchandising team meets on Monday to discuss the product range. Build a bar chart of total revenue by product category.,revenue,category,sum,bar,,,
-c043,"As a table and split by product category, I'd like the average discount amount.",discount_amount,category,average,table,,,
-c123,"In table form and grouped by sales channel, give me the maximum cost.",cost,sales_channel,maximum,table,,,
-c064,"Units sold, min, by customer segment — bars.",units_sold,customer_segment,minimum,bar,,,
-c084,"Tabular view of the smallest single revenue entry in each product category, please.",revenue,category,minimum,table,,,
-c109,We're checking whether discount rules are applied consistently. Please show a table of the minimum discount amount per customer segment.,discount_amount,customer_segment,minimum,table,,,
-c114,Could you produce a table of the maximum units sold in each region?,units_sold,region,maximum,table,,,
-c085,The procurement lead is preparing slides for the board. Please produce a bar chart of total cost broken down by sales channel.,cost,sales_channel,sum,bar,,,
-c099,"Table output, one row per customer segment, giving the minimum units sold.",units_sold,customer_segment,minimum,table,,,
-c079,"For every customer segment, look through all records and report the single biggest number of units sold in any one of them, in a table.",units_sold,customer_segment,maximum,table,,,
-c070,"A table of maximum cost per customer segment, please. Forget the gauge widget I asked about yesterday.",cost,customer_segment,maximum,table,,,
+c068,Tabulate the highest single profit figure for each region.,profit,region,maximum,table,yes,NA,Thoai
+c063,Add up every discount amount within each month and draw those monthly totals as a line.,discount_amount,month,sum,line,yes,NA,Thoai
+c034,Could you draw a line chart of the maximum profit in each month?,profit,month,maximum,line,yes,NA,Thoai
+c095,Present a table where each product category's revenue values are added together into one figure.,revenue,category,sum,table,yes,NA,Thoai
+c031,"In a table, list for every product category the smallest quantity sold appearing on any single record.",units_sold,category,minimum,table,yes,NA,Thoai
+c039,"Within each sales channel, pick out the smallest single cost on record and show those values as bars.",cost,sales_channel,minimum,bar,yes,NA,Thoai
+c042,"For each region, what's the maximum units sold on any single record? Could you plot that as a bar chart?",units_sold,region,maximum,bar,yes,NA,Thoai
+c023,"For each month, identify the single smallest discount amount on record and draw those as a line chart.",discount_amount,month,minimum,line,yes,NA,Thoai
+c128,Avg profit / sales channel / bar chart.,profit,sales_channel,average,bar,yes,NA,Thoai
+c013,The merchandising team meets on Monday to discuss the product range. Build a bar chart of total revenue by product category.,revenue,category,sum,bar,yes,NA,Thoai
+c043,"As a table and split by product category, I'd like the average discount amount.",discount_amount,category,average,table,yes,NA,Thoai
+c123,"In table form and grouped by sales channel, give me the maximum cost.",cost,sales_channel,maximum,table,yes,NA,Thoai
+c064,"Units sold, min, by customer segment — bars.",units_sold,customer_segment,minimum,bar,yes,NA,Thoai
+c084,"Tabular view of the smallest single revenue entry in each product category, please.",revenue,category,minimum,table,yes,NA,Thoai
+c109,We're checking whether discount rules are applied consistently. Please show a table of the minimum discount amount per customer segment.,discount_amount,customer_segment,minimum,table,yes,NA,Thoai
+c114,Could you produce a table of the maximum units sold in each region?,units_sold,region,maximum,table,yes,NA,Thoai
+c085,The procurement lead is preparing slides for the board. Please produce a bar chart of total cost broken down by sales channel.,cost,sales_channel,sum,bar,yes,NA,Thoai
+c099,"Table output, one row per customer segment, giving the minimum units sold.",units_sold,customer_segment,minimum,table,yes,NA,Thoai
+c079,"For every customer segment, look through all records and report the single biggest number of units sold in any one of them, in a table.",units_sold,customer_segment,maximum,table,yes,NA,Thoai
+c070,"A table of maximum cost per customer segment, please. Forget the gauge widget I asked about yesterday.",cost,customer_segment,maximum,table,yes,NA,Thoai
