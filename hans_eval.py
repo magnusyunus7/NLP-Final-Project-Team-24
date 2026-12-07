@@ -16,7 +16,7 @@ Add --limit 3000 for a quick (stratified-enough, shuffled) subsample.
 import argparse, json, os, random
 
 NOTEBOOK = "default_final_project.ipynb"
-CELLS = [0, 5, 6, 7, 8]  # imports + model classes (same indices in starter and team notebooks)
+CELLS = [0, 6, 7, 8, 9]  # imports + model classes (same indices in starter and team notebooks)
 
 
 def load_notebook_code(path):

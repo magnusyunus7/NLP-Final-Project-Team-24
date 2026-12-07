@@ -21,7 +21,7 @@ For a model trained with LABELS=words, add:  --labels words
 import argparse, json, os, sys
 
 NOTEBOOK = "default_final_project.ipynb"
-CELLS = [0, 5, 6, 7, 8]          # imports + model classes
+CELLS = [0, 6, 7, 8, 9]          # imports + model classes
 LABEL_TOKENS = ["0", "1", "2"]   # same as LABEL2ID in the notebook
 
 

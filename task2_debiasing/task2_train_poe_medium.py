@@ -20,7 +20,7 @@ import json, os, sys, time, random, re, math
 NOTEBOOK = "default_final_project.ipynb"
 # Code cells from the notebook to load: imports, model classes, AdamW,
 # generate_gpt2, XNLIDataset + evaluation helpers.
-CELLS = [0, 5, 6, 7, 8, 11, 20, 25]
+CELLS = [0, 6, 7, 8, 9, 12, 21, 26]
 
 # --- Hyperparameters (same as the notebook's Task 2 cell) ---
 EPOCHS = int(os.environ.get("EPOCHS", 2))   # 2 epochs gave our best gpt2 result
